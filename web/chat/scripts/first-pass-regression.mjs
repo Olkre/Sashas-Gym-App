@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url"
 import ts from "../../node_modules/typescript/lib/typescript.js"
 
 const chatRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..")
-const require = createRequire(resolve(chatRoot, "package.json"))
+const require = createRequire(resolve(chatRoot, "../package.json"))
 const modules = new Map()
 async function load(relative) {
   const path = resolve(chatRoot, relative)
@@ -67,6 +67,10 @@ const originalWarmTools = SgymMcp.prototype.tools
 const originalWarmClose = SgymMcp.prototype.close
 SgymMcp.prototype.tools = async () => catalogTools
 SgymMcp.prototype.close = async () => {}
+const iconResponse = await worker.fetch(new Request("https://example.invalid/api/exercise-icon?id=example"), { SGYM_MCP_URL: endpoint }, {})
+assert.equal(iconResponse.status, 302)
+assert.equal(iconResponse.headers.get("location"), "https://example.invalid/exercise-icon?id=example")
+assert.equal((await worker.fetch(new Request("https://example.invalid/api/exercise-icon"), { SGYM_MCP_URL: endpoint }, {})).status, 404)
 const warmResponse = await worker.fetch(new Request("https://example.invalid/api/chat/warm", { method: "POST" }), { SGYM_MCP_URL: endpoint, SGYM_MCP_TOKEN: secret }, {})
 assert.equal(warmResponse.status, 200)
 assert.equal(warmResponse.headers.get("cache-control"), "no-store")

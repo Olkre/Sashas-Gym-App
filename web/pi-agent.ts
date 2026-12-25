@@ -5,6 +5,7 @@ import { stream, streamSimple } from '@earendil-works/pi-ai/api/openai-completio
 import { Type, type Model } from '@earendil-works/pi-ai'
 import { Harness, createRegistry } from '@earendil-works/pi-durable'
 import type { PiExchange, PiReply, PiRequest, PiRunInput } from '../shared/pi-agent'
+import type { WebWorkerEnv } from './worker-env'
 
 type StoredRun = { input: PiRunInput; expiresAt: number }
 type Mail = { request: PiRequest; reply?: PiReply }
@@ -126,7 +127,7 @@ export class SGymPiAgent extends Agent<Env> {
   }
 }
 
-export async function handlePiRequest(request: Request, env: Env): Promise<Response> {
+export async function handlePiRequest(request: Request, env: WebWorkerEnv): Promise<Response> {
   if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 })
   if (!env.SGYM_PI_BRIDGE_SECRET) return new Response('Pi is not configured', { status: 503 })
   const provided = request.headers.get('authorization') ?? ''

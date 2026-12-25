@@ -62,3 +62,7 @@ ios/FastGymTests/ZZTemp*.swift
 # Python bytecode
 __pycache__/
 *.py[cod]
+
+# Local Cloudflare Worker secrets
+.dev.vars*
+!.dev.vars.example

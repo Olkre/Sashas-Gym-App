@@ -17,7 +17,7 @@ import { useTheme } from "@/components/theme-provider"
 import { Sidebar, SidebarRail, useSidebar } from "@/components/ui/sidebar"
 import { groupByDate, type Conversation } from "@/lib/history"
 import { cn } from "@/lib/utils"
-import appIcon from "../../../shared/assets/favicon_256px.png"
+import appIcon from "../../../../shared/assets/favicon_256px.png"
 
 /*
  * Compact chat sidebar. Rows share one gliding hover highlight. Collapsing

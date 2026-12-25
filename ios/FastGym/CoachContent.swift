@@ -60,7 +60,7 @@ struct CoachChatMessage: Codable, Equatable {
 
     /// Splits a saved user message back into typed text and attachment text.
     /// The server stores them joined (see `requestContent`); web does the same
-    /// (`splitAttachmentText` in chat/src/lib/attachments.ts).
+    /// (`splitAttachmentText` in web/chat/src/lib/attachments.ts).
     mutating func splitAttachmentText() {
         guard let joined = try? NSRegularExpression(pattern: "^([\\s\\S]*?)\\n\\n(--- [^\\n]+ ---\\n[\\s\\S]*)$"),
               let match = joined.firstMatch(in: content, range: NSRange(content.startIndex..., in: content)),

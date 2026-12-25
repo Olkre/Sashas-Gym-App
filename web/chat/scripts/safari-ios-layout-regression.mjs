@@ -9,7 +9,7 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
-const html = readFileSync(join(root, "index.html"), "utf8")
+const html = readFileSync(join(root, "../index.html"), "utf8")
 const css = readFileSync(join(root, "src/index.css"), "utf8")
 const app = readFileSync(join(root, "src/App.tsx"), "utf8")
 const hook = readFileSync(join(root, "src/hooks/use-visual-viewport.ts"), "utf8")

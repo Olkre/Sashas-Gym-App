@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 const webRoot = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(webRoot, '..')
 const webSrc = path.resolve(webRoot, 'src')
-const chatRoot = path.resolve(repoRoot, 'chat')
+const chatRoot = path.resolve(webRoot, 'chat')
 const chatSrc = path.resolve(chatRoot, 'src')
 
 const appVersion = JSON.parse(fs.readFileSync(path.resolve(webRoot, 'package.json'), 'utf8')).version as string
@@ -26,7 +26,7 @@ function appBuild() {
 }
 
 /**
- * The chat app (../chat) is embedded at /app/chat straight from its source.
+ * The Coach interface (web/chat) is embedded at /app/chat from its source.
  * Both apps use "@/" for their own src folder, so resolve it per importer.
  */
 function chatEmbed(): Plugin {
@@ -125,14 +125,13 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     fs: { allow: [repoRoot] },
-    // The chat's API runs in its own Worker; in dev that is the chat's
-    // dev server (cd ../chat && npm run dev).
+    // Run the web Worker with `npm run dev:worker` for the legacy Coach API.
     proxy: {
-      '/app/api/chat': { target: process.env.CHAT_DEV_URL ?? 'http://localhost:5180', changeOrigin: true, rewrite: (url) => url.replace(/^\/app/, '') },
-      '/app/api/exercise-icon': { target: process.env.CHAT_DEV_URL ?? 'http://localhost:5180', changeOrigin: true, rewrite: (url) => url.replace(/^\/app/, '') },
+      '/app/api/chat': { target: process.env.WEB_WORKER_DEV_URL ?? 'http://localhost:8787', changeOrigin: true },
+      '/app/api/exercise-icon': { target: process.env.WEB_WORKER_DEV_URL ?? 'http://localhost:8787', changeOrigin: true },
     },
   },
-  // Chat modules resolve packages from chat/node_modules; keep one React.
+  // Keep one React instance for the web app and Coach.
   resolve: { dedupe: ['react', 'react-dom'] },
   build: {
     rolldownOptions: {

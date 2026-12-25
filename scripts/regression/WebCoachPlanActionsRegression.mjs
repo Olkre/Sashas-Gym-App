@@ -9,7 +9,7 @@ const temp = await fs.mkdtemp(path.resolve('web/node_modules/.sgym-plan-actions-
 globalThis.window = { location: { pathname: '/app/coach' } };
 try {
   const out = path.join(temp, 'renderer.mjs');
-  await build({ entryPoints: ['web/src/components/McpUiRenderer.tsx'], outfile: out, bundle: true, platform: 'node', format: 'esm', jsx: 'automatic', alias: { '@sgym/chat': path.resolve('chat/src/components/theme-provider.tsx') }, banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" }, external: ['react', 'react-dom', 'react/jsx-runtime'], logLevel: 'silent' });
+  await build({ entryPoints: ['web/src/components/McpUiRenderer.tsx'], outfile: out, bundle: true, platform: 'node', format: 'esm', jsx: 'automatic', alias: { '@sgym/chat': path.resolve('web/chat/src/components/theme-provider.tsx') }, banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" }, external: ['react', 'react-dom', 'react/jsx-runtime'], logLevel: 'silent' });
   const { McpUiRenderer } = await import(pathToFileURL(out));
   const { createElement } = await import(pathToFileURL(path.resolve('web/node_modules/react/index.js')));
   const { renderToStaticMarkup } = await import(pathToFileURL(path.resolve('web/node_modules/react-dom/server.node.js')));

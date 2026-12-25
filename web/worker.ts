@@ -1,27 +1,31 @@
 import { APP_BASE, isAppPath } from './src/app-paths'
 import { handlePiRequest } from './pi-agent'
 import { verifiedUserId } from './chat-auth'
+import coachWorker from './chat/worker'
+import type { WebWorkerEnv } from './worker-env'
 export { SGymPiAgent } from './pi-agent'
 
 const legacyAppRoute = /^\/(?:dashboard|chat|coach|session|labs\/agents|profile|settings|feed|leaderboard|users|exercises|sessions|planned-workouts)(?:\/|$)/
 const assetDirectory = /^\/(?:assets|icons|exercise-icons|category-icons|muscle-icons|\.well-known)(?:\/|$)/
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url)
     if (url.pathname.startsWith('/api/agent-lab/pi/')) return handlePiRequest(request, env)
     if (url.pathname === '/.well-known/apple-app-site-association') {
       return env.ASSETS.fetch(request)
     }
-    // The legacy chat endpoints use a Worker with its own OpenRouter and MCP tokens.
-    if (url.pathname === `${APP_BASE}/api/chat` || url.pathname === `${APP_BASE}/api/chat/warm` || url.pathname === `${APP_BASE}/api/exercise-icon`) {
+    // Legacy Coach endpoints remain behind the owner gate in this Worker.
+    if (url.pathname === `${APP_BASE}/api/chat` || url.pathname === `${APP_BASE}/api/chat/warm` || url.pathname === `${APP_BASE}/api/chat/exercises` || url.pathname === `${APP_BASE}/api/exercise-icon`) {
       // Replies use the owner's data and credits; icons are public.
-      if (url.pathname !== `${APP_BASE}/api/exercise-icon` && await verifiedUserId(request, env.CONVEX_SITE_URL) !== env.CHAT_OWNER_USER_ID) {
+      if (url.pathname !== `${APP_BASE}/api/exercise-icon` && (!env.CONVEX_SITE_URL || !env.CHAT_OWNER_USER_ID || await verifiedUserId(request, env.CONVEX_SITE_URL) !== env.CHAT_OWNER_USER_ID)) {
         return Response.json({ error: 'The coach chat is private for now.' }, { status: 403 })
       }
+      const mcpUrl = env.SGYM_MCP_URL?.trim() || (env.CONVEX_SITE_URL && `${env.CONVEX_SITE_URL.replace(/\/$/, '')}/mcp`)
+      if (!mcpUrl) return Response.json({ error: 'Coach backend is not configured.' }, { status: 503 })
       const chatUrl = new URL(url)
       chatUrl.pathname = url.pathname.slice(APP_BASE.length)
-      return env.CHAT.fetch(new Request(chatUrl, request))
+      return coachWorker.fetch(new Request(chatUrl, request), { ...env, SGYM_MCP_URL: mcpUrl }, ctx)
     }
     if (isAppPath(url.pathname)) {
       const assetUrl = new URL(url)
@@ -49,4 +53,4 @@ export default {
       },
     }).transform(response)
   },
-} satisfies ExportedHandler<Env>
+} satisfies ExportedHandler<WebWorkerEnv>

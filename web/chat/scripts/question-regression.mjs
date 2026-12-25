@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url"
 import ts from "../../node_modules/typescript/lib/typescript.js"
 
 const chatRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..")
-const require = createRequire(resolve(chatRoot, "package.json"))
+const require = createRequire(resolve(chatRoot, "../package.json"))
 const modules = new Map()
 async function load(relative) {
   const path = resolve(chatRoot, relative)

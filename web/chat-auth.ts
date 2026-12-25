@@ -1,5 +1,5 @@
 /**
- * Gate for /app/api/chat. The chat Worker answers with the owner's SGym data
+ * Gate for /app/api/chat. The Coach handler answers with the owner's SGym data
  * and OpenRouter key, so only the owner's Convex sign-in may use it.
  *
  * Convex Auth issues RS256 JWTs: iss = the deployment's site URL,

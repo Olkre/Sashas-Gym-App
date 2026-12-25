@@ -15,7 +15,9 @@ try {
     // routing test only needs to establish which handler receives the request.
     plugins: [{ name: 'pi-route-fixture', setup(builder) {
       builder.onResolve({ filter: /^\.\/pi-agent$/ }, () => ({ path: 'pi-route-fixture', namespace: 'fixture' }));
-      builder.onLoad({ filter: /.*/, namespace: 'fixture' }, () => ({ contents: 'export class SGymPiAgent {}; export function handlePiRequest() { return new Response("private Pi bridge", {status: 401}); }' }));
+      builder.onResolve({ filter: /^\.\/chat\/worker$/ }, () => ({ path: 'coach-route-fixture', namespace: 'fixture' }));
+      builder.onLoad({ filter: /pi-route-fixture/, namespace: 'fixture' }, () => ({ contents: 'export class SGymPiAgent {}; export function handlePiRequest() { return new Response("private Pi bridge", {status: 401}); }' }));
+      builder.onLoad({ filter: /coach-route-fixture/, namespace: 'fixture' }, () => ({ contents: 'export default { fetch() { return new Response("coach fixture"); } }' }));
     } }],
   });
   const { appHref, appPathname, isAppPath } = await import(pathToFileURL(path.join(temp, 'src/app-paths.mjs')));

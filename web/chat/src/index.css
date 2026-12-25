@@ -5,7 +5,7 @@
 @import "streamdown/styles.css";
 
 /* Lets Tailwind see the classes Streamdown uses for markdown replies. */
-@source "../node_modules/streamdown/dist/*.js";
+@source "../../node_modules/streamdown/dist/*.js";
 /* Scan the chat's own files even when another app (web/) builds it. */
 @source "./";
 

@@ -4,7 +4,6 @@
   "main": "worker.ts",
   "compatibility_date": "2026-09-21",
   "compatibility_flags": ["nodejs_compat"],
-  "secrets": { "required": ["SGYM_PI_BRIDGE_SECRET"] },
   "durable_objects": {
     "bindings": [{ "name": "SGYM_PI_AGENT", "class_name": "SGymPiAgent" }]
   },
@@ -27,15 +26,15 @@
     "not_found_handling": "none",
     "html_handling": "none"
   },
-  // Only this SGym user may call the legacy chat Worker (see chat-auth.ts).
+  // Configure your own backend and owner for the legacy Coach handler (see chat-auth.ts).
   "vars": {
-    "CONVEX_SITE_URL": "https://cheerful-egret-677.convex.site",
-    "CHAT_OWNER_USER_ID": "j9740q5764v59xmwn6637kt4hd81bpvg"
+    "CONVEX_SITE_URL": "",
+    "CHAT_OWNER_USER_ID": "",
+    "SGYM_MCP_URL": "",
+    "SGYM_CUSTOM_MODEL_EMAIL": ""
   },
   "services": [
-    { "binding": "LANDING", "service": "gymapplanding" },
-    // /app/api/chat and /app/api/exercise-icon go to the chat Worker (chat/).
-    { "binding": "CHAT", "service": "sgym-chat" }
+    { "binding": "LANDING", "service": "gymapplanding" }
   ],
   "observability": { "enabled": true }
 }

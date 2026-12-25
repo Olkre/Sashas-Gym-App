@@ -2,9 +2,8 @@ import type { WorkoutSession } from "./sse"
 import type { ChatTransport } from "./transport"
 
 /*
- * Where the chat runs. Standalone it owns /chat/:id and calls /api/*.
- * The SGym web app embeds it at /app/chat and routes through its own
- * navigation, so it overrides these with configureChatHost().
+ * Where the Coach UI runs. The web app configures its routes,
+ * navigation, authentication headers and transport through configureChatHost().
  */
 
 export type ChatHost = {
@@ -16,7 +15,7 @@ export type ChatHost = {
   navigate: (path: string, options: { replace: boolean }) => void
   /** Extra request headers for the API, e.g. the host's sign-in. */
   headers: () => Record<string, string>
-  /** Omit for standalone Worker chat; supply for the authenticated Coach. */
+  /** Omit for the legacy owner-only handler; supply for the shared Coach. */
   transport?: ChatTransport
 }
 

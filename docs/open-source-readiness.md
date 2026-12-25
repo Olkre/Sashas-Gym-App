@@ -20,12 +20,11 @@ In another terminal, finish the environment setup for the same deployment. The r
 ```sh
 npx convex env set SITE_URL https://your-deployment.convex.site
 npx convex env set WEB_SITE_URL http://localhost:5173/app
-npm ci --prefix chat
 npm ci --prefix web
 cp -n web/.env.example web/.env.local
 ```
 
-Set `VITE_CONVEX_URL` in `web/.env.local` to the deployment URL printed by the CLI. The `chat` install supplies the embedded chat UI’s dependencies. Start Vite from the root.
+Set `VITE_CONVEX_URL` in `web/.env.local` to the deployment URL printed by the CLI. Start Vite from the root.
 
 ```sh
 npm run dev --prefix web

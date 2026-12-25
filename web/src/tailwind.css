@@ -3,7 +3,7 @@
  * Tailwind, the shadcn theme tokens and the chat styles; the web app adds
  * its own sources and page tokens on top.
  */
-@import "../../chat/src/index.css";
+@import "../chat/src/index.css";
 @source "./";
 
 :root {

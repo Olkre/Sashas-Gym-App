@@ -1,5 +1,4 @@
-// Serves the built app and handles /api/chat: it calls OpenRouter with the
-// key and runs SGym MCP tools, so neither secret reaches the browser.
+// Handles legacy Coach endpoints behind the web Worker’s owner authorization.
 
 import { runAgent, UpstreamError } from "./server/agent"
 import { openToolCatalog, sealToolCatalog, SgymMcp } from "./server/mcp"

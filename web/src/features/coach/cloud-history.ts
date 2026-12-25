@@ -1,5 +1,5 @@
 import type { ChatMessage, HistoryStore } from '@sgym/chat'
-import { splitAttachmentText } from '../../../../chat/src/lib/attachments'
+import { splitAttachmentText } from '../../../chat/src/lib/attachments'
 
 type Conversation = ReturnType<HistoryStore['loadHistory']>[number]
 export type CloudSummary = { scopeUserId: string; id: string; title: string; updatedAt: number; model: string; running: boolean }

@@ -1,17 +1,17 @@
 /**
  * The chat app lives in ../chat and is type-checked there (its "@/" alias
- * points at chat/src). The web app only sees this surface, resolved by the
+ * points at web/chat/src). The web app only sees this surface, resolved by the
  * chat-embed plugin in vite.config.ts.
  */
 declare module '@sgym/chat' {
   import type { ReactNode, JSX } from 'react'
 
-  export type ChatModelOption = import('../../chat/src/lib/models').ChatModelOption
-  export type HistoryStore = import('../../chat/src/lib/history').HistoryStore
+  export type ChatModelOption = import('../chat/src/lib/models').ChatModelOption
+  export type HistoryStore = import('../chat/src/lib/history').HistoryStore
   export function createHistoryStore(key: string): HistoryStore
-  export type ComposerInputProps = import('../../chat/src/lib/composer-input').ComposerInputProps
-  export type MentionFinder = import('../../chat/src/lib/mentions').MentionFinder
-  export type MentionSpan = import('../../chat/src/lib/mentions').MentionSpan
+  export type ComposerInputProps = import('../chat/src/lib/composer-input').ComposerInputProps
+  export type MentionFinder = import('../chat/src/lib/mentions').MentionFinder
+  export type MentionSpan = import('../chat/src/lib/mentions').MentionSpan
   export function rehypeMentions(find: MentionFinder): () => (tree: import('hast').Root) => void
   export function MentionText(props: { text: string; find?: MentionFinder }): JSX.Element
   export type ChatAppProps = {
@@ -42,14 +42,14 @@ declare module '@sgym/chat' {
   }
   export function ChatApp(props?: ChatAppProps): JSX.Element
 
-  export type ChatTransport = import('../../chat/src/lib/transport').ChatTransport
-  export type ChatRequest = import('../../chat/src/lib/transport').ChatRequest
-  export type WarmCatalog = import('../../chat/src/lib/transport').WarmCatalog
-  export type ChatMessage = import('../../chat/src/lib/message').ChatMessage
-  export type ChatEvent = import('../../chat/src/lib/sse').ChatEvent
+  export type ChatTransport = import('../chat/src/lib/transport').ChatTransport
+  export type ChatRequest = import('../chat/src/lib/transport').ChatRequest
+  export type WarmCatalog = import('../chat/src/lib/transport').WarmCatalog
+  export type ChatMessage = import('../chat/src/lib/message').ChatMessage
+  export type ChatEvent = import('../chat/src/lib/sse').ChatEvent
 
   export type ChatHost = {
-    addWorkoutToSession?: (workout: import('../../chat/src/lib/sse').WorkoutSession) => Promise<void>
+    addWorkoutToSession?: (workout: import('../chat/src/lib/sse').WorkoutSession) => Promise<void>
     basePath: string
     apiBase: string
     navigate: (path: string, options: { replace: boolean }) => void

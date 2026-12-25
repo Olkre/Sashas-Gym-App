@@ -1,6 +1,6 @@
 # Deploying SGym
 
-This guide covers how each part of SGym gets to production: the Convex backend, the web app and its gateway Worker, the chat Worker, the landing site, the iOS app and the Android app. Each section lists prerequisites, the secrets it needs (names only, never values), the commands, the CI workflow that runs it, and known issues.
+This guide covers how each part of SGym gets to production: the Convex backend, the web app and its gateway Worker, the landing site, the iOS app and the Android app. Each section lists prerequisites, the secrets it needs (names only, never values), the commands, the CI workflow that runs it, and known issues.
 
 Status notes are as of 2026-11-28. Anything marked **Unconfirmed** could not be checked from the repository alone.
 
@@ -11,7 +11,6 @@ Status notes are as of 2026-11-28. Anything marked **Unconfirmed** could not be 
 | `convex/` | Convex, production `cheerful-egret-677`, test `giant-bat-945` | `npm run convex:deploy` from the repo root | No workflow; deployed by hand |
 | `web/` | Cloudflare Worker `sgym-web` on `sgym.fyi` (gateway) | `npm run deploy` in `web/` | [Deploy web](../.github/workflows/deploy-web.yml) never succeeded: token blocks runner IPs |
 | `landing/` | Cloudflare Worker `gymapplanding` | `npm run deploy` in `landing/` | [Deploy landing site](../.github/workflows/deploy-landing.yml) never succeeded: same token |
-| `chat/` | Cloudflare Worker `sgym-chat` | `npm run deploy` in `chat/` | No workflow; deployed by hand |
 | `ios/` | App Store, bundle `com.oleksandrkre.sashasgymconvex` | Xcode Cloud, or fastlane `beta` / `app_store` | Xcode Cloud on `main` and `prod`; GitHub [TestFlight](../.github/workflows/testflight.yml) and [App Store Release Build](../.github/workflows/app-store-release.yml) workflows not set up |
 | `android/` | Google Play app Sashas Gym (`com.sgym.app`), internal testing | `bundle exec fastlane android internal` in `android/` | [Android to Play (internal)](../.github/workflows/android-play-internal.yml), manual, on the self-hosted Linux runner |
 
@@ -19,7 +18,7 @@ Status notes are as of 2026-11-28. Anything marked **Unconfirmed** could not be 
 ## Deploy order
 
 1. **Convex first.** Many client features need a new or changed Convex function to be live before the client ships (`ios/README.md` and `android/README.md` call these out as "Deploy … before distributing this client"). Deploy the backend, then the clients that depend on it.
-2. **`landing` and `chat` before `web`.** The `sgym-web` Worker has service bindings to `gymapplanding` (`LANDING`) and `sgym-chat` (`CHAT`), so those Workers must already exist in the Cloudflare account when `web` deploys.
+2. **`landing` before `web`.** The web Worker binds to `gymapplanding` (`LANDING`), which must exist when `web` deploys.
 3. **Native apps last**, once the backend they call is live.
 
 ## Convex backend
@@ -83,14 +82,13 @@ To fix it, open the token in the Cloudflare dashboard (My Profile → API Tokens
 
 ## Web app and gateway (`web/`)
 
-The `sgym-web` Worker is the gateway for `sgym.fyi`. It serves the Vite app under `/app`, passes `/` to the landing Worker through the `LANDING` binding, sends `/app/api/chat` and `/app/api/exercise-icon` to the chat Worker through the `CHAT` binding, and hosts the `SGymPiAgent` Durable Object. Its config is [`web/wrangler.jsonc`](../web/wrangler.jsonc), which attaches the custom domains `sgym.fyi` and `www.sgym.fyi`.
+The `sgym-web` Worker is the gateway for `sgym.fyi`. It serves the Vite app under `/app`, passes `/` to the landing Worker through the `LANDING` binding, handles `/app/api/chat` and `/app/api/exercise-icon` directly, and hosts the `SGymPiAgent` Durable Object. Its config is [`web/wrangler.jsonc`](../web/wrangler.jsonc), which attaches the custom domains `sgym.fyi` and `www.sgym.fyi`.
 
-**Prerequisites:** Node.js 22 (the version CI uses). The web build compiles source from `chat/`, so install both:
+**Prerequisites:** Node.js 22 (the version CI uses). The web and Coach code share one package:
 
 ```sh
 cd web
 npm ci
-npm ci --prefix ../chat
 ```
 
 **Build-time variables** (set in `web/.env.local` locally; GitHub secrets in CI):
@@ -98,9 +96,9 @@ npm ci --prefix ../chat
 - `VITE_CONVEX_URL`: the Convex deployment URL. The checked-in local configuration may point at production, so check it before testing.
 - `VITE_CONVEX_SITE_URL`: the deployment's `.convex.site` URL.
 - `VITE_POSTHOG_PROJECT_TOKEN`, `VITE_POSTHOG_HOST`: optional analytics; disabled when the token is empty. The most recent CI run built with an empty token, so the secret appears not to be set.
-- `VITE_SHARED_COACH`: optional; `false` restores the legacy owner-only chat Worker.
+- `VITE_SHARED_COACH`: optional; `false` restores the legacy owner-only Coach handler.
 
-**Worker secret:** `SGYM_PI_BRIDGE_SECRET` is listed as required in `wrangler.jsonc`. Set it once with `npx wrangler secret put SGYM_PI_BRIDGE_SECRET` from `web/`, using the same value as on Convex (see [Pi Durable setup](coach-agent.md#sgym-pi-durable-comparison)). Non-secret settings (`CONVEX_SITE_URL`, `CHAT_OWNER_USER_ID`) are `vars` in `wrangler.jsonc`.
+**Optional Pi bridge secret:** Set `SGYM_PI_BRIDGE_SECRET` once with `npx wrangler secret put SGYM_PI_BRIDGE_SECRET` from `web/` if using the Pi comparison, using the same value as on Convex (see [Pi Durable setup](coach-agent.md#sgym-pi-durable-comparison)). Non-secret settings (`CONVEX_SITE_URL`, `CHAT_OWNER_USER_ID`) are `vars` in `wrangler.jsonc`.
 
 **Deploy by hand:**
 
@@ -109,7 +107,7 @@ cd web
 npm run deploy   # tsc, Vite build, then wrangler deploy
 ```
 
-**CI:** [Deploy web](../.github/workflows/deploy-web.yml) runs on pushes to `main` that touch `web/**` or the workflow file, and on demand. It needs `VITE_CONVEX_URL`, `VITE_CONVEX_SITE_URL`, `VITE_POSTHOG_PROJECT_TOKEN`, `VITE_POSTHOG_HOST`, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. It has never succeeded; see [the known issue](#known-issue-the-cloudflare-token-is-rejected). Note that a change only under `chat/` doesn't trigger it, even though the web build includes `chat/` source.
+**CI:** [Deploy web](../.github/workflows/deploy-web.yml) runs on demand. It needs `VITE_CONVEX_URL`, `VITE_CONVEX_SITE_URL`, `VITE_POSTHOG_PROJECT_TOKEN`, `VITE_POSTHOG_HOST`, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. It has never succeeded; see [the known issue](#known-issue-the-cloudflare-token-is-rejected).
 
 **Check after deploying:** `node scripts/regression/WebAppRoutingRegression.mjs` and `node scripts/regression/WebAuthRedirectRegression.mjs` cover routing, legacy redirects, landing delegation and sign-in returns.
 
@@ -126,26 +124,26 @@ cd landing
 npm ci
 ```
 
-**Build-time variables:** `VITE_CONVEX_URL` (CI hard-codes the production URL), and optionally `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` to turn on Cloudflare Web Analytics.
+**Build-time variables:** `VITE_CONVEX_URL` (supplied by the workflow secret), and optionally `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` to turn on Cloudflare Web Analytics.
 
 **Deploy by hand:** `npm run deploy` from `landing/` (Astro build, then `wrangler deploy`).
 
-**CI:** [Deploy landing site](../.github/workflows/deploy-landing.yml) runs on pushes to `main` that touch `landing/**`, `.gitmodules` or the workflow file, and on demand. Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and optionally `CLOUDFLARE_WEB_ANALYTICS_TOKEN`. It fails for the same token reason as web.
+**CI:** [Deploy landing site](../.github/workflows/deploy-landing.yml) runs on demand. Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and optionally `CLOUDFLARE_WEB_ANALYTICS_TOKEN`. It fails for the same token reason as web.
 
-## Chat Worker (`chat/`)
+## Legacy Coach endpoints
 
-The `sgym-chat` Worker ([`chat/wrangler.jsonc`](../chat/wrangler.jsonc)) streams Coach replies from OpenRouter and is called by the gateway through the `CHAT` binding. There is no CI workflow for it.
+The web Worker handles the legacy owner-only Coach endpoints. Before deploying,
+configure `CONVEX_SITE_URL` and `CHAT_OWNER_USER_ID` for your own deployment in
+`web/wrangler.jsonc`, then set `OPENROUTER_API_KEY` and `SGYM_MCP_TOKEN` as
+Worker secrets from `web/`. Existing secrets on a separate `sgym-chat` Worker
+are not transferred automatically. `SGYM_MCP_URL` can override the default
+`<CONVEX_SITE_URL>/mcp`; `SGYM_CUSTOM_MODEL_EMAIL` optionally enables custom
+model IDs for one account. The shared Coach uses the Convex deployment's own
+OpenRouter configuration.
 
-**Secrets** (set once from `chat/`):
-
-```sh
-npx wrangler secret put OPENROUTER_API_KEY
-npx wrangler secret put SGYM_MCP_TOKEN   # only for SGym tools
-```
-
-**Deploy:** `npm ci && npm run deploy` from `chat/`.
-
-The Worker has no sign-in of its own; see the warning in [`chat/README.md`](../chat/README.md#deploy) before exposing its URL.
+The older chat and warm endpoints remain restricted to the configured owner.
+The exercise-icon redirect stays public. Do not expose an unguarded handler
+with a personal MCP token.
 
 ## iOS app (`ios/`)
 
@@ -275,5 +273,5 @@ All names below are GitHub Actions repository secrets unless noted. Values never
 | `ANDROID_UPLOAD_KEYSTORE_BASE64`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` | Android to Play (internal) |
 | `SGYM_GOOGLE_WEB_CLIENT_ID` | Android to Play (optional) |
 | `SGYM_PI_BRIDGE_SECRET` | Wrangler secret on `sgym-web`, and Convex env |
-| `OPENROUTER_API_KEY`, `SGYM_MCP_TOKEN` | Wrangler secrets on `sgym-chat`; `OPENROUTER_API_KEY` also on Convex |
+| `OPENROUTER_API_KEY`, `SGYM_MCP_TOKEN` | Wrangler secrets on `sgym-web` for legacy Coach; `OPENROUTER_API_KEY` also on Convex |
 | `CONVEX_DEPLOY_KEY` | Not used yet; needed if Convex deploys move to CI |

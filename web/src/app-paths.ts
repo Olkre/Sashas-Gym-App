@@ -16,7 +16,7 @@ export function appPathname(pathname: string): string {
   return path.replace(/(.)\/$/, '$1')
 }
 
-/** The embedded chat app (../chat) owns /app/chat and /app/chat/:id. */
+/** The embedded Coach UI (web/chat) owns /app/chat and /app/chat/:id. */
 export function isChatPath(path: string) {
   return path === '/chat' || path.startsWith('/chat/') || isEmbeddedChatPath(path)
 }

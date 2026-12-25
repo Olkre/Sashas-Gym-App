@@ -1,9 +1,9 @@
-import type { ChatTransport } from "../../chat/src/lib/transport"
-import type { ChatEvent } from "../../chat/src/lib/sse"
-import { questionHistoryText } from "../../chat/src/lib/questions"
-import { requestContent } from "../../chat/src/lib/attachments"
+import type { ChatTransport } from "../../web/chat/src/lib/transport"
+import type { ChatEvent } from "../../web/chat/src/lib/sse"
+import { questionHistoryText } from "../../web/chat/src/lib/questions"
+import { requestContent } from "../../web/chat/src/lib/attachments"
 import { createCoachClient } from "./stream"
-import { isCustomModelId } from "../../chat/src/lib/models"
+import { isCustomModelId } from "../../web/chat/src/lib/models"
 
 /** Adapt the canonical Convex stream to the reusable chat UI. Rich blocks stay
  * in the transcript and require the host's SGym rich-content renderer. */

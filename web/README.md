@@ -3,8 +3,13 @@
 Vite/React client for the shared SGym Convex backend. Copy `.env.example` to
 `.env.local` and set `VITE_CONVEX_URL`. Set `VITE_CONVEX_SITE_URL` if your
 deployment serves HTTP actions on a separate address outside the standard
-Convex Cloud URL convention. Run `npm ci`, `npm ci --prefix ../chat`, then
-`npm run dev`. The app runs under `/app/`. The root site belongs to `landing/`.
+Convex Cloud URL convention. Run `npm ci`, then `npm run dev`. The app runs under `/app/`. The root site belongs to `landing/`.
+
+For the legacy owner-only Coach endpoints or generated exercise icons in local
+development, build once with `npm run build`, copy `.dev.vars.example` to
+`.dev.vars`, configure your own backend and credentials, and start
+`npm run dev:worker` in a second terminal. Vite proxies those API requests to
+the local web Worker. The shared Coach uses Convex directly.
 
 The hosted deployment supplies its URL in the web build environment. For a new
 backend, follow the [fresh deployment guide](../docs/open-source-readiness.md#run-the-web-app-on-your-own-development-backend).

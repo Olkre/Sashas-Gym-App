@@ -23,7 +23,7 @@ import { workoutTitle } from "@/lib/workout-title"
  * exercise-icons), the same drawings the iOS app and web dashboard use.
  */
 const ICON_URLS = import.meta.glob<string>(
-  "../../../shared/exercise-icons/*.svg",
+  "../../../../shared/exercise-icons/*.svg",
   { eager: true, query: "?url", import: "default" }
 )
 const ICONS = new Map(

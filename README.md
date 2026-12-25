@@ -47,7 +47,6 @@ Follow the [Convex Auth manual setup](https://labs.convex.dev/auth/setup/manual)
 In a second terminal, from the repository root:
 
 ```sh
-npm ci --prefix chat
 npm ci --prefix web
 cp web/.env.example web/.env.local
 ```
@@ -90,10 +89,9 @@ Set `VITE_CONVEX_URL` in `landing/.env`, then run `npm run dev --prefix landing`
 | --- | --- |
 | [`ios/`](ios/) | Native iOS app and widget extension. |
 | [`android/`](android/) | Native Kotlin and Jetpack Compose app. |
-| [`web/`](web/) | Vite and React training app. |
+| [`web/`](web/) | Vite and React training app, including the Coach interface and Worker. |
 | [`convex/`](convex/) | Shared backend, schema, authentication, and MCP tools. |
 | [`landing/`](landing/) | Astro marketing site and body-map demo. |
-| [`chat/`](chat/) | Standalone chat app and embedded Coach UI. |
 | [`shared/`](shared/) | Shared assets and Coach code. |
 
 For feature entry points, data flows, and focused checks, see the [codebase map](docs/codebase-map.md).

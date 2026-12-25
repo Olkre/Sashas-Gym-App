@@ -8,7 +8,7 @@ Use the web chat UI in a chat-only iOS WKWebView, backed by the same authenticat
 
 Canonical backend: Convex `coach.ts`, with per-user authorization, model allowlist, usage accounting, and direct domain tool execution. The current standalone chat Worker remains available during migration. Its configured owner's MCP token must never become the authentication mechanism for embedded iOS or other accounts.
 
-UI: reuse `chat/src/`, with an embed presentation that hides the web application sidebar. Native actions cross a versioned, allowlisted bridge. Auth tokens stay out of URLs, logs, and persistent web storage. The embed must fail closed if auth/bridge setup fails.
+UI: reuse `web/chat/src/`, with an embed presentation that hides the web application sidebar. Native actions cross a versioned, allowlisted bridge. Auth tokens stay out of URLs, logs, and persistent web storage. The embed must fail closed if auth/bridge setup fails.
 
 History: account-scoped server threads and messages, not a shared browser-local transcript. Evaluate `@convex-dev/agent` before adding message storage. Existing browser localStorage and native UserDefaults histories require explicit, idempotent import with stable legacy IDs; preserve local copies until import is verified.
 
@@ -23,9 +23,9 @@ History: account-scoped server threads and messages, not a shared browser-local 
 
 ## Repository entry points
 
-- `chat/src/lib/chat.ts`, `chat/src/lib/sse.ts`: web request/event contract.
-- `chat/src/lib/host.ts`, `chat/src/embed.tsx`, `chat/src/App.tsx`: host configuration and UI.
-- `chat/src/lib/history.ts`: current browser-local threads.
+- `web/chat/src/lib/chat.ts`, `web/chat/src/lib/sse.ts`: web request/event contract.
+- `web/chat/src/lib/host.ts`, `web/chat/src/embed.tsx`, `web/chat/src/App.tsx`: host configuration and UI.
+- `web/chat/src/lib/history.ts`: current browser-local threads.
 - `web/src/app/chat-access.tsx`: sign-in requirement and legacy rollback access.
 - `web/src/main.tsx`, `web/src/app/AppShell.tsx`: embedded React setup.
 - `web/src/HomeDashboard.tsx`: existing Convex SSE consumer and legacy rich-card protocol.
@@ -49,17 +49,17 @@ History: account-scoped server threads and messages, not a shared browser-local 
   - Passed backend TypeScript, `SharedCoachHttpRegression.mjs`, `SharedCoachStreamRegression.mjs`, and all 30 `CoachAgentRegression.mjs` scenarios. Convex CLI regenerated `api.d.ts` and deployed development `giant-bat-945` successfully. Live development POST without sign-in returned 401/no-store, OPTIONS returned 204. A disposable development fixture signed in successfully; caller identity injection returned 400 and a valid authenticated request reached the model allowlist (invalid fixture model, no LLM call). No production deployment.
 
 - **2026-10-27 — Host capabilities and isolated history:** reusable ChatApp now accepts an explicit transport, model catalog, rich-reply renderer, image capability and HistoryStore. Explicit transport is captured per run and used for warm-up; switching accounts can remount/abort all old runs without rebinding them to new credentials. `createHistoryStore` captures its namespace, keeping delayed writes and deletes in their original account/deployment. Legacy browser exports remain compatible; no history has been imported or migrated.
-  - Passed `node chat/scripts/history-scope-regression.mjs`, transport regression, chat build and web TypeScript check. Model selection now accepts custom server IDs and handles an empty/changed catalog without falling back to the static Worker list.
+  - Passed `node web/chat/scripts/history-scope-regression.mjs`, transport regression, chat build and web TypeScript check. Model selection now accepts custom server IDs and handles an empty/changed catalog without falling back to the static Worker list.
 
 - **2026-10-27 — Convex stream foundation:** `shared/coach/stream.ts` provides a UI-independent authenticated client and named-SSE reader for the existing `/coach/stream` endpoint. The host supplies a fresh token for every request. Requests reject unsupported fields/images, require an HTTPS origin, omit cookies, reject redirects, and never automatically retry writes. The reader preserves complete activity/chart and completion payloads, handles UTF-8/CRLF/multiline frames, cancels readers, bounds frame size, and fails on EOF without `done`.
   - The legacy `web/src/HomeDashboard.tsx` Convex consumer now uses this parser, preserving its existing auth/guest request flow. The primary `/app/chat` and embedded preview still use the Worker; `createCoachClient` is ready for their future transport adapter but is not wired to them.
-  - Moved reusable message types into `chat/src/lib/message.ts` so the web host can import transport types without importing the chat runtime's private aliases. Existing imports from `lib/chat` remain compatible.
-  - Passed `node scripts/regression/SharedCoachStreamRegression.mjs` and `node chat/scripts/transport-regression.mjs`, chat/web builds, chat focused ESLint, and shared client lint via web's config/stdin. Web HomeDashboard has seven existing lint errors; baseline comparison distinguishes existing errors from this change. No native source or Convex functions changed in this migration.
+  - Moved reusable message types into `web/chat/src/lib/message.ts` so the web host can import transport types without importing the chat runtime's private aliases. Existing imports from `lib/chat` remain compatible.
+  - Passed `node scripts/regression/SharedCoachStreamRegression.mjs` and `node web/chat/scripts/transport-regression.mjs`, chat/web builds, chat focused ESLint, and shared client lint via web's config/stdin. Web HomeDashboard has seven existing lint errors; baseline comparison distinguishes existing errors from this change. No native source or Convex functions changed in this migration.
 - **2026-10-27 — Embedded preview:** added `ChatApp presentation="embedded"` and `/app/coach-embed[/thread-id]`. Preview hides all sidebar navigation, retains chat title/new-chat/composer, uses the existing auth/owner gate and Worker transport. It does not yet accept native credentials or sync history. Normal `/app/chat` is unchanged.
   - Passed chat/web production builds and focused lint. In-app browser confirmed `data-chat-presentation=embedded`, zero sidebar nodes, visible composer, and no horizontal overflow. Native keyboard/safe-area behavior still requires device testing.
   - Route: open `http://127.0.0.1:5173/app/coach-embed` signed in as the existing chat owner. This is a UI preview, not an enabled iOS replacement.
-- **2026-10-27 — Transport seam:** `chat/src/lib/transport.ts` defines the host request/stream contract. `configureChatHost({ transport })` routes sends and optional metadata warming to the supplied backend. No custom-transport error falls back to the legacy owner-token Worker. Existing Worker remains the default. Exported transport/message/event types from `chat/src/embed.tsx`. This is an integration seam, not yet a Convex adapter or backend cutover.
-  - Passed: `node chat/scripts/transport-regression.mjs` (request fields/time zone, images preserved for adapters, event errors, abort, warm isolation, legacy compatibility); `npm run build --prefix chat`; focused ESLint for changed transport files.
+- **2026-10-27 — Transport seam:** `web/chat/src/lib/transport.ts` defines the host request/stream contract. `configureChatHost({ transport })` routes sends and optional metadata warming to the supplied backend. No custom-transport error falls back to the legacy owner-token Worker. Existing Worker remains the default. Exported transport/message/event types from `web/chat/src/embed.tsx`. This is an integration seam, not yet a Convex adapter or backend cutover.
+  - Passed: `node web/chat/scripts/transport-regression.mjs` (request fields/time zone, images preserved for adapters, event errors, abort, warm isolation, legacy compatibility); `npm run build --prefix web`; focused ESLint for changed transport files.
   - Prior feature work saved separately in `e118bf3`; chat/web builds, first-pass regression, warm auth regression, exercise performance regression, backend TypeScript and diff whitespace checks passed before checkpointing.
 - **2026-10-27 — Plan checkpoint:** inspected runtime boundaries and current auth/history flows. Recorded phased rollout and acceptance gates. No migration or production deployment performed.
 

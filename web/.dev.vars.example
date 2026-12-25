@@ -1,0 +1,10 @@
+# Local web Worker configuration. Copy to .dev.vars and fill in your own values.
+# The current shared Coach uses Convex; these secrets enable the legacy owner-only handler.
+CONVEX_SITE_URL=https://your-deployment.convex.site
+CHAT_OWNER_USER_ID=your-convex-user-id
+# Optional override; otherwise derived from CONVEX_SITE_URL.
+SGYM_MCP_URL=
+SGYM_CUSTOM_MODEL_EMAIL=
+OPENROUTER_API_KEY=
+SGYM_MCP_TOKEN=
+SGYM_PI_BRIDGE_SECRET=

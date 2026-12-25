@@ -29,11 +29,7 @@ When changing a Convex function:
 
 ### Web
 
-`web/` is a separate Vite/React client. Its only runtime Convex configuration is `VITE_CONVEX_URL`; do not assume Expo environment variables are available there. Its production deployment is Cloudflare Workers via `.github/workflows/deploy-web.yml`.
-
-### Jev Chat
-
-`jev-chat/` has its own instructions in [`jev-chat/AGENTS.md`](jev-chat/AGENTS.md). Those instructions apply to all files below that directory and take precedence over this guide. In particular, Jev must choose among code-defined options; do not add free-text model generation to the tool pipeline.
+`web/` is a separate Vite/React client. Its only runtime Convex configuration is `VITE_CONVEX_URL`; do not assume Expo environment variables are available there. Its Coach interface and legacy API handler live under `web/chat/`; the web Worker deploys through `.github/workflows/deploy-web.yml`.
 
 ### Marketing website
 
@@ -56,11 +52,6 @@ npm ci --prefix landing/body-map && cd landing && npm ci && npm run build
 # Native Android (from android/)
 cd android && ./gradlew testDebugUnitTest :core:model:test :app:assembleRelease
 
-# Standalone chat
-cd chat && npm run build && npm run lint
-
-# Jev Chat — follow jev-chat/AGENTS.md
-cd jev-chat && pnpm format && pnpm lint:fix && pnpm test && pnpm typecheck
 ```
 
 For behavior covered by a focused script, run it directly from the repository root. The scripts use multiple runtimes, so do not invoke every file as Swift:
@@ -84,7 +75,7 @@ Fast Gym DEBUG builds accept `-FastGymStartOnLaunch` (presses Start session afte
 - Never commit `.env`, `.env.local`, API keys, MCP tokens, Convex tokens, signing material, or production exports.
 - Use `.env.example` / `.env.local.example` as the template for new local settings.
 - Do not edit `convex/_generated/` by hand.
-- Avoid changing lockfiles or package-manager choice unless dependency work requires it. The root and web use npm, and Jev Chat uses pnpm.
+- Avoid changing lockfiles or package-manager choice unless dependency work requires it. The root and web use npm.
 
 ## Change discipline
 

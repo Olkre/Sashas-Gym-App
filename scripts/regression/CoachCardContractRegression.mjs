@@ -12,7 +12,7 @@ async function load(path) {
   return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
 }
 const { parseBlock, CARD_TITLE_DEFAULTS } = await load(resolve(root, 'web/src/features/coach/card-contract.ts'))
-const { combinedAttachmentText, requestContent, splitAttachmentText, ATTACHMENT_MESSAGE_LIMIT } = await load(resolve(root, 'chat/src/lib/attachments.ts'))
+const { combinedAttachmentText, requestContent, splitAttachmentText, ATTACHMENT_MESSAGE_LIMIT } = await load(resolve(root, 'web/chat/src/lib/attachments.ts'))
 
 // Missing or blank titles fall back to the same names as iOS.
 assert.deepEqual(CARD_TITLE_DEFAULTS, {
