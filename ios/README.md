@@ -1,4 +1,4 @@
-# FastGym (ships as SGym)
+# Sasha’s Gym for iOS
 
 Feature entry points are grouped in `FastGym/features/{auth,home,workout,history,exercises,coach,settings}/`, matching the feature domains in Android and web. Supporting Swift files remain in `FastGym/`. See the [cross-platform map](../docs/cross-platform-alignment.md) for corresponding files.
 

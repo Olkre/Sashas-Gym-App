@@ -76,7 +76,7 @@ The live workout is local-first. Every edit is written to the `workout_draft` ro
 
 ### Session screen
 
-`feature:workout` mirrors Fast Gym iOS (`SessionViewController`, `ExercisePagerViewController`, `ExerciseLogViewController`). The catalogue grouping, weekly-target ordering, search ranking and set suggestions are plain Kotlin in `core:model` `SessionCatalog.kt`, with unit tests.
+`feature:workout` mirrors the iOS app (`SessionViewController`, `ExercisePagerViewController`, `ExerciseLogViewController`). The catalogue grouping, weekly-target ordering, search ranking and set suggestions are plain Kotlin in `core:model` `SessionCatalog.kt`, with unit tests.
 
 - **Catalogue**: exercises are grouped by muscle group in three-per-width card rows, or a grid when one muscle is selected. Groups with an exercise in this workout come first, then groups by least-complete weekly target. Tapping a group title filters to it. Type or muscle pills sit above the search bar; the menu button switches between them, and the choice is remembered.
 - **Adding**: tapping a card adds the exercise with no sets and opens its sheet. A search with no match offers Create “name”, which opens the exercise editor prefilled.
@@ -125,11 +125,11 @@ The app uses `com.oleksandrkre.sgym` (`.debug` suffix for debug builds) so it in
 
 The updated `sessions:commitWorkoutSnapshot` backend must be deployed before distributing this client. Development deployment and two-account API checks pass; remaining device/release checks are tracked in the plan.
 
-### File names follow Fast Gym
+### File names follow iOS
 
-Gradle modules stay as they are. Fast Gym feature entry points live in `ios/FastGym/features/` under matching domain names; supporting files remain in `ios/FastGym/`. Corresponding names often change `ViewController` to `Screen`: `SetRowView.swift` ↔ `SetRowView.kt`, `SessionViewController.swift` ↔ `SessionScreen.kt`. See the [cross-platform map](../docs/cross-platform-alignment.md) for counterparts and platform differences.
+Gradle modules stay as they are. iOS feature entry points live in `ios/FastGym/features/` under matching domain names; supporting files remain in `ios/FastGym/`. Corresponding names often change `ViewController` to `Screen`: `SetRowView.swift` ↔ `SetRowView.kt`, `SessionViewController.swift` ↔ `SessionScreen.kt`. See the [cross-platform map](../docs/cross-platform-alignment.md) for counterparts and platform differences.
 
-| Fast Gym (`ios/FastGym/`) | Android |
+| iOS (`ios/FastGym/`) | Android |
 | --- | --- |
 | `SessionViewController.swift` | `feature/workout/…/SessionScreen.kt` |
 | `SessionControlStrip.swift` | `feature/workout/…/SessionControlStrip.kt` |
@@ -165,9 +165,9 @@ Gradle modules stay as they are. Fast Gym feature entry points live in `ios/Fast
 | `CoachMemorySettingsViewController.swift` | `feature/settings/…/CoachMemorySettingsScreen.kt` |
 | `LiftPercentileView.swift` | `feature/exercises/…/LiftPercentileView.kt` |
 
-When you add an Android file for a feature Fast Gym already has, use the iOS name.
+When you add an Android file for a feature the iOS app already has, use the iOS name.
 
-Glyphs come from `FastIcons` in `core:designsystem`, an original set drawn in the style of Fast Gym's SF Symbols (light rounded strokes, four-point sparkles) and named after the iOS symbol each replaces. Use it rather than Material's `Icons.Default`; add a glyph there when iOS uses one that is missing.
+Glyphs come from `FastIcons` in `core:designsystem`, an original set drawn in the style of the iOS app’s SF Symbols (light rounded strokes, four-point sparkles) and named after the iOS symbol each replaces. Use it rather than Material's `Icons.Default`; add a glyph there when iOS uses one that is missing.
 
 ## Next steps
 

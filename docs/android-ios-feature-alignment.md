@@ -2,7 +2,7 @@
 
 Progress updated: November 15, 2026.
 
-Scope: bring the four requested Android features up to Fast Gym (`ios/`) behavior. Implementation is in the native Android app and its existing shared Convex backend. Existing iOS changes were preserved.
+Scope: bring the four requested Android features into alignment with the iOS app (`ios/`). Implementation is in the native Android app and its existing shared Convex backend. Existing iOS changes were preserved.
 
 | Feature | Progress | Implemented | Release checks remaining |
 | --- | --- | --- | --- |

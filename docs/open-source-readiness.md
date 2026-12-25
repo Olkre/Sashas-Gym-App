@@ -1,8 +1,8 @@
 # SGym open-source setup and release checklist
 
-SGym’s first public release should let a contributor create an account on a fresh backend, log an exercise and a set, finish a workout, and find it in History. The web app is the quickest way to try that flow. Fast Gym and Android use the same Convex backend.
+SGym’s first public release should let a contributor create an account on a fresh backend, log an exercise and a set, finish a workout, and find it in History. The web app is the quickest way to try that flow. The iOS and Android apps use the same Convex backend.
 
-Fast Gym also offers an [account-free strength workout log](../ios/README.md#account-free-workout-log) directly from the welcome screen.
+The iOS app also offers an [account-free strength workout log](../ios/README.md#account-free-workout-log) directly from the welcome screen.
 
 ## Run the web app on your own development backend
 
@@ -45,7 +45,7 @@ Open [the training app](http://localhost:5173/app/). Create a test account using
 
 To enable Coach, add `OPENROUTER_API_KEY` through your deployment’s environment settings. Values prefixed with `VITE_` are shipped to the browser. Keep provider keys and other secrets in the deployment environment. Apple and Google sign-in require their own provider setup.
 
-Android requires build-time backend URLs through `sgym.convexUrl` and `sgym.convexTestUrl`. See the [Android setup](../android/README.md). The [Fast Gym setup](../ios/README.md) requires explicit production and test deployment URLs. In-app custom connections and a supported Docker-based installation are still planned.
+Android requires build-time backend URLs through `sgym.convexUrl` and `sgym.convexTestUrl`. See the [Android setup](../android/README.md). The [iOS setup](../ios/README.md) requires explicit production and test deployment URLs. In-app custom connections and a supported Docker-based installation are still planned.
 
 ## Before publishing
 

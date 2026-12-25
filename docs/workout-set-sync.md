@@ -16,9 +16,9 @@ Deleting an already-removed remote row succeeds without decrementing the count a
 
 Row-editor lifecycle flushes enqueue their parent save outside SwiftUI's current update pass. The native detail presenter also discards a detached hosting controller after an external UIKit dismissal so the next exercise tap can open it again.
 
-## Fast Gym outbox recovery
+## iOS outbox recovery
 
-Fast Gym (`ios/FastGym/`) journals workout writes in `WorkoutJournal` and replays them in order. A failure that is not a network error and not an explicit server rejection used to latch `workoutSyncError` and halt the queue until the person tapped Retry, which also blocked **Start**. The store now retries such a failure on its own with a growing delay (2 s doubling to 60 s, at most six automatic attempts per stall). Coming back online, returning to the foreground, **Retry** and **Retry sync** reset the failure count. Explicit rejections are still discarded together with the writes that depend on them.
+The iOS app (`ios/FastGym/`) journals workout writes in `WorkoutJournal` and replays them in order. A failure that is not a network error and not an explicit server rejection used to latch `workoutSyncError` and halt the queue until the person tapped Retry, which also blocked **Start**. The store now retries such a failure on its own with a growing delay (2 s doubling to 60 s, at most six automatic attempts per stall). Coming back online, returning to the foreground, **Retry** and **Retry sync** reset the failure count. Explicit rejections are still discarded together with the writes that depend on them.
 
 `GymStore.startDecision` (see `WorkoutStartRecovery.swift`) tells Home what Start should do: continue the live workout, start one, wait for the connection, ask the person to sign in again, retry the connection, or explain that earlier changes are unsynced. `discardBlockedWorkoutWrite()` drops only the write at the head of the queue and the writes that depend on it, after the person confirms.
 

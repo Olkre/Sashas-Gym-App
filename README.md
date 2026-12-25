@@ -88,7 +88,7 @@ Set `VITE_CONVEX_URL` in `landing/.env`, then run `npm run dev --prefix landing`
 
 | Directory | What's inside |
 | --- | --- |
-| [`ios/`](ios/) | Fast Gym, the current native iOS app, and its widget extension. |
+| [`ios/`](ios/) | Native iOS app and widget extension. |
 | [`android/`](android/) | Native Kotlin and Jetpack Compose app. |
 | [`web/`](web/) | Vite and React training app. |
 | [`convex/`](convex/) | Shared backend, schema, authentication, and MCP tools. |

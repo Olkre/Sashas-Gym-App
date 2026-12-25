@@ -1,6 +1,6 @@
 # Next exercise suggestions
 
-Status: built for Fast Gym (iOS) and Convex, deployed to production on November 16, 2026. Android is not started. See [Implementation](#implementation) for where each part lives and what differs from the original proposal.
+Status: built for the iOS app and Convex, deployed to production on November 16, 2026. Android is not started. See [Implementation](#implementation) for where each part lives and what differs from the original proposal.
 
 ## Goal
 
@@ -19,7 +19,7 @@ A suggestion should come from this person's habits and weekly training gaps firs
 - It lists muscles under 10 direct sets this week, and for each one the exercises the person has done most for it in the last 90 days.
 - For a muscle the person has never trained, it falls back to `exercisePopularityCache`, a ranking of exercises by distinct users over the last 30 days that a cron job refreshes.
 
-Fast Gym shows the result only in the weekly overview inside a workout (`CoachSuggestionsView`).
+The iOS app shows the result only in the weekly overview inside a workout (`CoachSuggestionsView`).
 
 What is missing:
 
