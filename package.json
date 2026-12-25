@@ -1,0 +1,39 @@
+{
+  "name": "sgym-convex",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:public-history": "node scripts/check-public-history.mjs",
+    "bodymap:build": "node scripts/build-bodymap-app.mjs",
+    "convex:dev": "npm run bodymap:build && ./node_modules/.bin/convex dev",
+    "convex:deploy": "npm run bodymap:build && ./node_modules/.bin/convex deploy",
+    "test:app-versions": "vitest run convex/appVersions.test.ts tests/app-version-report.test.ts",
+    "test:auth-session": "vitest run convex/authLifetimes.test.ts tests/auth-session.test.ts",
+    "test:settings-search": "vitest run tests/profile-settings-search.test.ts tests/web-settings-registry.test.ts tests/coach-settings-places.test.ts",
+    "test:dashboard": "node ios-legacy/scripts/DashboardRegression.mjs",
+    "test:agent-lab": "node ios-legacy/scripts/AgentLabRegression.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.68",
+    "@auth/core": "^0.41.3",
+    "@cfworker/json-schema": "^4.1.1",
+    "@convex-dev/agent": "^0.7.8",
+    "@convex-dev/auth": "^0.0.95",
+    "@openai/agents": "^0.20.0",
+    "ai": "^7.0.138",
+    "convex": "^1.48.0",
+    "convex-helpers": "^0.1.129",
+    "convex-mcp-gateway": "^2.0.0",
+    "lucia": "^3.2.2",
+    "openai": "^7.32.0",
+    "pngjs": "^7.0.0",
+    "posthog-node": "^5.55.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "@types/pngjs": "^6.0.5",
+    "convex-test": "^0.0.65",
+    "typescript": "^6.0.2",
+    "vitest": "^5.0.5"
+  }
+}

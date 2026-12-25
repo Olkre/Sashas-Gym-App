@@ -1,0 +1,153 @@
+// Android port of the streak stencil in Fast Gym's StartSessionWave.metal.
+uniform shader before;
+uniform shader after;
+uniform float density;
+uniform float4 view;     // stencil size in dp, elapsed seconds, digit change progress
+uniform float4 numbers;  // normalized bounds of the number row
+uniform float4 phase;    // time since forming and since burning out
+
+float hash(float2 p) {
+    return fract(sin(dot(p, float2(127.1, 311.7))) * 43758.5453);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p), f = fract(p);
+    float2 w = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1, 0)), w.x),
+               mix(hash(i + float2(0, 1)), hash(i + float2(1, 1)), w.x), w.y);
+}
+
+/// Flame noise, 0…1: tall tongues that rise and lick sideways over time.
+float flames(float2 p, float time) {
+    float2 q = float2(p.x / 34.0, p.y / 78.0 + time * 1.9);
+    q.x += sin(q.y * 1.7 + time * 2.3) * 0.35;
+    float n = valueNoise(q) * 0.55;
+    n += valueNoise(q * 2.1 + float2(5.2, time * 1.3)) * 0.3;
+    n += valueNoise(q * 4.3 + float2(1.7, time * 2.6)) * 0.15;
+    return n;
+}
+
+float3 glyph(float2 p, float old, float young) {
+    return max(before.eval(p).rgb * old, after.eval(p).rgb * young);
+}
+
+float3 sampleGlyph(float2 p, bool useBefore) {
+    return useBefore ? before.eval(p).rgb : after.eval(p).rgb;
+}
+
+float3 softGlyph(float2 p, float radius, bool useBefore) {
+    return (sampleGlyph(p, useBefore) * 2.0
+        + sampleGlyph(p + float2(radius, radius), useBefore)
+        + sampleGlyph(p + float2(-radius, radius), useBefore)
+        + sampleGlyph(p + float2(radius, -radius), useBefore)
+        + sampleGlyph(p - float2(radius, radius), useBefore)) / 6.0;
+}
+
+half4 main(float2 pixel) {
+    float age = phase.x;
+    if (age < 0.0) return float4(0);
+    float2 size = view.xy;
+    float2 p = pixel / density;
+    float2 uv = p / size;
+    float time = view.z;
+    float n = flames(p * 1.5, time * 1.5);
+    float n2 = flames(p * 0.8 + float2(40.0, 0.0), time * 1.2);
+
+    // Where the count changes: the two stencils differ there (softened, so
+    // it covers a whole digit and its flames).
+    float3 was = softGlyph(p, 5.0, true);
+    float3 now = softGlyph(p, 5.0, false);
+    float changing = clamp(length(was - now) * 4.0, 0.0, 1.0);
+
+    // The change: the old digit flares (0…0.3), burns away from the bottom
+    // up, gathering pace (0.1…0.55), and the new one rises out of the fire
+    // behind it, quick at first and settling gently (0.3…1): first a haze
+    // of flame, then solid.
+    float change = view.w;
+    float slotY = clamp((uv.y - numbers.y) / (numbers.w - numbers.y), 0.0, 1.0);
+    float key = valueNoise(p / 9.0) * 0.45 + valueNoise(p / 3.5) * 0.15 + (1.0 - slotY) * 0.5;
+    float burnT = clamp((change - 0.1) / 0.45, 0.0, 1.0);
+    float riseT = clamp((change - 0.3) / 0.7, 0.0, 1.0);
+    float burning = burnT * burnT * (3.0 - 2.0 * burnT) * 1.2 - key;
+    float rising = (1.0 - pow(1.0 - riseT, 3.0)) * 1.45 - key;
+    float oldLeft = 1.0 - smoothstep(0.0, 0.03, burning);
+    float newCome = smoothstep(-0.05, 0.3, rising);
+    float old = mix(1.0, oldLeft, changing);
+    float young = mix(1.0, newCome, changing);
+    float flareUp = changing * smoothstep(0.0, 0.2, change) * (1.0 - smoothstep(0.45, 0.7, change));
+    float charring = changing * smoothstep(-0.2, 0.0, burning) * oldLeft * (1.0 - newCome);
+    float emberLine = changing * exp(-pow(abs(burning) / 0.04, 2.0)) * (1.0 - newCome);
+    float whiteHot = changing * smoothstep(-0.05, 0.1, rising) * (1.0 - smoothstep(0.1, 0.7, rising));
+    // Ahead of it, a haze of flame in its shape.
+    float ghost = changing * clamp(now.g * 2.5, 0.0, 1.0) * smoothstep(-0.35, -0.05, rising) * (1.0 - newCome);
+
+    float2 waver = float2((n - 0.5) * 6.0, (n2 - 0.5) * 3.5) * (1.0 + flareUp * 0.8);
+    float3 body = glyph(p + waver, old, young);
+
+    // Tongues: the stencil seen from a little below, so fire climbs off
+    // every top edge (taller on a digit that's catching).
+    float reach = 16.0 + (flareUp + whiteHot) * 26.0;
+    float lift = pow(n2, 1.6) * reach;
+    float2 below = p + float2((n - 0.5) * 8.0, lift);
+    float licks = smoothstep(0.5 - flareUp * 0.2, 0.8, n) * (1.0 - lift / reach);
+    float3 tongue = glyph(below, old, young) * licks;
+    // Only the fire inside wavers and licks; the outline and shadow hold
+    // still, and the fire stays within the outline.
+    float3 still = glyph(p, old, young);
+    float3 shape = float3(min(max(body.r, tongue.r), still.g), still.g, still.b);
+
+    // Forming: loose fire and smoke drift where the badge will be, then the
+    // shape condenses out of them, grain by grain.
+    float2 drift = float2(sin(time * 1.3 + p.y * 0.05) * 6.0, -age * 12.0);
+    float haze = softGlyph(p + drift, 10.0, true).g;
+    float wisps = flames(p * 1.1 + float2(0.0, 20.0), time * 0.9);
+    float gather = smoothstep(0.0, 0.12, age);
+    float formed = smoothstep(0.05, 0.55, age);
+    float grain = flames(p * 2.6 + float2(9.0, 3.0), time * 0.4);
+    shape *= smoothstep(grain - 0.15, grain + 0.15, formed * 1.35);
+
+    // Fire fill: yellow at the top, orange to red lower down, with darker
+    // red flame streaks running up through it; brighter on a digit that's
+    // flaring, charred black where it's burning, white-hot where it's new.
+    float streak = flames(float2(p.x * 2.2, p.y * 0.9), time * 1.6);
+    float heat = clamp(1.4 - uv.y * 1.05 + (streak - 0.5) * 0.8 + flareUp * 0.35, 0.0, 1.0);
+    float3 fire = mix(float3(0.82, 0.08, 0.03), float3(1.0, 0.42, 0.05), smoothstep(0.1, 0.45, heat));
+    fire = mix(fire, float3(1.0, 0.84, 0.22), smoothstep(0.5, 0.85, heat));
+    fire = mix(fire, float3(1.0, 0.97, 0.85), clamp(whiteHot * 1.3, 0.0, 1.0));
+    float3 outline = mix(float3(1.0, 0.98, 0.95), float3(1.0, 0.85, 0.6), flareUp * 0.6);
+
+    float4 color = float4(float3(0.1, 0.03, 0.02), 1.0) * shape.b * 0.92;
+    color = color * (1.0 - shape.g) + float4(outline, 1.0) * shape.g;
+    color = color * (1.0 - shape.r) + float4(fire, 1.0) * shape.r;
+    color.rgb = mix(color.rgb, float3(0.14, 0.09, 0.07) * color.a, clamp(charring * 1.2, 0.0, 0.92));
+    float ember = emberLine * clamp(shape.g * 2.0 + 0.3, 0.0, 1.0);
+    color += float4(float3(1.0, 0.55, 0.12) * ember, ember) * (1.0 - color.a * 0.5);
+
+    // Loose fire before it has formed, and flames bursting off a digit as
+    // it burns and as the new one rises.
+    float smoke = clamp(haze * 2.5, 0.0, 1.0) * smoothstep(0.3, 0.75, wisps) * (1.0 - formed);
+    float around = clamp(max(was.g, now.g) * 2.5, 0.0, 1.0);
+    float burst = clamp((flareUp * 0.6 + emberLine * 1.4 + whiteHot * 0.6) * around + ghost * 0.9, 0.0, 1.0)
+                  * smoothstep(0.4, 0.8, n);
+    float loose = clamp(max(smoke, burst), 0.0, 1.0);
+    float3 looseColor = mix(float3(0.95, 0.25, 0.04), float3(1.0, 0.7, 0.2), smoothstep(0.5, 0.9, wisps));
+    color = color * (1.0 - loose) + float4(looseColor, 1.0) * loose;
+    color *= gather;
+
+    // Burning out: a ragged front climbs from the bottom, charring the
+    // letters just ahead of it, with a glowing ember line; behind it
+    // they're gone.
+    float burnOut = phase.y;
+    if (burnOut >= 0.0) {
+        float t = burnOut / 0.8;
+        float key = valueNoise(p / 15.0) * 0.5 + valueNoise(p / 5.0) * 0.2 + (1.0 - uv.y) * 0.45;
+        float since = t * 1.45 - key;
+        float charred = smoothstep(-0.14, 0.0, since);
+        color.rgb = mix(color.rgb, float3(0.16, 0.11, 0.09) * color.a, charred * 0.9);
+        float ember = exp(-pow(abs(since) / 0.035, 2.0)) * color.a;
+        float intact = 1.0 - smoothstep(0.0, 0.02, since);
+        color *= intact;
+        color += float4(float3(1.0, 0.5, 0.12) * ember, ember) * (1.0 - intact * 0.5);
+    }
+    return color;
+}

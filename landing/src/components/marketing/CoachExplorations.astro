@@ -1,0 +1,80 @@
+---
+import CoachCard from './CoachCard.astro';
+import { site } from '../../data/site';
+const examples = [
+  { question: 'What should I train today?', answer: 'Here’s a movement from your history to revisit.', kind: 'recommendation' as const },
+  { question: 'How balanced is my week?', answer: 'Here’s where your sets went this week.', kind: 'usage' as const },
+  { question: 'Am I getting stronger?', answer: 'Compare your latest lift with your previous best.', kind: 'record' as const },
+];
+---
+<section id="coach-questions" class="product-feature content-bleed question-layout" aria-labelledby="coach-questions-heading">
+  <div class="product-feature-copy">
+    <h2 id="coach-questions-heading">Start with<br />a question</h2>
+    <div class="question-choices" role="group" aria-label="Choose a Coach example">
+      {examples.map((example,index)=><button type="button" data-coach-example={index} aria-pressed={index===0} aria-controls="coach-example-answer">{example.question}<span aria-hidden="true">↗</span></button>)}
+    </div>
+  </div>
+  <div class="conversation">
+    <div id="coach-example-answer" aria-live="polite" aria-atomic="true">
+      {examples.map((example,index)=><div data-coach-answer={index} hidden={index!==0}><div class="user-question">{example.question}</div><div class="coach-reply"><span class="coach-name">SGym Coach</span><p>{example.answer}</p><CoachCard kind={example.kind} /></div></div>)}
+    </div>
+    <span class="demo-note">Interactive examples · demo training data</span>
+  </div>
+</section>
+
+<section id="coach-week" class="product-feature content-bleed weekly-panel" aria-labelledby="coach-week-heading">
+  <div class="weekly-heading">
+    <h2 id="coach-week-heading">See the week<br />Choose what’s next</h2>
+    <a href={site.webAppUrl} class="product-feature-link">Open your Coach <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="weekly-content">
+    <div class="week-days" aria-label="Example week: trained Monday, Wednesday, and Friday">{['M','T','W','T','F','S','S'].map((day,index)=><div class:list={['day',{trained:[0,2,4].includes(index)}]}><span>{day}</span><strong>{[0,2,4].includes(index)?'✓':'—'}</strong></div>)}</div>
+    <div class="weekly-details"><CoachCard kind="usage" /><CoachCard kind="targets" /></div>
+  </div>
+  <span class="demo-note">Example weekly overview · demo training data</span>
+</section>
+
+<script>
+  import { revealGroup, revealAnswer } from './coach-motion';
+  const choices = document.querySelectorAll<HTMLButtonElement>('[data-coach-example]');
+  const answers = document.querySelectorAll<HTMLElement>('[data-coach-answer]');
+  choices.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+    answers.forEach(answer => {
+      answer.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+      answer.hidden = answer.dataset.coachAnswer !== button.dataset.coachExample;
+      if (!answer.hidden) revealAnswer(answer);
+    });
+  }));
+  const weekly = document.querySelector<HTMLElement>('.weekly-panel');
+  if (weekly) revealGroup(weekly, '.day, .weekly-details > .coach-card', 40);
+</script>
+
+<style>
+  .question-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .question-choices { display: grid; gap: 0.75rem; margin-top: 1rem; }
+  .question-choices button { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.2rem; min-height: 3rem; border: 0; border-radius: 1rem; background: #f7f7f6; font: inherit; text-align: left; cursor: pointer; color: #111; }
+  .question-choices button[aria-pressed="true"] { background: #3530dc; color: #fff; }
+  .question-choices button { transition: background-color 160ms ease, color 160ms ease, transform 120ms ease; }
+  .question-choices button:active { transform: scale(0.98); }
+  .question-choices button:focus-visible { outline: 3px solid #2164fb; outline-offset: 3px; }
+  .conversation { padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 2rem; background: #e5e6ed; }
+  .user-question { margin: 0 0 2rem 1.5rem; padding: 1rem 1.25rem; background: #d6d5ff; border-radius: 1.25rem 1.25rem 0.25rem 1.25rem; font-size: 1rem; }
+  .coach-name { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .coach-reply p { font-size: 1rem; margin-bottom: 1.2rem; }
+  .demo-note { display: block; margin-top: 1.5rem; color: rgb(0 0 0 / 50%); font-size: 13.333px; font-weight: 500; line-height: 18px; }
+  .weekly-panel { background: #dfe5da; padding: clamp(1.5rem, 5vw, 3.5rem); border-radius: 2rem; }
+  .weekly-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: 2.5rem; }
+  .weekly-content { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+  .week-days { display: flex; gap: clamp(0.3rem, 1vw, 0.75rem); }
+  .day { flex: 1; display: grid; gap: 2rem; padding: 1rem 0.2rem; border-radius: 2rem; text-align: center; color: #60645c; background: #eef1eb; font-size: 0.8rem; }
+  .day strong { font-size: 1.25rem; font-weight: 600; }
+  .day.trained { background: #283f2e; color: #fff; }
+  .weekly-details { display: grid; gap: 1rem; }
+  @media (width < 45rem) { .question-layout,.weekly-content { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .question-choices button { transition: background-color 120ms ease, color 120ms ease; }
+    .question-choices button:active { transform: none; }
+  }
+</style>

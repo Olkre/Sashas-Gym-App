@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sgym-web",
+  "main": "worker.ts",
+  "compatibility_date": "2026-09-21",
+  "compatibility_flags": ["nodejs_compat"],
+  "secrets": { "required": ["SGYM_PI_BRIDGE_SECRET"] },
+  "durable_objects": {
+    "bindings": [{ "name": "SGYM_PI_AGENT", "class_name": "SGymPiAgent" }]
+  },
+  "migrations": [{ "tag": "sgym-pi-v1", "new_sqlite_classes": ["SGymPiAgent"] }],
+  // The gateway serves the existing landing Worker at / and the web app at /app.
+  "routes": [
+    {
+      "pattern": "sgym.fyi",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.sgym.fyi",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none",
+    "html_handling": "none"
+  },
+  // Only this SGym user may call the legacy chat Worker (see chat-auth.ts).
+  "vars": {
+    "CONVEX_SITE_URL": "https://cheerful-egret-677.convex.site",
+    "CHAT_OWNER_USER_ID": "j9740q5764v59xmwn6637kt4hd81bpvg"
+  },
+  "services": [
+    { "binding": "LANDING", "service": "gymapplanding" },
+    // /app/api/chat and /app/api/exercise-icon go to the chat Worker (chat/).
+    { "binding": "CHAT", "service": "sgym-chat" }
+  ],
+  "observability": { "enabled": true }
+}

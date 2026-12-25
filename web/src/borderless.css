@@ -1,0 +1,23 @@
+/* Borderless visual pass: hierarchy comes from spacing, type, and contrast.
+   shadcn components (marked with data-slot) keep their own borders. */
+.app-shell *:not([data-slot]) {
+  border-width: 0 !important;
+}
+
+.eyebrow {
+  display: none !important;
+}
+
+/* Keep keyboard focus visible even when component borders are removed. */
+.app-shell :is(button, a, input, textarea):focus-visible {
+  outline: 2px solid #8db1ff !important;
+  outline-offset: 3px;
+}
+
+/* Progress indicators remain visually legible without a surrounding border. */
+.target-track,
+.muscle-track,
+.confidence-track,
+.streak-bar {
+  border: 0 !important;
+}

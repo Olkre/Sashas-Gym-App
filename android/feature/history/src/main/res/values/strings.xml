@@ -1,0 +1,10 @@
+<resources>
+    <string name="plan_delete">Delete plan</string>
+    <string name="plan_delete_title">Delete plan?</string>
+    <string name="plan_delete_message">“%1$s” will be removed from your plans.</string>
+    <string name="plan_delete_cancel">Cancel</string>
+    <string name="plan_deleted">Plan deleted</string>
+    <string name="plan_delete_undo">Undo</string>
+    <string name="plan_delete_error">Could not delete the plan.</string>
+    <string name="plan_restore_error">Could not restore the plan.</string>
+</resources>

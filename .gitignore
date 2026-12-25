@@ -1,0 +1,60 @@
+*.xcuserstate
+xcuserdata/
+DerivedData/
+build/
+.DS_Store
+node_modules/
+dist/
+.vite/
+*.local
+
+# Local configuration and credentials. Example files are safe templates.
+.env
+.env.*
+!.env.example
+!.env.*.example
+.sentryclirc
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.keystore
+*.jks
+**/service-account*.json
+**/credentials.json
+
+# Local databases, exports and backups can contain account or workout data.
+*.sqlite
+*.sqlite3
+*.db
+/expo/backups/
+/expo/prod-export*.zip
+/expo/scripts/django_migration_export_*.json
+*.backup
+*.bak
+.*-shots/
+
+.claude-verify/
+
+*.textClipping
+ios/FastGymTests/ZZTemp*.swift
+
+# Local animation source and development captures
+/landing/src/assets/logo_animation_files/
+/.claude-history-chart/
+
+# Private research and archived screenshots
+/docs/fast-gym-app-store-screenshot-benchmark.docx
+/ios-legacy/AppScreenshots/Archive/
+
+# Private form-check recordings
+/ios/FastGymTests/Fixtures/FormCheck/*.mp4
+
+# Third-party sound pack excluded from the public snapshot
+/landing/src/assets/SND01_sine/
+/landing/src/assets/SND01_sine.zip
+
+# One-off private account maintenance
+/scripts/reset-annmarie-password.mjs

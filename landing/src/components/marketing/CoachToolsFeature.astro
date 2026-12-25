@@ -1,0 +1,395 @@
+---
+import { site } from "../../data/site";
+import AppScreen from "./AppScreen.astro";
+import coach from "../../assets/product/coach-detail.webp";
+
+// Tool groups as visitors see them. Each line is backed by tools in convex/mcpCatalog.ts,
+// which Coach (convex/coachTools.ts) and outside MCP clients share. Keep them in step.
+const toolGroups = [
+  {
+    icon: "history",
+    title: "Your training history",
+    body: "Recent workouts, a calendar of sessions, every set of any workout, and progress and bests for each exercise.",
+    kind: "Reads",
+  },
+  {
+    icon: "muscle",
+    title: "Muscles and load",
+    body: "Sets per muscle against your weekly targets, training load, a body map, and this week compared with earlier ones.",
+    kind: "Reads",
+  },
+  {
+    icon: "plan",
+    title: "Plans and next steps",
+    body: "What to train next, saved workout plans it can revise, and set suggestions you accept in your live workout.",
+    kind: "Plans",
+  },
+  {
+    icon: "live",
+    title: "Your live workout",
+    body: "Start a session, add exercises and sets, fix a weight, reorder, add notes, and finish.",
+    kind: "Edits",
+  },
+  {
+    icon: "past",
+    title: "Past workouts",
+    body: "Log a workout you forgot, correct one, or delete it. A deleted workout is backed up first.",
+    kind: "Edits",
+  },
+  {
+    icon: "library",
+    title: "Exercises and body weight",
+    body: "Search the library, see which muscles an exercise works, add your own exercise, and log weigh-ins.",
+    kind: "Edits",
+  },
+] as const;
+
+const clients = ["Claude", "Cursor", "Gemini", "Any MCP client"];
+const mcpUrl = site.mcpUrl;
+---
+
+<section id="coach" class="product-feature content-bleed coach-tools" aria-labelledby="coach-feature-heading">
+  <div class="coach-layout">
+    <figure class="coach-figure">
+      <AppScreen image={coach} alt="SGym Coach showing native exercise recommendations, muscle usage, and weekly targets" lightboxIndex={6} />
+      <figcaption>An example response from SGym Coach, using demo training data.</figcaption>
+    </figure>
+    <div class="product-feature-copy coach-copy">
+      <h2 id="coach-feature-heading">A coach<br /> that knows your training</h2>
+      <p>Coach reads your real sessions before it answers. Ask what to train today, why a lift stalled, or to log the set you just did.</p>
+      <ul class="coach-extras">
+        <li>Answers come back as cards: charts, muscle bars, body maps, and plans you can start.</li>
+        <li>Changes a setting with a control you confirm, never on its own.</li>
+        <li>Remembers the preferences you tell it, and you can edit that memory in Profile.</li>
+      </ul>
+      <a href={site.webAppUrl} class="product-feature-link">Try SGym Coach <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <div class="tools-block">
+    <h3 id="coach-tools-heading">What it can do</h3>
+    <p class="tools-lede">Coach and the MCP server share one set of tools. Each one works only on your own account, and it changes things only when you ask.</p>
+    <ul class="tool-grid" data-stagger aria-labelledby="coach-tools-heading">
+      {toolGroups.map((group) => (
+        <li class="tool-card">
+          <div class="tool-card-head">
+            <span class={`tool-icon tool-icon-${group.icon}`} aria-hidden="true">
+              {group.icon === "history" && (
+                <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2" /></svg>
+              )}
+              {group.icon === "muscle" && (
+                <svg viewBox="0 0 24 24"><path d="M4 20V13M9 20V8M14 20v-9M19 20V4" /></svg>
+              )}
+              {group.icon === "plan" && (
+                <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3" /><path d="M9 4.5V3h6v1.5M9 10l1.6 1.6L14 8.5M9 16h6" /></svg>
+              )}
+              {group.icon === "live" && (
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7" /><path d="M12 13.5V10M10 3h4M18.5 6.5l1.3-1.3" /></svg>
+              )}
+              {group.icon === "past" && (
+                <svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" /><path d="M4.5 4.5V9H9M12 8v4.5l3 1.8" /></svg>
+              )}
+              {group.icon === "library" && (
+                <svg viewBox="0 0 24 24"><path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10" /></svg>
+              )}
+            </span>
+            <span class={`tool-kind tool-kind-${group.kind.toLowerCase()}`}>{group.kind}</span>
+          </div>
+          <strong>{group.title}</strong>
+          <span class="tool-body">{group.body}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div id="mcp" class="mcp-panel" aria-labelledby="mcp-heading">
+    <div class="mcp-copy">
+      <h3 id="mcp-heading">Bring your own AI</h3>
+      <p>SGym has an MCP server, so the assistant you already use can read your workouts, plan the next one, and log sets with the same tools as Coach. Links it sends open the workout or plan in SGym.</p>
+      <ul class="mcp-clients" aria-label="Works with">
+        {clients.map((client) => <li>{client}</li>)}
+      </ul>
+    </div>
+    <ol class="mcp-steps">
+      <li>
+        <strong>Add the server</strong>
+        <span>Paste this address into your client’s MCP or connector settings.</span>
+        <div class="mcp-url">
+          <code>{mcpUrl}</code>
+          <button type="button" class="mcp-copy-button" data-copy={mcpUrl} aria-label="Copy MCP server address">Copy</button>
+        </div>
+      </li>
+      <li>
+        <strong>Sign in</strong>
+        <span>Approve access with your SGym account, or create a personal token in Settings → Advanced → MCP connections.</span>
+      </li>
+      <li>
+        <strong>Stay in control</strong>
+        <span>Access covers your account only. Tokens expire after 90 days, and you can revoke one any time.</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".mcp-copy-button")) {
+    let reset: number | undefined;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "");
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Select and copy";
+      }
+      clearTimeout(reset);
+      reset = window.setTimeout(() => (button.textContent = "Copy"), 1600);
+    });
+  }
+</script>
+
+<style>
+  .coach-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.85fr;
+    gap: clamp(2rem, 7vw, 6rem);
+    align-items: center;
+    padding-inline: clamp(0rem, 3vw, 3rem);
+  }
+  .coach-figure { margin: 0; min-width: 0; }
+  .coach-copy p { max-width: 32ch; }
+  .coach-figure :global(.app-screen) { border-radius: 1.75rem; }
+
+  .coach-extras {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .coach-extras li {
+    position: relative;
+    max-width: 34ch;
+    padding-left: 1.1rem;
+    text-wrap: pretty;
+  }
+  .coach-extras li::before {
+    content: "";
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: #4f7cff;
+  }
+
+  .tools-block,
+  .mcp-panel {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    padding-inline: clamp(0rem, 3vw, 3rem);
+  }
+  .coach-tools h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 3.6vw, 1.65rem);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    color: var(--feature-ink);
+  }
+  .tools-lede { margin-top: 0.6rem !important; max-width: 48ch !important; }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.15rem 1.25rem;
+    border-radius: 1.35rem;
+    background: #fff;
+  }
+  .tool-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  .tool-icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.8rem;
+    background: #eef2ff;
+    color: #2f5bff;
+  }
+  .tool-icon svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .tool-kind {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: #f1f2f0;
+    color: #6b6d6a;
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+  }
+  .tool-kind-edits { background: #fff1e6; color: #b5520b; }
+  .tool-kind-plans { background: #ecf8ef; color: #237a3b; }
+  .tool-card strong {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--feature-ink);
+  }
+  .tool-body {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .mcp-panel {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(1.5rem, 5vw, 3.5rem);
+    margin-inline: clamp(0rem, 3vw, 3rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: 2rem;
+    background: #111;
+    color: #f4f4f2;
+  }
+  .mcp-panel h3 { color: #fff; }
+  .mcp-copy { display: grid; align-content: start; gap: 0.9rem; }
+  .mcp-copy p { color: rgb(255 255 255 / 68%); max-width: 34ch; }
+  .mcp-clients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mcp-clients li {
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 9%);
+    color: rgb(255 255 255 / 85%);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .mcp-steps {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .mcp-steps li {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    padding-left: 2.4rem;
+    counter-increment: step;
+    min-width: 0;
+  }
+  .mcp-steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: -0.05rem;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: #4f7cff;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 750;
+  }
+  .mcp-steps strong { font-family: var(--font-heading); font-weight: 800; color: #fff; }
+  .mcp-steps span { color: rgb(255 255 255 / 64%); font-size: 0.92rem; line-height: 1.45; }
+  .mcp-url {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+    padding: 0.35rem 0.35rem 0.35rem 0.8rem;
+    border-radius: 0.85rem;
+    background: rgb(255 255 255 / 8%);
+    min-width: 0;
+  }
+  .mcp-url code {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    color: #fff;
+    font-size: 0.8rem;
+    scrollbar-width: none;
+  }
+  .mcp-copy-button {
+    flex: none;
+    min-height: 2.25rem;
+    padding: 0 0.85rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: #111;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .mcp-copy-button:active { transform: scale(0.97); opacity: 0.85; }
+  .mcp-copy-button:focus-visible { outline: 3px solid #4f7cff; outline-offset: 2px; }
+
+  @media (width < 52rem) {
+    .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mcp-panel { grid-template-columns: 1fr; }
+  }
+  @media (width < 40rem) {
+    .coach-layout { grid-template-columns: 1fr; gap: 1.75rem; padding-inline: 0; }
+    .coach-copy { grid-row: 1; }
+    .coach-copy h2 br { display: none; }
+    .tools-block { padding-inline: 0; text-align: left; }
+    .tool-grid { grid-template-columns: 1fr; gap: 0.5rem; }
+    .tool-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 0.85rem;
+      row-gap: 0.25rem;
+      padding: 1rem;
+    }
+    .tool-card-head { display: contents; }
+    .tool-icon { grid-row: 1 / span 3; }
+    .tool-kind { grid-column: 2; justify-self: start; }
+    .tool-card strong, .tool-body { grid-column: 2; }
+    .mcp-panel { margin-inline: 0; border-radius: 1.6rem; }
+    .mcp-url { margin-left: -2.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mcp-copy-button { transition: none; }
+  }
+</style>

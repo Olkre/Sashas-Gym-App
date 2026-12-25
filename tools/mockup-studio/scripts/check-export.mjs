@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+const path = process.argv[2];
+const data = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', path], { encoding: 'utf8' }));
+const video = data.streams.find(s => s.codec_type === 'video');
+assert.equal(video?.codec_name, 'h264');
+assert.equal(video?.codec_tag_string, 'avc1', 'QuickTime export must use avc1');
+assert.equal(video?.pix_fmt, 'yuv420p');
+assert.ok(Number(data.format.duration) > 0);
+assert.equal(video.width % 2, 0);
+assert.equal(video.height % 2, 0);
+execFileSync('ffmpeg', ['-v', 'error', '-xerror', '-i', path, '-f', 'null', '-'], { stdio: 'pipe' });
+console.log('PASS: avc1 H.264, yuv420p, even dimensions, and complete decode');

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23282d31%27/%3E%3Ctext x=%2716%27 y=%2723%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-size=%2722%27%3ES%3C/text%3E%3C/svg%3E"/><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>SGym · Mockup Studio</title></head>
+<body>
+<div class="studio">
+  <aside>
+    <header><span class="mark">S</span><div><strong>Mockup Studio</strong><small>SASHA’S GYM</small></div><span class="badge">3D</span></header>
+    <section><h2>Composition</h2><div class="presets"><button data-preset="hero" class="active">Full phone</button><button data-preset="closeup">Close-up</button></div>
+    <div class="panel-title"><span>Rotation</span><button id="reset-rotation" class="text-button" title="Reset all rotation angles">Reset</button></div>
+    <div class="number-stack" aria-label="Phone rotation">
+      <label class="number-field axis-x"><button class="axis" type="button" data-axis-lock="x" aria-label="Lock rotation to X" aria-pressed="false">X</button><input id="pitch" aria-label="Rotation X" type="number" step="0.1" value="5.2" data-scrub="0.5" data-snap="15"/><span class="unit">°</span></label>
+      <label class="number-field axis-y"><button class="axis" type="button" data-axis-lock="y" aria-label="Lock rotation to Y" aria-pressed="false">Y</button><input id="yaw" aria-label="Rotation Y" type="number" step="0.1" value="-24" data-scrub="0.5" data-snap="15"/><span class="unit">°</span></label>
+      <label class="number-field axis-z"><button class="axis" type="button" data-axis-lock="z" aria-label="Lock rotation to Z" aria-pressed="false">Z</button><input id="tilt" aria-label="Rotation Z" type="number" step="0.1" value="12" data-scrub="0.5" data-snap="15"/><span class="unit">°</span></label>
+    </div><p class="field-help">Drag a value · Shift for precision · Ctrl to snap</p>
+    <div class="view-shortcuts" aria-label="Aligned views"><button data-view="front">Front</button><button data-view="right">Right</button><button data-view="top">Top</button></div>
+    <div class="panel-title"><span>Camera view</span><button id="reset-view" class="text-button">Reset</button></div>
+    <div class="number-stack">
+      <label class="number-field axis-x"><span class="field-name">Pan X</span><input id="pan-x" aria-label="Camera pan X" type="number" min="-1000" max="1000" step="0.01" value="0" data-scrub="0.02"/></label>
+      <label class="number-field axis-y"><span class="field-name">Pan Y</span><input id="pan-y" aria-label="Camera pan Y" type="number" min="-1000" max="1000" step="0.01" value="0" data-scrub="0.02"/></label>
+      <label class="number-field"><span class="field-name">Distance</span><input id="distance" aria-label="Camera distance" type="number" min=".2" max="1000" step="0.1" value="12.5" data-scrub="0.04"/></label>
+      <label class="number-field"><span class="field-name">Focal length</span><input id="focal-length" aria-label="Camera focal length" type="number" min="1" max="2000" step="1" value="55" data-scrub="0.5"/><span class="unit">mm</span></label>
+    </div>
+    <label>Frame <select id="aspect"><option value="4:5">Portrait · 4:5</option><option value="9:16">Story · 9:16</option><option value="1:1">Square · 1:1</option><option value="16:9">Landscape · 16:9</option></select></label></section>
+    <section><h2>Lens & scene</h2><label class="check"><span>Depth of field</span><input type="checkbox" id="dof" checked/></label>
+    <label>Focus offset <input id="focus-value" class="range-number" aria-label="Focus offset value" type="number" min="-1000" max="1000" step=".1"/><input id="focus" type="range" min="-1000" max="1000" step=".1" value="0"/></label>
+    <button id="pick-focus" class="focus-picker" aria-pressed="false">Pick focus on phone</button>
+    <label>Focus transition <input id="focus-range-value" class="range-number" aria-label="Focus transition value" type="number" min=".1" max="1000" step=".1"/><input id="focus-range" type="range" min=".1" max="1000" step=".1" value=".7"/></label>
+    <label>Blur strength <input id="blur-value" class="range-number" aria-label="Blur strength value" type="number" min="0" max="10" step=".1"/><input id="blur" type="range" min="0" max="10" step=".1" value=".2"/></label>
+    <label>Master light <input id="light-value" class="range-number" aria-label="Master light value" type="number" min="0" max="50" step=".1"/><input id="light" type="range" min="0" max="50" step=".1" value="1"/></label>
+    <p class="field-help">Hold Shift while dragging sliders for precision</p>
+    <label>Background <input id="background" type="color" value="#fafafa"/></label>
+    <label class="check"><span>Slow camera movement</span><input id="motion" type="checkbox" checked/></label></section>
+    <section><h2>Lighting</h2><div id="lighting-controls"></div><p class="field-help">Azimuth moves around the phone; elevation moves above or below it. Size changes the width of reflections.</p></section>
+    <section><h2>Saved presets</h2><p class="field-help">Changes automatically update the selected preset. Selecting another preset loads it.</p><label>Preset file on this computer<select id="saved-presets" aria-label="Saved presets"><option value="">No saved presets</option></select></label><div class="preset-actions"><button id="save-preset" type="button">Save preset</button><button id="load-preset" type="button" disabled>Load</button><button id="update-preset" type="button" disabled>Update</button><button id="delete-preset" type="button" disabled>Delete</button></div><p id="preset-status" role="status">Presets are stored locally on this computer.</p></section>
+    <dialog id="preset-dialog"><form id="preset-form" method="dialog"><h2>Save preset</h2><label for="preset-name">Name</label><input id="preset-name" name="name" maxlength="60" required placeholder="e.g. Neon close-up"/><div class="preset-actions"><button value="cancel" formnovalidate>Cancel</button><button id="confirm-save-preset" class="primary" value="save">Save</button></div></form></dialog>
+    <section><h2>Screen recording</h2><p id="recording-name">ios_demo1.mp4</p><p id="clip-info">Loading recording…</p><label class="upload">Replace recording<input id="upload" type="file" accept="video/*"/></label><button id="default-recording" class="focus-picker" type="button">Use default recording</button></section>
+    <section><h2>Export rendering</h2><label>Export quality<select id="export-quality" aria-label="Export quality"><option value="standard">Standard · 1350 px tall</option><option value="high" selected>High · 2160 px tall</option><option value="ultra">Ultra · 3240 px tall</option></select></label><p class="field-help">Higher quality uses less compression and creates larger files.</p><label class="check"><span>Legacy rendering</span><input id="legacy-rendering" type="checkbox"/></label><p class="field-help">Optimized export freezes the phone and keeps the screen sharp. Legacy renders every frame with camera motion and full depth of field.</p></section>
+    <footer><button id="reset-settings" class="reset-settings">Reset all settings</button><button id="snapshot">Save PNG</button><button id="export" class="primary">Export video</button><p id="status" role="status">Local rendering. No uploads.</p><p class="credit">iPhone model by <a href="https://sketchfab.com/Polyman_3D" target="_blank" rel="noreferrer">Polyman</a> · <a href="/models/ATTRIBUTION.txt" target="_blank">CC BY 4.0</a></p></footer>
+  </aside>
+  <main><div class="topline"><span>YOUR APP, IN FOCUS</span><span id="resolution">1080 × 1350</span></div><div id="stage"><div id="viewport"><div id="view-gizmo" aria-label="3D rotation gizmo">
+      <svg id="gizmo-scene" viewBox="0 0 124 124" aria-label="Drag cube to rotate; click a face to align the view"></svg>
+      <button class="gizmo-axis axis-x" data-axis-lock="x" aria-label="Gizmo lock X axis" aria-pressed="false">X</button>
+      <button class="gizmo-axis axis-y" data-axis-lock="y" aria-label="Gizmo lock Y axis" aria-pressed="false">Y</button>
+      <button class="gizmo-axis axis-z" data-axis-lock="z" aria-label="Gizmo lock Z axis" aria-pressed="false">Z</button>
+      <button id="free-orbit" title="Clear axis lock (Escape)">Free orbit</button>
+    </div></div></div>
+  <div class="transport"><button id="play" aria-label="Play recording">Pause</button><input id="timeline" aria-label="Recording position" type="range" min="0" max="110" value="0" step=".01"/><span id="time">0:00</span></div><p class="hint">Drag to rotate · Shift + drag to pan · scroll to zoom</p></main>
+</div><script type="module" src="/src.js"></script></body></html>

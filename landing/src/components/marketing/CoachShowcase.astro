@@ -1,0 +1,56 @@
+---
+import coach from "../../assets/product/coach-native.webp";
+import CoachCard from "./CoachCard.astro";
+import { site } from "../../data/site";
+
+const details = ['prompt', 'recommendation', 'history', 'usage', 'targets', 'record'] as const;
+---
+
+<section id="coach-showcase" class="product-feature content-bleed" aria-labelledby="coach-showcase-heading">
+  <div class="showcase-intro">
+    <h2 id="coach-showcase-heading">Ask See Train</h2>
+    <a class="product-feature-link" href={site.webAppUrl}>Try SGym Coach <span aria-hidden="true">↗</span></a>
+  </div>
+  <figure>
+    <div class="coach-stage">
+      <button class="coach-phone media-lightbox-trigger" type="button" data-media-lightbox-trigger="6" aria-label="View the SGym Coach screen full size" aria-haspopup="dialog" aria-controls="media-lightbox" aria-expanded="false">
+        <img src={coach.src} width={coach.width} height={coach.height} alt="SGym Coach on iPhone showing exercise suggestions, muscle usage, and weekly targets" loading="lazy" decoding="async" />
+      </button>
+      {details.map(kind => (
+        <div class={`coach-detail coach-detail-${kind}`}><CoachCard kind={kind} /></div>
+      ))}
+    </div>
+  </figure>
+</section>
+
+<script>
+  import { revealGroup } from './coach-motion';
+  const stage = document.querySelector<HTMLElement>('.coach-stage');
+  if (stage) revealGroup(stage, '.coach-phone, .coach-detail > .coach-card', 60);
+</script>
+
+<style>
+  .showcase-intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+  .showcase-intro a { margin: 0; }
+  figure { margin: 0; }
+  .coach-stage { position: relative; aspect-ratio: 1.05; border-radius: 2rem; background: #e5e6ed; isolation: isolate; }
+  .coach-phone { position: absolute; top: 15%; left: 35%; width: 30%; padding: 0.55%; border: 0; border-radius: clamp(1.3rem, 4vw, 3rem); background: #151517; cursor: zoom-in; }
+  .coach-phone img { display: block; width: 100%; height: auto; border-radius: clamp(1rem, 3.5vw, 2.5rem); }
+  .coach-phone:focus-visible { outline: 3px solid #2164fb; outline-offset: 6px; }
+  .coach-detail { position: absolute; width: 28%; }
+  .coach-detail-prompt { top: 6%; left: 4%; transform: rotate(-4deg); }
+  .coach-detail-recommendation { top: 34%; left: 3%; transform: rotate(-3deg); }
+  .coach-detail-history { top: 65%; left: 4%; transform: rotate(3deg); }
+  .coach-detail-usage { top: 9%; right: 3%; transform: rotate(4deg); }
+  .coach-detail-targets { top: 42%; right: 3%; transform: rotate(-3deg); }
+  .coach-detail-record { top: 75%; right: 4%; transform: rotate(4deg); }
+  @media (width < 50rem) {
+    .coach-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; aspect-ratio: auto; padding: 1.25rem; }
+    .coach-phone { position: relative; inset: auto; grid-column: 1 / -1; width: min(65%, 18rem); margin: 1rem auto 2rem; padding: 5px; }
+    .coach-detail { position: static; width: auto; transform: none; }
+  }
+  @media (width < 27rem) {
+    .coach-stage { grid-template-columns: 1fr; }
+    .coach-phone { width: 75%; }
+  }
+</style>

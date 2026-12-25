@@ -1,0 +1,406 @@
+.coach-exercise-composer .cm-editor {
+  max-height: 12rem;
+  font: inherit;
+}
+
+.coach-exercise-composer .cm-editor.cm-focused {
+  outline: none;
+}
+
+.coach-exercise-composer .cm-scroller {
+  overflow: auto;
+  font: inherit;
+  line-height: 1.85;
+}
+
+.coach-exercise-composer .cm-content {
+  min-height: 4rem;
+  padding: 0.5rem 0.625rem;
+  caret-color: currentColor;
+}
+
+.coach-exercise-composer .cm-line {
+  padding: 0;
+}
+
+.coach-exercise-composer .cm-placeholder {
+  color: var(--muted-foreground);
+}
+
+.coach-mention-badge {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.12em 0.36em;
+  border-radius: 0.38em;
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+  line-height: 1.5;
+}
+
+.coach-mention-badge::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.26em;
+  vertical-align: -0.16em;
+  background: currentColor;
+  mask: var(--mention-icon) center / contain no-repeat;
+}
+
+/* Body thumbnails run the full chip height, flush to its left edge. */
+.coach-muscle-badge {
+  --chip-h: 1.74em;
+  padding-block: 0;
+  padding-inline-start: 0;
+  line-height: var(--chip-h);
+}
+
+.coach-muscle-badge::before {
+  width: var(--chip-h);
+  height: var(--chip-h);
+  margin-inline-end: 0.2em;
+  vertical-align: top;
+  border-radius: 0.38em 0 0 0.38em;
+  background: var(--mention-icon) center / contain no-repeat;
+  mask: none;
+}
+
+.coach-mention-badge {
+  transition: background-color 150ms ease;
+}
+
+.coach-mention-badge:hover {
+  background: color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+
+/*
+ * Hover card. Motion: one quick ease-out (opacity + small scale/lift) that grows
+ * from the chip, a slightly faster exit, and no replay when hopping chip to chip.
+ */
+.cm-tooltip.cm-tooltip-hover:has(.coach-mention-preview) {
+  z-index: 60;
+  border: 0;
+  background: transparent;
+}
+
+.cm-tooltip.coach-mention-leaving {
+  pointer-events: none;
+}
+
+.coach-mention-preview {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --pad: 0.875rem;
+  display: grid;
+  gap: 0.75rem;
+  width: 16.5rem;
+  max-width: calc(100vw - 1.5rem);
+  margin-bottom: 0.5rem;
+  padding: var(--pad);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--popover) 92%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  color: var(--popover-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 2px 4px -1px rgb(0 0 0 / 6%),
+    0 12px 28px -8px rgb(0 0 0 / 18%);
+  transform-origin: var(--origin-x, 1.5rem) 100%;
+  animation: coach-mention-card-in 180ms var(--ease-out) both;
+  will-change: transform, opacity;
+}
+
+.cm-tooltip-below .coach-mention-preview {
+  margin: 0.5rem 0 0;
+  transform-origin: var(--origin-x, 1.5rem) 0;
+  --lift: -4px;
+}
+
+.coach-mention-preview:not(.coach-mention-card-exercise) {
+  gap: 0.625rem;
+  width: max-content;
+  min-width: 12rem;
+  max-width: min(16rem, calc(100vw - 1.5rem));
+  padding: 0.75rem;
+}
+
+/* Dark: lift the card off the page and keep text near full strength. */
+.dark .coach-mention-preview {
+  background: color-mix(in oklab, color-mix(in oklab, var(--popover), white 7%) 94%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, white 14%, transparent),
+    inset 0 1px 0 color-mix(in oklab, white 8%, transparent),
+    0 18px 40px -10px rgb(0 0 0 / 70%);
+}
+
+.dark .coach-mention-preview-meta,
+.dark .coach-mention-preview-muscle-name {
+  color: color-mix(in oklab, var(--popover-foreground) 66%, transparent);
+}
+
+.dark .coach-mention-preview-description {
+  color: color-mix(in oklab, var(--popover-foreground) 88%, transparent);
+}
+
+.dark .coach-mention-preview-bar {
+  background: color-mix(in oklab, white 14%, transparent);
+}
+
+/* Hopping between chips swaps the card instantly, like native tooltips. */
+.coach-mention-preview.coach-mention-preview-instant,
+.coach-mention-preview-instant .coach-mention-preview-bar::after {
+  animation: none;
+}
+
+.coach-mention-leaving .coach-mention-preview {
+  animation: coach-mention-card-out 120ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes coach-mention-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--lift, 4px)) scale(0.96);
+  }
+}
+
+@keyframes coach-mention-card-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--lift, 4px) / 2)) scale(0.98);
+  }
+}
+
+.coach-mention-preview-header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.coach-mention-preview-image {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.coach-mention-preview-thumb {
+  background: none;
+  mask: none;
+  object-fit: contain;
+}
+
+.coach-mention-preview:not(.coach-mention-card-exercise) .coach-mention-preview-image {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.coach-mention-preview-labels {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.coach-mention-preview-title {
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coach-mention-preview-meta {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.coach-mention-preview-muscles {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 0.875rem;
+  align-items: center;
+}
+
+.coach-mention-preview-muscle {
+  display: contents;
+}
+
+.coach-mention-preview-muscle-name {
+  max-width: 7rem;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coach-mention-preview-bar {
+  position: relative;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  overflow: hidden;
+}
+
+.coach-mention-preview-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--foreground);
+  transform: scaleX(var(--fill, 1));
+  transform-origin: left;
+  animation: coach-mention-bar-in 420ms 60ms var(--ease-out) both;
+}
+
+.coach-mention-preview-muscle:nth-child(2) .coach-mention-preview-bar::after {
+  opacity: 0.55;
+}
+
+.coach-mention-preview-muscle:nth-child(3) .coach-mention-preview-bar::after {
+  opacity: 0.32;
+}
+
+@keyframes coach-mention-bar-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.coach-mention-preview-description {
+  margin: 0;
+  color: color-mix(in oklab, var(--popover-foreground) 78%, transparent);
+  line-height: 1.5;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.coach-mention-preview-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 calc(var(--pad) * -1) calc(var(--pad) * -1);
+  padding: 0.625rem var(--pad);
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 7%, transparent);
+  border-radius: 0 0 1rem 1rem;
+  color: var(--popover-foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  outline: none;
+  transition: background-color 150ms ease;
+}
+
+.coach-mention-preview-link:is(:hover, :focus-visible) {
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+
+.coach-mention-preview-arrow {
+  color: var(--muted-foreground);
+  transition: transform 200ms var(--ease-out), color 150ms ease;
+}
+
+.coach-mention-preview-link:is(:hover, :focus-visible) .coach-mention-preview-arrow {
+  color: var(--popover-foreground);
+  transform: translateX(2px);
+}
+
+/* Body part / equipment cards: a few exercises to jump to. */
+.coach-mention-preview-related {
+  display: grid;
+  margin: 0 -0.375rem -0.25rem;
+}
+
+.coach-mention-preview-related-row {
+  display: grid;
+  grid-template-columns: 1rem 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.3125rem 0.375rem;
+  border-radius: 0.5rem;
+  color: var(--popover-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-decoration: none;
+  outline: none;
+  transition: background-color 150ms ease;
+}
+
+.coach-mention-preview-related-row:is(:hover, :focus-visible) {
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+.coach-mention-preview-related-icon {
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+  opacity: 0.8;
+}
+
+.coach-mention-preview-related-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coach-mention-preview-related-value {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dark .coach-mention-preview-related-value {
+  color: color-mix(in oklab, var(--popover-foreground) 66%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coach-mention-preview,
+  .coach-mention-leaving .coach-mention-preview {
+    animation-name: coach-mention-fade;
+  }
+
+  .coach-mention-preview-bar::after {
+    animation: none;
+  }
+}
+
+@keyframes coach-mention-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Tab completion: the rest of the name as ghost text, with a small key hint. */
+.coach-mention-ghost {
+  color: color-mix(in oklab, var(--foreground) 38%, transparent);
+  pointer-events: none;
+  animation: coach-mention-ghost-in 180ms ease-out both;
+}
+
+.coach-mention-ghost-key {
+  display: inline-block;
+  margin-inline-start: 0.4em;
+  padding: 0 0.38em;
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+  border-radius: 0.3em;
+  font: 600 0.68em/1.5 var(--font-sans, inherit);
+  letter-spacing: 0.02em;
+  vertical-align: 0.12em;
+}
+
+@keyframes coach-mention-ghost-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}

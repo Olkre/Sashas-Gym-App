@@ -1,0 +1,3 @@
+[submodule "landing/body-map"]
+	path = landing/body-map
+	url = https://github.com/Olkre/Sasha-s-Body-Map.git

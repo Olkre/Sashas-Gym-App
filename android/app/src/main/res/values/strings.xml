@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">SGym</string>
+    <string name="widget_calendar">Training calendar</string>
+    <string name="widget_streak">Training streak</string>
+    <string name="widget_weekly">Weekly body map</string>
+    <string name="widget_least">Least trained</string>
+    <string name="widget_this_week">This week</string>
+    <string name="widget_targets">This week’s targets</string>
+    <string name="widget_week_empty">No sets this week</string>
+    <string name="widget_targets_empty">No targets to show</string>
+    <string name="widget_targets_met">All caught up</string>
+    <string name="widget_open">Open SGym to update training data.</string>
+    <string name="widget_legs">Legs</string>
+    <string name="widget_streak_description">%1$s training streak</string>
+    <string name="widget_day_streak">Day streak</string>
+    <string name="widget_calendar_streak">🔥 %1$d</string>
+    <string name="widget_calendar_description">%1$s training calendar, %2$s, %3$s</string>
+    <string name="widget_week_description">This week, %1$d of 7 days trained</string>
+    <string name="widget_body_description">Front and back weekly body map. %1$s</string>
+    <string name="widget_target_count">%1$d/%2$d</string>
+    <string name="widget_target_description">%1$s, %2$d of %3$d sets</string>
+    <plurals name="widget_sets">
+        <item quantity="one">%d set</item>
+        <item quantity="other">%d sets</item>
+    </plurals>
+    <plurals name="widget_week_sets">
+        <item quantity="one">%d set this week</item>
+        <item quantity="other">%d sets this week</item>
+    </plurals>
+    <plurals name="widget_streak_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="widget_month_days">
+        <item quantity="one">%d training day</item>
+        <item quantity="other">%d training days</item>
+    </plurals>
+    <plurals name="widget_training_day_label">
+        <item quantity="one">Training day</item>
+        <item quantity="other">Training days</item>
+    </plurals>
+    <string name="start_streak_day">day streak</string>
+    <string name="start_streak_days">days streak</string>
+    <string name="dismiss_start_streak">Dismiss</string>
+</resources>

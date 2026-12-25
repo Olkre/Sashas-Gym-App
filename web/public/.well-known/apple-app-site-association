@@ -1,0 +1,53 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "42DNCC82Y5.com.oleksandrkre.sashasgymconvex"
+        ],
+        "components": [
+          {
+            "/": "/sessions/*",
+            "comment": "Open a workout session. Matches the website route /sessions/:id."
+          },
+          {
+            "/": "/planned-workouts/*",
+            "comment": "Open a planned workout."
+          },
+          {
+            "/": "/dashboard",
+            "comment": "Open the native dashboard from a shared link."
+          },
+          {
+            "/": "/app/dashboard",
+            "comment": "Open the native dashboard from a web-app link."
+          },
+          {
+            "/": "/exercises",
+            "comment": "Open the native exercise library from a shared link."
+          },
+          {
+            "/": "/exercises/*",
+            "comment": "Open the native exercise library from an exercise link."
+          },
+          {
+            "/": "/app/exercises",
+            "comment": "Open the native exercise library from a web-app link."
+          },
+          {
+            "/": "/app/exercises/*",
+            "comment": "Open the native exercise library from a web-app exercise link."
+          },
+          {
+            "/": "/app/sessions/*",
+            "comment": "Open a workout session from the web app."
+          },
+          {
+            "/": "/app/planned-workouts/*",
+            "comment": "Open a planned workout from the web app."
+          }
+        ]
+      }
+    ]
+  }
+}

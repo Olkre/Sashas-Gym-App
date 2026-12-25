@@ -1,0 +1,23 @@
+.activity-color { display: grid; gap: 8px; padding-bottom: 24px; font-family: var(--sgym-text-font); }
+.activity-color h3 { margin: 14px 16px 0; color: var(--app-label-2); font-size: 13px; font-weight: 400; text-transform: uppercase; }
+.activity-color h3:first-child { margin-top: 0; }
+.activity-color-card { padding: 16px; border-radius: 22px; background: var(--page); }
+.activity-color-map { --muscle-inactive: #dfe3e8; }
+.dark .activity-color-map { --muscle-inactive: #4a5263; }
+.activity-color .activity-color-map :is(.body-map, .body-map-figure) { padding: 0; border: 0; background: none !important; box-shadow: none; }
+.activity-color-map .body-map-figure > span { display: none; }
+.activity-color-map svg { height: 230px; margin-inline: auto; }
+.activity-color-scale { display: flex; gap: 3px; margin-top: 14px; }
+.activity-color-scale i { flex: 1; height: 14px; border-radius: 4px; }
+.activity-color-ends { display: flex; justify-content: space-between; margin-top: 6px; color: var(--app-label-2); font: 600 12px var(--sgym-rounded-font); }
+.activity-color-level { display: grid; gap: 10px; margin-top: 18px; font: 600 15px var(--sgym-rounded-font); }
+.activity-color-level span { display: flex; justify-content: space-between; }
+.activity-color-level input { width: 100%; }
+.activity-color-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.activity-color-swatches > * { position: relative; display: grid; justify-items: center; gap: 6px; font-size: 12px; font-weight: 500; }
+.activity-color-swatches i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; }
+.activity-color-swatches .is-rainbow { background: conic-gradient(#ff3b30, #ff9500, #ffcc00, #34c759, #007aff, #af52de, #ff3b30); }
+.activity-color-custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.activity-color-hex { display: flex; align-items: center; gap: 4px; color: var(--app-label-2); font: 600 17px ui-monospace, monospace; }
+.activity-color-hex input { width: 100%; min-height: 28px; color: var(--foreground); background: none; outline: 0; }
+.activity-color-note { margin: 4px 16px 0; color: var(--app-label-2); font-size: 13px; line-height: 1.4; }

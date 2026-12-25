@@ -1,0 +1,95 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PhoneHero from "../components/marketing/PhoneHero.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={`${site.name}: hero options`} description="Two options for the top of the home page, side by side.">
+	<main class="compare">
+		<header class="compare-head">
+			<a href="/">← Home</a>
+			<h1>Hero options</h1>
+			<p>The same 3D phone, with two kinds of screen. Drag a phone to turn it, or pick a step under it. In B you can scroll and tap the app itself.</p>
+		</header>
+		<div class="compare-grid">
+			<section aria-labelledby="opt-a">
+				<h2 id="opt-a"><span>A</span> iOS recording</h2>
+				<PhoneHero compact id="hero-a" />
+			</section>
+			<section aria-labelledby="opt-b">
+				<h2 id="opt-b"><span>B</span> Live web app</h2>
+				<PhoneHero compact variant="web" id="hero-b" />
+			</section>
+		</div>
+	</main>
+</BaseLayout>
+
+<style>
+	.compare {
+		max-width: 84rem;
+		margin: 0 auto;
+		padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) 4rem;
+	}
+
+	.compare-head {
+		max-width: 40rem;
+	}
+
+	.compare-head a {
+		color: rgb(17 17 17 / 0.55);
+		font-size: 0.85rem;
+		text-decoration: none;
+	}
+
+	.compare-head h1 {
+		margin: 0.75rem 0 0.4rem;
+		font-family: var(--font-heading);
+		font-size: clamp(1.6rem, 3vw, 2.2rem);
+		font-weight: 900;
+		letter-spacing: -0.04em;
+	}
+
+	.compare-head p {
+		margin: 0;
+		color: rgb(17 17 17 / 0.6);
+		font-size: 0.95rem;
+	}
+
+	.compare-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(1rem, 3vw, 3rem);
+		margin-top: 2rem;
+	}
+
+	.compare-grid h2 {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: 0.95rem;
+		font-weight: 800;
+		letter-spacing: -0.01em;
+		color: rgb(17 17 17 / 0.7);
+	}
+
+	.compare-grid h2 span {
+		display: grid;
+		place-items: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 50%;
+		background: #111;
+		color: #fff;
+		font-size: 0.75rem;
+	}
+
+	@media (width < 52rem) {
+		.compare-grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 3rem;
+		}
+	}
+</style>

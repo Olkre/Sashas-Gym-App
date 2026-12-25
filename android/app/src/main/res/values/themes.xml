@@ -1,0 +1,11 @@
+<resources>
+    <!-- Window theme only; all UI colors come from SGymTheme in core:designsystem. -->
+    <style name="Theme.SGym" parent="android:Theme.Material.NoActionBar" />
+
+    <!-- Held on screen while the saved session is restored (see MainActivity). -->
+    <style name="Theme.SGym.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.SGym</item>
+    </style>
+</resources>

@@ -1,0 +1,739 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "streamdown/styles.css";
+
+/* Lets Tailwind see the classes Streamdown uses for markdown replies. */
+@source "../node_modules/streamdown/dist/*.js";
+/* Scan the chat's own files even when another app (web/) builds it. */
+@source "./";
+
+.markdown-response [data-streamdown="list-item"] {
+  padding-block: 0.125rem;
+}
+
+.markdown-response [data-streamdown^="heading-"] {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+.markdown-response [data-streamdown="heading-1"] {
+  margin-bottom: 0.5rem;
+}
+
+/*
+ * Markdown tables and code blocks: one white card each, like the chart
+ * cards. Streamdown nests a bordered panel inside a bordered panel; flatten
+ * that to a single borderless surface.
+ */
+.markdown-response [data-streamdown="table-wrapper"],
+.markdown-response [data-streamdown="code-block"] {
+  border: 0;
+  border-radius: 1rem;
+  background-color: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+.markdown-response [data-streamdown="table-wrapper"] {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+.dark .markdown-response [data-streamdown="table-wrapper"],
+.dark .markdown-response [data-streamdown="code-block"] {
+  box-shadow: none;
+}
+.markdown-response [data-streamdown="table-wrapper"]:has(> div > button) {
+  position: relative;
+}
+.markdown-response
+  [data-streamdown="table-wrapper"]:has(> div > button)
+  > div:first-child {
+  position: absolute;
+  z-index: 3;
+  top: 0.5rem;
+  right: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+.markdown-response [data-streamdown="table-wrapper"] > div.overflow-y-auto {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--muted-foreground) 28%, transparent)
+    transparent;
+}
+.markdown-response
+  [data-streamdown="table-wrapper"]
+  > div.overflow-y-auto::-webkit-scrollbar {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+.markdown-response
+  [data-streamdown="table-wrapper"]
+  > div.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+.markdown-response
+  [data-streamdown="table-wrapper"]
+  > div.overflow-y-auto::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: color-mix(
+    in oklch,
+    var(--muted-foreground) 28%,
+    transparent
+  );
+  background-clip: content-box;
+}
+.markdown-response
+  [data-streamdown="table-wrapper"]
+  > div.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in oklch, var(--muted-foreground) 46%, transparent);
+}
+.markdown-response [data-streamdown="table-wrapper"]:hover > div:first-child,
+.markdown-response
+  [data-streamdown="table-wrapper"]:focus-within
+  > div:first-child {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Keep Streamdown's table-format menus in the same compact popover style. */
+.markdown-response [data-streamdown="table-wrapper"] div.relative
+  > div.absolute.top-full.right-0 {
+  min-width: 8rem;
+  margin-top: 0.375rem;
+  padding: 0.25rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);
+}
+.markdown-response [data-streamdown="table-wrapper"] div.relative
+  > div.absolute.top-full.right-0
+  > button {
+  min-height: 2rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.375rem;
+  color: var(--popover-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  transition: background-color 120ms ease;
+}
+.markdown-response [data-streamdown="table-wrapper"] div.relative
+  > div.absolute.top-full.right-0
+  > button:hover {
+  background: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .markdown-response
+    [data-streamdown="table-wrapper"]:has(> div > button)
+    > div:first-child {
+    transition: none;
+  }
+}
+.markdown-response [data-streamdown="table-wrapper"] *,
+.markdown-response [data-streamdown="code-block"] * {
+  border-color: transparent;
+}
+.markdown-response [data-streamdown="table"] {
+  border: 0;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.markdown-response [data-streamdown="table-header"] {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--card);
+}
+.markdown-response [data-streamdown="table-header-cell"] {
+  padding: 0.25rem 0.75rem 0.5rem;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  border-bottom: 1px solid var(--border);
+}
+.markdown-response [data-streamdown="table-cell"] {
+  padding: 0.5rem 0.75rem;
+  font-size: 12.5px;
+}
+.markdown-response [data-streamdown="table-row"] {
+  transition: background-color 120ms;
+}
+.markdown-response
+  [data-streamdown="table-body"]
+  [data-streamdown="table-row"]:hover {
+  background-color: var(--muted);
+}
+.markdown-response [data-streamdown="code-block-body"] {
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0.25rem 0;
+}
+.markdown-response [data-streamdown="code-block-body"] pre {
+  background: transparent !important;
+}
+
+/*
+ * Messages skip rendering while off screen (content-visibility), which also
+ * clips anything wider than the message. A message with a chart row needs to
+ * paint past its edges so the row can run across the whole chat area.
+ */
+.chat-page [class*="content-visibility"]:has(.chart-row) {
+  content-visibility: visible;
+}
+
+/* Chat page: a gray canvas so white cards stand out without borders. */
+.chat-page {
+  background-color: var(--page);
+}
+:root:not(.dark) .chat-page {
+  --secondary: var(--card);
+  --muted: oklch(0.935 0 0);
+}
+
+/*
+ * Safari / iPhone chat shell.
+ *
+ * `viewport-fit=cover` makes env(safe-area-inset-*) nonzero. The visual-viewport
+ * hook publishes --vv-height / --kb-inset so the shell tracks the keyboard.
+ * Document scroll is locked; only the message scroller moves.
+ */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --vv-height: 100dvh;
+  --kb-inset: 0px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  /* Fill the notch/home-indicator letterbox with the page color. */
+  background-color: var(--page);
+  /* Keep iOS from inflating text in landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Fixed to the layout viewport so iOS cannot scroll the shell off-screen. */
+[data-slot="sidebar-wrapper"] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--vv-height, 100dvh);
+  max-height: var(--vv-height, 100dvh);
+}
+
+.chat-page {
+  height: 100%;
+  max-height: 100%;
+}
+
+.chat-mobile-header {
+  padding-top: max(0.625rem, var(--safe-top));
+  padding-right: max(0.75rem, var(--safe-right));
+  padding-left: max(0.5rem, var(--safe-left));
+  background-color: color-mix(in oklab, var(--page) 82%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(16px);
+  backdrop-filter: saturate(1.4) blur(16px);
+}
+
+/* Shell height already tracks the keyboard via --vv-height; only pad the home indicator. */
+.chat-composer {
+  padding-bottom: max(0.75rem, var(--safe-bottom));
+  padding-right: max(1rem, var(--safe-right));
+  padding-left: max(1rem, var(--safe-left));
+}
+
+.chat-sidebar-safe {
+  padding-top: max(0.75rem, var(--safe-top));
+  padding-bottom: max(0.75rem, var(--safe-bottom));
+}
+
+/* Soften the iOS tap flash on chrome controls. */
+.chat-mobile-header button,
+.chat-composer button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Geist Variable", sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --fitness-teal: #0f9f82;
+  --fitness-blue: #5478e3;
+  --fitness-violet: #9070d6;
+  --fitness-amber: #c98718;
+  --fitness-coral: #dd6659;
+  --fitness-cyan: #168ba2;
+  /* Chart series, in a fixed colorblind-checked order. Color follows the
+       entity (a muscle group keeps its slot), never its rank. */
+  --viz-1: #2a78d6;
+  --viz-2: #eb6834;
+  --viz-3: #1baf7a;
+  --viz-4: #eda100;
+  --viz-5: #e87ba4;
+  --viz-6: #6250d6;
+  --viz-good: #0ca30c;
+  --viz-gap: oklch(0.92 0 0);
+  --page: oklch(0.962 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  --fitness-teal: #35d6ad;
+  --fitness-blue: #8da9ff;
+  --fitness-violet: #b29af5;
+  --fitness-amber: #f1bd59;
+  --fitness-coral: #ff8c7d;
+  --fitness-cyan: #5dcee0;
+  --viz-1: #3987e5;
+  --viz-2: #d95926;
+  --viz-3: #199e70;
+  --viz-4: #c98500;
+  --viz-5: #d55181;
+  --viz-6: #9085e9;
+  --viz-good: #2fbf2f;
+  --viz-gap: oklch(0.3 0 0);
+  --page: var(--background);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Model menu entrance. */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reply UI motion: tool trace, PR chart, follow-ups. */
+@keyframes shimmer-text {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes thinking-enter {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.thinking-enter {
+  animation: thinking-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+/* Exercise suggestions settle in one row at a time. */
+@keyframes suggestion-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(6px);
+  }
+}
+
+/* Liquid Glass pill: translucent, blurred, with a soft top highlight. */
+.glass-pill {
+  background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 35%, transparent),
+    0 1px 3px rgb(0 0 0 / 0.06);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+}
+.glass-pill:hover {
+  background-color: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+
+/* Insight carousel page change. */
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes dot-in {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+@keyframes bar-rise {
+  from {
+    opacity: 0.25;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes segment-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Chart line: draws left to right (paths use pathLength="1"). */
+@keyframes stroke-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Chart view switch: the new view settles in with a short blur. */
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+    filter: blur(3px);
+  }
+}
+
+.animated-height {
+  transition: height 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pixel-on {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+/* Live step row: the next step blurs in from below as the last one lifts away. */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+}
+
+@keyframes step-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+    filter: blur(2px);
+  }
+}
+
+/* Hidden completed traces keep their exit geometry without running loops. */
+.tool-trace[aria-hidden="true"] * {
+  animation-play-state: paused !important;
+}
+
+/* Only the pencil moves; its underline is a separate stationary SVG. */
+@keyframes pen-write {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(1px, -1px) rotate(-6deg);
+  }
+  50% {
+    transform: translate(2px, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate(1px, 1px) rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .animated-height {
+    transition: none;
+  }
+}
+
+/* A small satellite dot off the top-right corner of the user's bubble. */
+.bubble-dot {
+  position: relative;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.bubble-dot::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: inherit;
+  pointer-events: none;
+}
+
+/*
+ * On hover the arrow's line slides along its own curve: the top end moves
+ * down the bend while the bottom end extends left, and the arrowhead rides
+ * the tip. The tail path is drawn at its full hover length (13.85 units:
+ * 8.85 of curve + 5 straight); the dash shows only the visible stretch.
+ */
+/* Reply controls move only under a hovering mouse; glyphs return on exit. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .reply-copy-front,
+  .reply-copy-back,
+  .reply-clock-minute,
+  .reply-clock-hour,
+  .reply-retry-icon {
+    transition: transform 160ms ease;
+  }
+  .reply-clock-minute,
+  .reply-clock-hour {
+    transform-origin: 7.5px 7.5px;
+  }
+  .reply-retry-icon {
+    transform-origin: center;
+  }
+  .reply-action:hover .reply-copy-front {
+    transform: translate(0.5px, -0.5px);
+  }
+  .reply-action:hover .reply-copy-back {
+    transform: translate(-0.5px, 0.5px);
+  }
+  .reply-action:hover .reply-clock-minute {
+    transform: rotate(45deg);
+  }
+  .reply-action:hover .reply-clock-hour {
+    transform: rotate(-35deg);
+  }
+  .reply-action:hover .reply-retry-icon {
+    transform: rotate(-35deg);
+  }
+}
+
+.followup-arrow-tail,
+.followup-arrow-head {
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.followup-arrow-tail {
+  stroke-dasharray: 10.35 20;
+  stroke-dashoffset: 0;
+  transition-property: stroke-dasharray, stroke-dashoffset;
+}
+.followup-arrow-head {
+  transition-property: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .followup-row:focus-visible .followup-arrow-tail {
+    stroke-dasharray: 10.12 20;
+    stroke-dashoffset: -3.73;
+  }
+  .followup-row:focus-visible .followup-arrow-head {
+    transform: translateX(-3.58px);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .followup-row:hover .followup-arrow-tail,
+  .followup-row:hover .followup-arrow-head {
+    transition-duration: 260ms;
+  }
+  .followup-row:hover .followup-arrow-tail {
+    stroke-dasharray: 10.12 20;
+    stroke-dashoffset: -3.73;
+  }
+  .followup-row:hover .followup-arrow-head {
+    transform: translateX(-3.58px);
+  }
+}

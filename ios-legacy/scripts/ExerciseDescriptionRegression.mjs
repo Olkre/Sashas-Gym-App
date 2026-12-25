@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { build } from 'esbuild';
+const dir = await fs.mkdtemp(path.join(process.cwd(), 'node_modules/.description-test-'));
+const originalFetch = globalThis.fetch;
+const oldKey = process.env.OPENROUTER_API_KEY;
+try {
+  await build({entryPoints:['convex/exerciseDescriptions.ts','convex/lib/exerciseDescription.ts','convex/exerciseDraftSuggestions.ts'],outdir:dir,bundle:true,packages:'external',platform:'node',format:'esm',logLevel:'silent'});
+  const api = await import(pathToFileURL(path.join(dir,'exerciseDescriptions.js')));
+  const lib = await import(pathToFileURL(path.join(dir,'lib/exerciseDescription.js')));
+  assert.throws(() => lib.descriptionInput(' ', 'barbell'));
+  assert.throws(() => lib.descriptionInput('x'.repeat(161), 'barbell'));
+  assert.throws(() => lib.descriptionInput('Bench', 'bad-type'));
+  assert.deepEqual(lib.descriptionInput('  Bench   Press ', 'barbell'), {name:'Bench Press',exerciseType:'barbell'});
+  let called = false;
+  globalThis.fetch = async (_, options) => {
+    called = true;
+    const request = JSON.parse(options.body);
+    assert.equal(request.model,'openai/gpt-4.1-nano');
+    assert.equal(request.max_tokens,180);
+    assert.equal(JSON.parse(request.messages[1].content).exerciseName,'Bench');
+    return new Response(JSON.stringify({choices:[{finish_reason:'stop',message:{content:' Lie on a bench. Press with control. '}}]}));
+  };
+  assert.equal(await lib.generateExerciseDescription('Bench','barbell','fixture'),'Lie on a bench. Press with control.');
+  assert.ok(called);
+  globalThis.fetch = async () => new Response(JSON.stringify({choices:[{finish_reason:'length',message:{content:'Partial'}}]}));
+  await assert.rejects(() => lib.generateExerciseDescription('Bench','barbell','fixture'),/incomplete/);
+  globalThis.fetch = async () => new Response('denied',{status:503});
+  await assert.rejects(() => lib.generateExerciseDescription('Bench','barbell','fixture'),/Couldn’t generate/);
+  await assert.rejects(() => api.generate._handler({auth:{getUserIdentity:async()=>null}}, {name:'Bench',exerciseType:'barbell'}),/Unauthorized/);
+  process.env.OPENROUTER_API_KEY = 'fixture';
+  called=false;
+  const cached=await api.generate._handler({auth:{getUserIdentity:async()=>({subject:'test'})},runMutation:async()=>({id:'cached',description:'Cached text'})},{name:'Bench',exerciseType:'barbell'});
+  assert.equal(cached.description,'Cached text'); assert.equal(called,false);
+  let recent=[]; let prior=null; let inserted=0;
+  const ctx={db:{query:()=>({withIndex:(index)=>({order:()=>({first:async()=>prior}),take:async()=>recent})}),insert:async()=>{inserted++;return 'new';}}};
+  prior={_id:'old',description:'Cached',createdAt:0};
+  assert.equal((await api.reserve._handler(ctx,{name:'Bench',exerciseType:'barbell'})).description,'Cached');
+  assert.equal(inserted,0);
+  prior={_id:'running',createdAt:Date.now()};
+  await assert.rejects(()=>api.reserve._handler(ctx,{name:'Bench',exerciseType:'barbell'}),/already being generated/);
+  prior=null; recent=Array(200).fill({});
+  await assert.rejects(()=>api.reserve._handler(ctx,{name:'Bench',exerciseType:'barbell'}),/daily limit/);
+  assert.equal(inserted,0);
+  const suggestions = await import(pathToFileURL(path.join(dir,'exerciseDraftSuggestions.js')));
+  const input = { name:'Bench', muscles:[{id:'chest',name:'Chest'}], icons:[{name:'ExerciseIcons/benchpress',label:'Bench'}] };
+  await assert.rejects(() => suggestions.suggest._handler({auth:{getUserIdentity:async()=>null}}, input), /Unauthorized/);
+  globalThis.fetch = async (_, options) => {
+    const request = JSON.parse(options.body);
+    assert.equal(request.model, 'openai/gpt-4.1-nano');
+    assert.equal(request.max_tokens, 500);
+    assert.match(request.messages[0].content, /NOT as a share/);
+    assert.match(request.messages[0].content, /70–90/);
+    assert.match(request.messages[0].content, /triceps and chest/);
+    return new Response(JSON.stringify({ choices:[{finish_reason:'stop',message:{content:JSON.stringify({ exerciseType:'barbell',icon:'not-an-allowed-icon',activations:[{muscleGroupId:'chest',activationPercent:200},{muscleGroupId:'invented',activationPercent:70}] })}}] }));
+  };
+  const draft = await suggestions.suggest._handler({auth:{getUserIdentity:async()=>({subject:'test'})},runMutation:async (_, args)=> args.key ? {id:'reservation',payload:null}:null}, input);
+  assert.equal(draft.exerciseType, 'barbell');
+  assert.equal(draft.icon, null);
+  assert.deepEqual(draft.activations, [{muscleGroupId:'chest',activationPercent:100}]);
+  console.log('Exercise description regression passed: authentication, input validation, cheap model/token cap, cache, concurrency, spend limit, and incomplete/failing responses.');
+} finally {
+  globalThis.fetch=originalFetch;
+  if(oldKey===undefined) delete process.env.OPENROUTER_API_KEY; else process.env.OPENROUTER_API_KEY=oldKey;
+  await fs.rm(dir,{recursive:true,force:true});
+}

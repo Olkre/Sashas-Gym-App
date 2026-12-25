@@ -1,0 +1,14 @@
+/* CoachViewController.buildEmptyState and CoachSuggestionStrip. */
+.coach-empty { --coach-mark: #1e1eff; display: flex; flex: 1; min-width: 0; flex-direction: column; font-family: var(--sgym-text-font); }
+.dark .coach-empty { --coach-mark: #598cff; }
+.coach-empty-intro { display: grid; flex: 1; align-content: center; justify-items: center; gap: 8px; padding: 24px; text-align: center; }
+.coach-empty-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--coach-mark); background: color-mix(in srgb, var(--coach-mark) 12%, transparent); }
+.coach-empty-intro h2 { color: #000; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.dark .coach-empty-intro h2 { color: #fff; }
+.coach-empty-intro p { color: var(--app-label-2); font-size: 15px; line-height: 1.35; }
+.coach-empty-prompts { display: grid; gap: 7px; margin-bottom: -26px; }
+.coach-empty-prompts > span { color: var(--app-label-2); font-size: 12px; font-weight: 500; }
+.coach-empty-prompts > div { display: flex; gap: 8px; margin-inline: -16px; padding: 2px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+.coach-empty-prompts > div::-webkit-scrollbar { display: none; }
+.coach-empty-prompts .app-glass-capsule { height: 40px; padding-inline: 14px; font-size: 14px; font-weight: 500; }
+@media (min-width: 768px) { .coach-empty-prompts > div { flex-wrap: wrap; justify-content: center; } .coach-empty-prompts > span { text-align: center; } }

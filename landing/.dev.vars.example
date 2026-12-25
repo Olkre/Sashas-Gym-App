@@ -1,0 +1,2 @@
+# Set this to your own Convex deployment at build time.
+VITE_CONVEX_URL=https://your-deployment.convex.cloud

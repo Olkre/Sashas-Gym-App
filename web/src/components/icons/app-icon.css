@@ -1,0 +1,13 @@
+.sgym-icon {
+  display: inline-block;
+  flex: none;
+  width: var(--sgym-icon-size);
+  height: var(--sgym-icon-size);
+  background-color: currentColor;
+  -webkit-mask: var(--sgym-icon-source) center / contain no-repeat;
+  mask: var(--sgym-icon-source) center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .sgym-icon { forced-color-adjust: none; background-color: ButtonText; }
+}

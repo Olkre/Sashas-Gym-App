@@ -1,0 +1,84 @@
+---
+import FlatPhoneRim from "./FlatPhoneRim.astro";
+import { screenPath } from "./flat-phone-shape";
+---
+<!-- The outline, still and live dashboard share a 402 × 874 screen and 9 pt frame. -->
+<svg class="phone-still" viewBox="0 0 420 892" aria-hidden="true">
+	<defs>
+		<clipPath id="hero-screen-cutout"><path transform="translate(9 9)" d={screenPath} /></clipPath>
+	</defs>
+	<g class="phone-trace" fill="none" stroke="#25252a" stroke-width="2.5" stroke-linecap="round">
+		<g transform="translate(9 9)">
+			<path d={screenPath} pathLength="1" stroke-width="18" stroke="#dedee2" />
+			<path d={screenPath} pathLength="1" stroke-width="14" stroke="#fafafa" />
+			<path d={screenPath} pathLength="1" stroke-width="1.5" />
+		</g>
+		<rect x="147" y="23" width="125" height="37" rx="19" pathLength="1" />
+		<g stroke="#9897a4" stroke-width="1.8">
+			{[29, 152, 275].map(x => <rect x={x} y="101" width="116" height="76" rx="22" pathLength="1" />)}
+			<rect x="29" y="185" width="362" height="134" rx="24" pathLength="1" />
+			{Array.from({ length: 7 }, (_, i) => <circle cx={62 + i * 49.3} cy="279" r="19" pathLength="1" />)}
+			<rect x="29" y="327" width="362" height="222" rx="24" pathLength="1" />
+			{[151, 269].map(x => (
+				<g transform={`translate(${x} 349)`}>
+					<ellipse cx="0" cy="12" rx="10" ry="12" pathLength="1" />
+					<path pathLength="1" stroke-linejoin="round" d="M-6 27C-11 34 -30 28 -31 45L-34 65Q-40 72 -42 89L-47 100 -41 104 -34 90 -26 70 -21 55Q-13 73 -17 86T-16 122Q-18 139 -11 162L-16 174H-5L-3 135 0 106 3 135 5 174H16L11 162Q18 139 16 122Q21 99 17 86T21 55L26 70 34 90 41 104 47 100 42 89Q40 72 34 65L31 45C30 28 11 34 6 27Z" />
+				</g>
+			))}
+			{[29, 214].map(x => [599, 674].map(y => <rect x={x} y={y} width="177" height="67" rx="16" pathLength="1" />))}
+			<rect x="29" y="737" width="362" height="68" rx="34" stroke="#7b4dff" pathLength="1" />
+			<rect x="134" y="816" width="152" height="41" rx="21" pathLength="1" />
+		</g>
+	</g>
+	<g class="phone-fill">
+		<FlatPhoneRim />
+		<image href="/hero/flat-home.webp" x="9" y="9" width="402" height="874" clip-path="url(#hero-screen-cutout)" />
+	</g>
+</svg>
+
+<style is:global>
+	.phone-still {
+		position: absolute;
+		inset: 12px 8px;
+		width: calc(100% - 16px);
+		height: calc(100% - 24px);
+		overflow: visible;
+		pointer-events: none;
+		filter: drop-shadow(0 14px 14px #15152020);
+	}
+	.phone-hero.is-ready .phone-still { opacity: 0; }
+	.phone-trace { display: none; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.phone-still { transition: opacity 100ms linear 280ms; }
+		.phone-hero-stage:has(.phone-still) {
+			--rise-delay: 160ms;
+			transform-origin: 50% 68%;
+			animation: phone-rise 1300ms cubic-bezier(.28,.04,.16,1) var(--rise-delay) backwards;
+		}
+		.phone-trace { display: inline; }
+		.phone-trace [pathLength] {
+			stroke-dasharray: 1;
+			animation: phone-draw 710ms cubic-bezier(.24,.48,.22,1) var(--rise-delay) backwards;
+		}
+		.phone-trace g[stroke] [pathLength] { animation-delay: calc(var(--rise-delay) + 145ms); }
+		.phone-fill {
+			animation: phone-color 490ms ease-in-out calc(var(--rise-delay) + 555ms) backwards;
+		}
+		.page-enter-pending .phone-hero-stage:has(.phone-still),
+		.page-enter-pending .phone-still :is([pathLength], .phone-fill) {
+			animation-play-state: paused;
+		}
+	}
+
+	@keyframes phone-draw {
+		from { stroke-dashoffset: 1; opacity: 0; }
+		24% { opacity: 1; }
+		to { stroke-dashoffset: 0; }
+	}
+	@keyframes phone-color { from { opacity: 0; } }
+	@keyframes phone-rise {
+		from { transform: perspective(1250px) translateY(10%) rotateX(55deg) scale(.91); }
+		to { transform: perspective(1250px) translateY(0) rotateX(0) scale(1); }
+	}
+</style>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from ios-legacy/SGym/Assets.xcassets/ExerciseIcons/weightedhangs.imageset. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24.12dp"
+    android:viewportWidth="400" android:viewportHeight="402">
+    <path android:pathData="M 60 60 L 340 60" android:strokeColor="#FF000000" android:strokeWidth="16" android:strokeLineCap="round"/>
+    <path android:pathData="M 100 20 L 100 60" android:strokeColor="#FF000000" android:strokeWidth="16" android:strokeLineCap="round"/>
+    <path android:pathData="M 300 20 L 300 60" android:strokeColor="#FF000000" android:strokeWidth="16" android:strokeLineCap="round"/>
+    <path android:pathData="M178.0,115.0 a22.0,22.0 0 1,0 44.0,0 a22.0,22.0 0 1,0 -44.0,0 Z" android:fillColor="#FF000000"/>
+    <path android:pathData="M 200 137 L 200 215" android:strokeColor="#FF000000" android:strokeWidth="24" android:strokeLineCap="round"/>
+    <path android:pathData="M 160 60 L 180 145" android:strokeColor="#FF000000" android:strokeWidth="20" android:strokeLineCap="round"/>
+    <path android:pathData="M 240 60 L 220 145" android:strokeColor="#FF000000" android:strokeWidth="20" android:strokeLineCap="round"/>
+    <path android:pathData="M 190 215 L 185 285 L 195 340" android:strokeColor="#FF000000" android:strokeWidth="18" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M 210 215 L 215 285 L 205 340" android:strokeColor="#FF000000" android:strokeWidth="18" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M 180 215 Q 200 235 220 215" android:strokeColor="#FF000000" android:strokeWidth="8"/>
+    <path android:pathData="M 188 222 L 200 270 M 212 222 L 200 270" android:strokeColor="#FF000000" android:strokeWidth="6"/>
+    <path android:pathData="M176.0,285.0 a24.0,24.0 0 1,0 48.0,0 a24.0,24.0 0 1,0 -48.0,0 Z" android:fillColor="#FF000000"/>
+    <path android:pathData="M 188 270 A 14 14 0 0 1 212 270" android:strokeColor="#FF000000" android:strokeWidth="8"/>
+</vector>

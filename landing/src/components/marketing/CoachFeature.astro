@@ -1,0 +1,38 @@
+---
+import { site } from "../../data/site";
+import AppScreen from "./AppScreen.astro";
+import coach from "../../assets/product/coach-detail.webp";
+---
+
+<section id="coach" class="product-feature content-bleed" aria-labelledby="coach-feature-heading">
+  <div class="coach-layout">
+    <figure class="coach-figure">
+      <AppScreen image={coach} alt="SGym Coach showing native exercise recommendations, muscle usage, and weekly targets" lightboxIndex={6} />
+      <figcaption>An example response from SGym Coach, using demo training data.</figcaption>
+    </figure>
+    <div class="product-feature-copy coach-copy">
+      <h2 id="coach-feature-heading">A coach<br /> with context</h2>
+      <p>Your sessions and exercise history, in the conversation. Ask a question and see the relevant movements, charts, and numbers.</p>
+      <a href={site.webAppUrl} class="product-feature-link">Try SGym Coach <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .coach-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.85fr;
+    gap: clamp(2rem, 7vw, 6rem);
+    align-items: center;
+    padding-inline: clamp(0rem, 3vw, 3rem);
+  }
+  .coach-figure { margin: 0; min-width: 0; }
+  .coach-copy { padding-bottom: 2rem; }
+  .coach-copy p { max-width: 30ch; }
+  .coach-figure :global(.app-screen) { border-radius: 1.75rem; }
+  @media (width < 40rem) {
+    .coach-layout { grid-template-columns: 1fr; gap: 1.75rem; padding-inline: 0; }
+    .coach-copy { grid-row: 1; padding-bottom: 0; }
+    .coach-copy h2 br { display: none; }
+  }
+</style>

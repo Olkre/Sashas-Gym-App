@@ -1,0 +1,37 @@
+---
+interface Props { kind: 'recommendation' | 'usage' | 'targets' | 'history' | 'prompt' | 'record'; }
+const { kind } = Astro.props;
+const muscles = [{ name: 'Chest', sets: 10 }, { name: 'Triceps', sets: 7 }, { name: 'Shoulders', sets: 5 }];
+---
+<div class:list={['coach-card', `coach-card-${kind}`]}>
+  {kind === 'prompt' && <><span class="bubble-label">You</span><div class="question">What should I train today?</div><span class="card-note">A question for your Coach</span></>}
+  {kind === 'recommendation' && <><span class="card-title">A lift to revisit</span><strong>Incline Dumbbell Press</strong><div class="card-bottom"><span>Last time: 8 × 80 lb</span><span class="match">85% match</span></div></>}
+  {kind === 'usage' && <><span class="card-title">Muscle usage</span>{muscles.map(m => <div class="muscle"><div class="muscle-label"><span>{m.name}</span><span>{m.sets} sets</span></div><div class="bar"><span style={`width:${m.sets * 10}%`}></span></div></div>)}</>}
+  {kind === 'targets' && <><span class="card-title">Weekly targets</span><div class="targets">{[{name:'Legs',count:6},{name:'Back',count:8}].map(t=><div><div class="target-title"><strong>{t.name}</strong><span>{t.count}/10</span></div><div class="ticks" aria-label={`${t.count} of 10 sets`}>{Array.from({length:10},(_,i)=><i class:list={{filled:i<t.count}} />)}</div></div>)}</div></>}
+  {kind === 'history' && <><span class="card-title">Your last session</span><strong>Bench Press</strong><div class="set-line"><span>3 sets</span><span>8 reps</span><span>135 lb</span></div><span class="card-note">Training history, in the conversation.</span></>}
+  {kind === 'record' && <><span class="card-title">A little stronger</span><div class="record-number">40 <span>lb</span><span class="record-change">+5 lb</span></div><span class="card-note">10 reps · previous best 35 lb</span></>}
+</div>
+<style>
+  .coach-card { padding: clamp(1rem, 2vw, 1.5rem); border-radius: 1.35rem; background: #fff; color: #151517; font-size: 0.9rem; line-height: 1.4; }
+  .card-title { display: block; margin-bottom: 0.8rem; font-weight: 650; }
+  strong { font-weight: 700; }
+  .card-note { display: block; margin-top: 0.7rem; color: #62636a; font-size: 0.8rem; }
+  .card-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.8rem; }
+  .match { color: #3531d3; background: #eeedff; padding: 0.2rem 0.45rem; border-radius: 2rem; }
+  .muscle + .muscle { margin-top: 0.65rem; }
+  .muscle-label,.target-title { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; margin-bottom: 0.35rem; }
+  .bar { height: 7px; border-radius: 1rem; background: #dedcff; overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: inherit; background: #3630f5; }
+  .targets { display: grid; gap: 0.8rem; }
+  .ticks { display: flex; gap: 3px; height: 23px; }
+  .ticks i { flex: 1; background: #ebebed; border-radius: 4px; }
+  .ticks i.filled { background: #314fbd; }
+  .set-line { display: flex; gap: 0.75rem; margin-top: 0.75rem; font-variant-numeric: tabular-nums; }
+  .bubble-label { display: block; color: #62636a; font-size: 0.8rem; margin-bottom: 0.5rem; }
+  .question { font-family: var(--font-heading); font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 750; letter-spacing: -0.025em; line-height: 1.15; }
+  .coach-card-prompt { background: #3530dc; color: white; }
+  .coach-card-prompt .bubble-label,.coach-card-prompt .card-note { color: #e0dfff; }
+  .record-number { display: flex; align-items: baseline; gap: 0.35rem; font-size: 2.5rem; font-weight: 750; letter-spacing: -0.05em; }
+  .record-number > span { font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+  .record-number .record-change { margin-left: auto; color: #266547; font-size: 0.85rem; }
+</style>

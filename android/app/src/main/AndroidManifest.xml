@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+
+    <application
+        android:name=".SGymApplication"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SGym.Starting"
+        tools:targetApi="37">
+
+        <!-- Lets Macrobenchmark/baseline profile tooling profile release builds. -->
+        <profileable
+            android:shell="true"
+            tools:targetApi="29" />
+
+        <!-- WorkManager is started by SGymApplication so workers get Hilt injection. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+        <activity
+            android:windowSoftInputMode="adjustResize"
+            android:name=".MainActivity"
+            android:launchMode="singleTask"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sgymapp" />
+                <data android:scheme="fastgym" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="sgym.fyi" />
+                <data android:host="www.sgym.fyi" />
+                <data android:path="/app" />
+                <data android:path="/dashboard" />
+                <data android:path="/app/dashboard" />
+                <data android:path="/workout" />
+                <data android:path="/app/workout" />
+                <data android:path="/session-active" />
+                <data android:path="/app/session-active" />
+                <data android:path="/coach" />
+                <data android:path="/app/coach" />
+                <data android:path="/chat" />
+                <data android:path="/app/chat" />
+                <data android:path="/policies" />
+                <data android:path="/app/policies" />
+                <data android:path="/privacy" />
+                <data android:path="/app/privacy" />
+                <data android:path="/terms" />
+                <data android:path="/app/terms" />
+                <data android:path="/exercises" />
+                <data android:path="/app/exercises" />
+                <data android:pathPrefix="/exercises/" />
+                <data android:pathPrefix="/app/exercises/" />
+                <data android:pathPrefix="/sessions/" />
+                <data android:pathPrefix="/app/sessions/" />
+                <data android:pathPrefix="/planned-workouts/" />
+                <data android:pathPrefix="/app/planned-workouts/" />
+                <data android:pathPrefix="/plans/" />
+                <data android:pathPrefix="/app/plans/" />
+                <data android:pathPrefix="/user/" />
+                <data android:pathPrefix="/app/user/" />
+                <data android:pathPrefix="/users/" />
+                <data android:pathPrefix="/app/users/" />
+                <data android:pathPrefix="/athletes/" />
+                <data android:pathPrefix="/app/athletes/" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name="space.sgym.feature.workout.WorkoutActionReceiver"
+            android:exported="false" />
+
+        <receiver android:name=".widgets.CalendarWidget" android:label="@string/widget_calendar" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_calendar_widget" />
+        </receiver>
+        <receiver android:name=".widgets.StreakWidget" android:label="@string/widget_streak" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_streak_widget" />
+        </receiver>
+        <receiver android:name=".widgets.WeeklyWidget" android:label="@string/widget_weekly" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_weekly_widget" />
+        </receiver>
+        <receiver android:name=".widgets.LeastTrainedWidget" android:label="@string/widget_least" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_least_widget" />
+        </receiver>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

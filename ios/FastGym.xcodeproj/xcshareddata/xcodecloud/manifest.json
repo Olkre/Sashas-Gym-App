@@ -1,0 +1,13 @@
+{
+  "id" : "458cf52f-7277-4e10-9db4-fe7a5b9de615",
+  "targets" : [
+    {
+      "id" : "1eb91d87-4a86-48e1-afb7-30dd52c0a9a6",
+      "name" : "FastGym"
+    },
+    {
+      "id" : "902312af-0d7a-4860-9414-27d82c315598",
+      "name" : "SGym"
+    }
+  ]
+}

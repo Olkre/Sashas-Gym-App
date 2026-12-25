@@ -1,0 +1,40 @@
+{
+  "name": "gymapplanding",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "npm run build && wrangler dev",
+    "astro": "astro",
+    "generate-types": "wrangler types",
+    "deploy": "npm run build && wrangler deploy",
+    "postinstall": "node scripts/patch-bezier-editor.js"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^13.5.0",
+    "@astrojs/react": "^5.0.5",
+    "@fontsource-variable/geist": "^5.2.9",
+    "@paper-design/shaders-react": "^0.0.76",
+    "@tailwindcss/vite": "^4.3.0",
+    "astro": "^6.3.1",
+    "bezier-easing-editor": "^0.8.0",
+    "motion": "^12.38.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "tailwindcss": "^4.3.0",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@lisse/core": "^0.7.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "wrangler": "^4.90.1"
+  },
+  "overrides": {
+    "vite": "^7"
+  }
+}

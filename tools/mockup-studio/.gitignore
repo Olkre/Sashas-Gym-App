@@ -1,0 +1,6 @@
+public/*.mp4
+public/*.mov
+renders/
+.mockup-presets.json
+
+.mockup-recordings/

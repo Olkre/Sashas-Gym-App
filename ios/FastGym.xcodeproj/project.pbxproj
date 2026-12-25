@@ -1,0 +1,615 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 71;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A00000000000000000000005 /* FastGymWidgets/FastGymWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000002 /* FastGymWidgets/FastGymWidgets.swift */; };
+		A00000000000000000000006 /* FastGym/WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000003 /* FastGym/WorkoutActivityAttributes.swift */; };
+		A00000000000000000000007 /* FastGymWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = A00000000000000000000001 /* FastGymWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B20000000000000000000000 /* FastGymWidgets/WeeklyBodyMapWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000000 /* FastGymWidgets/WeeklyBodyMapWidget.swift */; };
+		B20000000000000000000001 /* FastGymWidgets/WeeklyTrainingLockScreenWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* FastGymWidgets/WeeklyTrainingLockScreenWidget.swift */; };
+		B20000000000000000000002 /* FastGym/WeeklyBodyMapSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* FastGym/WeeklyBodyMapSnapshot.swift */; };
+		B20000000000000000000003 /* FastGym/MuscleMapSVGRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* FastGym/MuscleMapSVGRegistry.swift */; };
+		B20000000000000000000004 /* FastGym/FemaleMuscleMapSVGRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* FastGym/FemaleMuscleMapSVGRegistry.swift */; };
+		C20000000000000000000001 /* FastGymWidgets/TrainingCalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000001 /* FastGymWidgets/TrainingCalendarWidget.swift */; };
+		F90000000000000000000004 /* PostHog in Frameworks */ = {isa = PBXBuildFile; productRef = F90000000000000000000005 /* PostHog */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		000000000000000000000011 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000002;
+			remoteInfo = FastGym;
+		};
+		A0000000000000000000000E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A0000000000000000000000C;
+			remoteInfo = FastGymWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A0000000000000000000000B /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A00000000000000000000007 /* FastGymWidgets.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000006 /* FastGym.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FastGym.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000007 /* FastGymTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FastGymTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000001 /* FastGymWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = FastGymWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000002 /* FastGymWidgets/FastGymWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastGymWidgets/FastGymWidgets.swift; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000003 /* FastGym/WorkoutActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastGym/WorkoutActivityAttributes.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000000 /* FastGymWidgets/WeeklyBodyMapWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastGymWidgets/WeeklyBodyMapWidget.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000001 /* FastGymWidgets/WeeklyTrainingLockScreenWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastGymWidgets/WeeklyTrainingLockScreenWidget.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000002 /* FastGym/WeeklyBodyMapSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastGym/WeeklyBodyMapSnapshot.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000003 /* FastGym/MuscleMapSVGRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastGym/MuscleMapSVGRegistry.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000004 /* FastGym/FemaleMuscleMapSVGRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastGym/FemaleMuscleMapSVGRegistry.swift; sourceTree = SOURCE_ROOT; };
+		C10000000000000000000001 /* FastGymWidgets/TrainingCalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastGymWidgets/TrainingCalendarWidget.swift; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		000000000000000000000012 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 000000000000000000000002 /* FastGym */;
+		};
+		5C1000000000000000000001 /* Scrub Lab app entry point */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				ScrubLabApp.swift,
+			);
+			target = 000000000000000000000002 /* FastGym */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		000000000000000000000004 /* FastGym */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (000000000000000000000012 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = FastGym; sourceTree = "<group>"; };
+		000000000000000000000005 /* FastGymTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = FastGymTests; sourceTree = "<group>"; };
+		5C1000000000000000000002 /* Scrub Lab */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5C1000000000000000000001 /* Scrub Lab app entry point */,
+			);
+			name = "Scrub Lab";
+			path = ScrubLab/ScrubLab;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		00000000000000000000000B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F90000000000000000000004 /* PostHog in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000000E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000009 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000008 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000004 /* FastGym */,
+				5C1000000000000000000002 /* Scrub Lab */,
+				A00000000000000000000004 /* Widgets */,
+				000000000000000000000005 /* FastGymTests */,
+				000000000000000000000009 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000009 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000006 /* FastGym.app */,
+				000000000000000000000007 /* FastGymTests.xctest */,
+				A00000000000000000000001 /* FastGymWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000004 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000002 /* FastGymWidgets/FastGymWidgets.swift */,
+				A00000000000000000000003 /* FastGym/WorkoutActivityAttributes.swift */,
+				B10000000000000000000000 /* FastGymWidgets/WeeklyBodyMapWidget.swift */,
+				B10000000000000000000001 /* FastGymWidgets/WeeklyTrainingLockScreenWidget.swift */,
+				C10000000000000000000001 /* FastGymWidgets/TrainingCalendarWidget.swift */,
+				B10000000000000000000002 /* FastGym/WeeklyBodyMapSnapshot.swift */,
+				B10000000000000000000003 /* FastGym/MuscleMapSVGRegistry.swift */,
+				B10000000000000000000004 /* FastGym/FemaleMuscleMapSVGRegistry.swift */,
+			);
+			name = Widgets;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000002 /* FastGym */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000014 /* Build configuration list for PBXNativeTarget "FastGym" */;
+			buildPhases = (
+				C30000000000000000000001 /* Require simulator signing */,
+				00000000000000000000000A /* Sources */,
+				00000000000000000000000B /* Frameworks */,
+				00000000000000000000000C /* Resources */,
+				A0000000000000000000000B /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A0000000000000000000000D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000000004 /* FastGym */,
+				5C1000000000000000000002 /* Scrub Lab */,
+			);
+			name = FastGym;
+			packageProductDependencies = (
+				F90000000000000000000005 /* PostHog */,
+			);
+			productName = FastGym;
+			productReference = 000000000000000000000006 /* FastGym.app */;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000003 /* FastGymTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000015 /* Build configuration list for PBXNativeTarget "FastGymTests" */;
+			buildPhases = (
+				00000000000000000000000D /* Sources */,
+				00000000000000000000000E /* Frameworks */,
+				00000000000000000000000F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000000010 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000000005 /* FastGymTests */,
+			);
+			name = FastGymTests;
+			productName = FastGymTests;
+			productReference = 000000000000000000000007 /* FastGymTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A0000000000000000000000C /* FastGymWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0000000000000000000000F /* Build configuration list for PBXNativeTarget "FastGymWidgets" */;
+			buildPhases = (
+				A00000000000000000000008 /* Sources */,
+				A00000000000000000000009 /* Frameworks */,
+				A0000000000000000000000A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FastGymWidgets;
+			productName = FastGymWidgets;
+			productReference = A00000000000000000000001 /* FastGymWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					000000000000000000000002 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					000000000000000000000003 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 000000000000000000000002;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000013 /* Build configuration list for PBXProject "FastGym" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				uk,
+				Base,
+			);
+			mainGroup = 000000000000000000000008;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F90000000000000000000006 /* XCRemoteSwiftPackageReference "posthog-ios" */,
+			);
+			productRefGroup = 000000000000000000000009 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000002 /* FastGym */,
+				000000000000000000000003 /* FastGymTests */,
+				A0000000000000000000000C /* FastGymWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		00000000000000000000000C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000000F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0000000000000000000000A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		C30000000000000000000001 /* Require simulator signing */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Require simulator signing";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"$PLATFORM_NAME\" = iphonesimulator ] && [ \"$CODE_SIGNING_ALLOWED\" != YES ]; then\n  echo \"error: FastGym simulator builds require code signing for Keychain access. Enable code signing and rebuild.\"\n  exit 1\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		00000000000000000000000A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000000D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000005 /* FastGymWidgets/FastGymWidgets.swift in Sources */,
+				A00000000000000000000006 /* FastGym/WorkoutActivityAttributes.swift in Sources */,
+				B20000000000000000000000 /* FastGymWidgets/WeeklyBodyMapWidget.swift in Sources */,
+				B20000000000000000000001 /* FastGymWidgets/WeeklyTrainingLockScreenWidget.swift in Sources */,
+				C20000000000000000000001 /* FastGymWidgets/TrainingCalendarWidget.swift in Sources */,
+				B20000000000000000000002 /* FastGym/WeeklyBodyMapSnapshot.swift in Sources */,
+				B20000000000000000000003 /* FastGym/MuscleMapSVGRegistry.swift in Sources */,
+				B20000000000000000000004 /* FastGym/FemaleMuscleMapSVGRegistry.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		000000000000000000000010 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000002 /* FastGym */;
+			targetProxy = 000000000000000000000011 /* PBXContainerItemProxy */;
+		};
+		A0000000000000000000000D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A0000000000000000000000C /* FastGymWidgets */;
+			targetProxy = A0000000000000000000000E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000016 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000017 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		000000000000000000000018 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = FastGym/FastGym.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 46;
+				DEVELOPMENT_TEAM = 42DNCC82Y5;
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FastGym/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SGym;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrkre.sashasgymconvex;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		000000000000000000000019 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = FastGym/FastGym.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 46;
+				DEVELOPMENT_TEAM = 42DNCC82Y5;
+				ENABLE_DEBUG_DYLIB = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FastGym/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SGym;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrkre.sashasgymconvex;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		00000000000000000000001A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 46;
+				DEVELOPMENT_TEAM = 42DNCC82Y5;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 3.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrkre.sashasgymconvex.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FastGym.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FastGym";
+			};
+			name = Debug;
+		};
+		00000000000000000000001B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 46;
+				DEVELOPMENT_TEAM = 42DNCC82Y5;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 3.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrkre.sashasgymconvex.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FastGym.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FastGym";
+			};
+			name = Release;
+		};
+		A00000000000000000000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = FastGymWidgets/FastGymWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 46;
+				DEVELOPMENT_TEAM = 42DNCC82Y5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FastGymWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SGym;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrkre.sashasgymconvex.ExpoWidgetsTarget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A00000000000000000000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = FastGymWidgets/FastGymWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 46;
+				DEVELOPMENT_TEAM = 42DNCC82Y5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FastGymWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SGym;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrkre.sashasgymconvex.ExpoWidgetsTarget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000013 /* Build configuration list for PBXProject "FastGym" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000016 /* Debug */,
+				000000000000000000000017 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000014 /* Build configuration list for PBXNativeTarget "FastGym" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000018 /* Debug */,
+				000000000000000000000019 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000015 /* Build configuration list for PBXNativeTarget "FastGymTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000001A /* Debug */,
+				00000000000000000000001B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A0000000000000000000000F /* Build configuration list for PBXNativeTarget "FastGymWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000010 /* Debug */,
+				A00000000000000000000011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F90000000000000000000006 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/PostHog/posthog-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.59.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F90000000000000000000005 /* PostHog */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F90000000000000000000006 /* XCRemoteSwiftPackageReference "posthog-ios" */;
+			productName = PostHog;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}

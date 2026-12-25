@@ -1,0 +1,41 @@
+/* iOS WorkoutLibraryViewController: History | Plans, one white card per row (ExerciseRowCard). */
+.library-switch {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 204px; height: 44px; padding: 4px; border-radius: 999px;
+  background: var(--app-glass); box-shadow: var(--app-glass-shadow); -webkit-backdrop-filter: var(--app-glass-blur); backdrop-filter: var(--app-glass-blur);
+}
+.library-switch-thumb { position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--app-fill); }
+.library-switch.is-plans .library-switch-thumb { transform: translateX(100%); }
+.library-switch.is-sliding .library-switch-thumb { animation: library-slide .36s var(--app-ease); }
+@keyframes library-slide { from { transform: translateX(var(--slide-from)); } }
+.library-switch a { position: relative; display: grid; place-items: center; border-radius: 999px; color: var(--foreground); font-size: 15px; font-weight: 500; text-decoration: none; }
+.library-switch a[aria-current] { font-weight: 600; }
+
+.library-search { animation: app-blur-in .3s var(--app-ease); }
+.library-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.library-row {
+  display: flex; min-height: 70px; align-items: flex-start; gap: 18px; padding: 14px 12px 14px 18px; border-radius: 22px;
+  color: inherit; background: var(--card); text-decoration: none; transition: background-color .2s ease;
+}
+.library-row[data-opening], .library-row:active { background: color-mix(in srgb, var(--foreground) 7%, var(--card)); transition-duration: .08s; }
+@media (hover: hover) { .library-row:hover:not(:active) { background: color-mix(in srgb, var(--foreground) 2.5%, var(--card)); } }
+.library-row.is-plan { gap: 14px; padding-left: 12px; }
+.library-row-icon.dashboard-exercise-icon { width: 30px; height: 30px; margin-top: 6px; }
+.library-row-icon.dashboard-exercise-icon > :is(span, img, svg) { width: 30px; height: 30px; }
+.library-row-map { width: 46px; height: 56px; flex: none; border-radius: 13px; object-fit: cover; background: color-mix(in srgb, var(--foreground) 4%, transparent); }
+.library-row-map.is-empty { display: grid; place-items: center; color: var(--app-blue); background: color-mix(in srgb, var(--app-blue) 12%, transparent); }
+.library-row-text { display: grid; flex: 1; min-width: 0; gap: 2px; align-self: center; }
+.library-row-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 17px; font-weight: 600; letter-spacing: -.02em; line-height: 1.28; }
+.library-row-subtitle { overflow: hidden; color: var(--app-label-2); font-size: 15px; font-weight: 500; line-height: 1.33; text-overflow: ellipsis; white-space: nowrap; }
+.library-row.is-plan .library-row-subtitle { font-weight: 400; }
+.library-row-caption { margin-top: 2px; color: color-mix(in srgb, var(--app-label-2) 80%, transparent); font-size: 13px; font-weight: 500; }
+.library-row-arrow {
+  display: grid; flex: none; width: 48px; height: 34px; margin-top: 4px; place-items: center; border-radius: 999px; color: var(--app-blue);
+  background: color-mix(in srgb, var(--app-blue) 15%, transparent);
+  box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--app-blue) 25%, transparent), inset 0 1px 0 rgb(255 255 255 / .5);
+}
+.dark .library-row-arrow { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .12); }
+.library-footer { min-height: 44px; justify-self: center; padding: 10px 16px; border: 0; color: var(--app-label-2); background: none; font-size: 15px; text-align: center; }
+button.library-footer { color: var(--app-blue); font-weight: 600; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .library-switch.is-sliding .library-switch-thumb, .library-search { animation: none; } }
+/* Lit at once, so the page sliding away is captured with its tapped row. */
+.library-row[data-opening] { transition: none; }

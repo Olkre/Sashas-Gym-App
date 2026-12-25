@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>Default</string>
+					<key>UISceneDelegateClassName</key>
+					<string>FastGym.SceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UILaunchStoryboardName</key>
+	<string>FastGymBlueLaunchV2</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fastgym</string>
+				<string>sgymapp</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>SGym uses the camera for Form check: it tracks your joints during a lift to count reps and give form feedback. Video stays on your iPhone.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>SGym checks its own saved workouts so repeat exports update your Apple Health history.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>SGym saves the completed workouts you choose to Apple Health.</string>
+	<key>SGYM_CONVEX_URL</key>
+	<string>$(SGYM_CONVEX_URL)</string>
+	<key>SGYM_CONVEX_TEST_URL</key>
+	<string>$(SGYM_CONVEX_TEST_URL)</string>
+	<key>POSTHOG_PROJECT_TOKEN</key>
+	<string>$(POSTHOG_PROJECT_TOKEN)</string>
+	<key>POSTHOG_HOST</key>
+	<string>$(POSTHOG_HOST)</string>
+</dict>
+</plist>

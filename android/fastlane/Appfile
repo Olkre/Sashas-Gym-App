@@ -1,0 +1,3 @@
+# The key path comes from PLAY_JSON_KEY_PATH, which CI points at a temp file written from secrets.
+json_key_file(ENV["PLAY_JSON_KEY_PATH"])
+package_name("com.sgym.app")

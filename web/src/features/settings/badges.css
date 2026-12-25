@@ -1,0 +1,40 @@
+/* iOS BadgesViewController and BadgeMedallion. */
+.badge-medal {
+  --mid: color-mix(in srgb, var(--metal), #fff 32%); --shine: color-mix(in srgb, var(--metal), #fff 72%); --shade: color-mix(in srgb, var(--metal), #000 28%);
+  display: grid; flex: none; width: 60px; height: 60px; place-items: center; border-radius: 50%; color: color-mix(in srgb, var(--metal), #000 45%);
+  background:
+    linear-gradient(rgb(255 255 255 / .35), rgb(255 255 255 / 0) 45%, rgb(0 0 0 / .12)),
+    conic-gradient(from 45deg, var(--mid), var(--shine) 10%, var(--mid) 22%, var(--shade) 36%, var(--mid) 50%, var(--shine) 60%, var(--mid) 72%, var(--shade) 86%, var(--mid));
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .6), 0 2px 6px rgb(0 0 0 / .18);
+}
+.badge-medal > * { filter: drop-shadow(0 .8px 0 rgb(255 255 255 / .7)); }
+.badge-medal-lift { width: 34px; height: 34px; background: currentColor; }
+.badge-medal.is-milestones { --metal: #ff2d55; }
+.badge-medal.is-strength { --metal: #5856d6; }
+.badge-medal.is-consistency { --metal: #30b0c7; }
+.badge-medal.is-volume { --metal: #ff9500; }
+.badge-medal.is-exploration { --metal: #af52de; }
+.dark .badge-medal { --mid: color-mix(in srgb, var(--metal), #fff 18%); --shade: color-mix(in srgb, var(--metal), #000 45%); color: color-mix(in srgb, var(--metal), #000 55%); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .35), 0 2px 6px rgb(0 0 0 / .4); }
+.dark .badge-medal > * { filter: drop-shadow(0 .8px 0 rgb(255 255 255 / .35)); }
+.badge-medal.is-locked, .dark .badge-medal.is-locked { color: var(--app-label-3); background: var(--app-fill); box-shadow: none; }
+.badge-medal.is-locked > * { filter: none; }
+
+.badges-summary { display: grid; gap: 8px; }
+.detail-page .badges-summary h2, .detail-page .badges-section h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.badges-bar { overflow: hidden; height: 4px; border-radius: 999px; background: var(--app-fill); }
+.badges-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--app-accent); transform-origin: left; animation: badges-fill .7s .1s var(--app-ease) backwards; }
+@keyframes badges-fill { from { transform: scaleX(0); } }
+.badges-section { display: grid; gap: 12px; margin-top: 32px; }
+.badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(108px, 14%), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.badge-tile {
+  display: flex; width: 100%; height: 154px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px 6px; border: 0; border-radius: 20px;
+  color: var(--foreground); background: var(--card); cursor: pointer; transition: transform .22s var(--app-ease);
+}
+.badge-tile:active { transform: scale(.95); }
+.badge-tile .badge-medal { margin-bottom: 6px; }
+.badge-tile strong { max-width: 100%; overflow: hidden; font-family: var(--sgym-rounded-font); font-size: 14px; font-weight: 600; letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; }
+.badge-tile.is-locked strong { color: var(--app-label-2); }
+.badge-tile small { color: var(--app-label-2); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.badge-tile .badges-bar { width: 70%; margin-block: 2px; }
+@media (max-width: 767px) { .badges-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .badges-bar > i { animation: none; } .badge-tile { transition: none; } }

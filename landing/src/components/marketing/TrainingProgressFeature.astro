@@ -1,0 +1,41 @@
+---
+import AppScreen from "./AppScreen.astro";
+import progress from "../../assets/product/progress-detail.webp";
+---
+
+<section id="progress" class="product-feature content-bleed" aria-labelledby="training-progress-heading">
+  <div class="progress-panel">
+    <div class="progress-intro">
+      <h2 id="training-progress-heading">Your progress,<br />set by set</h2>
+      <p>Compare sessions, revisit your best sets, and see how each lift changes over time.</p>
+    </div>
+    <figure class="progress-figure">
+      <AppScreen image={progress} alt="SGym’s native progress chart comparing reps and weights across sessions" lightboxIndex={5} />
+      <figcaption>Example sessions. Tap the chart to look closer.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .progress-panel {
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    overflow: hidden;
+    border-radius: 2rem;
+    background: #fff;
+  }
+  .progress-intro {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    align-items: end;
+    gap: 2rem;
+  }
+  .progress-intro p { max-width: 32ch; }
+  .progress-figure { max-width: 47rem; margin: 2rem auto 0; }
+  .progress-figure :global(.app-screen) { border-radius: 0; }
+  .progress-figure figcaption { text-align: center; }
+  @media (width < 40rem) {
+    .progress-intro { grid-template-columns: 1fr; gap: 1rem; }
+    .progress-figure { margin: 1.75rem -0.75rem 0; }
+    .progress-figure figcaption { margin-inline: 0.75rem; text-align: left; }
+  }
+</style>

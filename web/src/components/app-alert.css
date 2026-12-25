@@ -1,0 +1,20 @@
+.app-alert-backdrop { position: fixed; z-index: 60; inset: 0; background: rgb(0 0 0 / .28); transition: opacity .22s ease; }
+.app-alert {
+  position: fixed; z-index: 61; top: 50%; left: 50%; display: grid; width: min(300px, calc(100vw - 48px)); gap: 6px; padding: 22px 16px 16px; border-radius: 34px;
+  color: var(--foreground); background: color-mix(in srgb, var(--card) 88%, transparent); box-shadow: 0 20px 60px rgb(0 0 0 / .22), inset 0 0 0 .5px var(--app-separator);
+  -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); font-family: var(--sgym-text-font); outline: none;
+  transform: translate(-50%, -50%); transition: transform .32s var(--app-ease), opacity .2s ease;
+}
+.app-alert[data-starting-style] { opacity: 0; transform: translate(-50%, -50%) scale(1.12); }
+.app-alert[data-ending-style], .app-alert-backdrop:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+.app-alert-title { padding: 0 8px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.app-alert-message { padding: 0 8px; color: var(--app-label-2); font-size: 15px; line-height: 1.4; }
+.app-alert-message p + p { margin-top: 12px; }
+.app-alert input { width: 100%; height: 44px; margin-top: 8px; padding: 0 16px; border: 0; border-radius: 999px; outline: none; color: var(--foreground); background: var(--app-fill); font-size: 16px; }
+.app-alert-actions { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 8px; margin-top: 12px; }
+.app-alert-actions button { height: 48px; border: 0; border-radius: 999px; color: var(--foreground); background: var(--app-fill); font-size: 17px; font-weight: 500; cursor: pointer; transition: transform .2s var(--app-ease), opacity .2s ease; }
+.app-alert-actions button:active { transform: scale(.97); }
+.app-alert-actions button:disabled { opacity: .4; }
+.app-alert-actions .is-primary { color: #fff; background: var(--app-blue); font-weight: 600; }
+.app-alert-actions .is-danger { color: #ff3b30; }
+@media (prefers-reduced-motion: reduce) { .app-alert { transition: opacity .2s ease; } .app-alert[data-starting-style] { transform: translate(-50%, -50%); } }

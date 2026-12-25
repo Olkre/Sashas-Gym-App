@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { stripTypeScriptTypes } from 'node:module';
+
+const source = fs.readFileSync('convex/home.ts', 'utf8');
+const declaration = source.slice(source.indexOf('export const deleteWeightEntry ='), source.indexOf('\nconst linkedSessionSetValidator', source.indexOf('export const deleteWeightEntry ='))).replace('export const', 'const');
+let user = 'owner';
+const context = { mutation: value => value, getAuthUserId: async () => user, v: new Proxy({}, { get: () => () => ({}) }) };
+vm.createContext(context);
+vm.runInContext(stripTypeScriptTypes(declaration) + '\nglobalThis.handler = deleteWeightEntry.handler;', context);
+let deleted = [];
+const ctx = { db: { get: async id => id === 'entry' ? { _id: id, userId: 'owner' } : null, delete: async id => deleted.push(id) } };
+user = null;
+await assert.rejects(() => context.handler(ctx, { entryId: 'entry' }), /Unauthorized/);
+user = 'other';
+await assert.rejects(() => context.handler(ctx, { entryId: 'entry' }), /not found/);
+user = 'owner';
+await assert.rejects(() => context.handler(ctx, { entryId: 'missing' }), /not found/);
+assert.equal(deleted.length, 0);
+assert.equal((await context.handler(ctx, { entryId: 'entry' })).ok, true);
+assert.deepEqual(deleted, ['entry']);
+console.log('Body weight deletion authorization checks passed.');

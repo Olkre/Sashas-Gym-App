@@ -1,0 +1,65 @@
+/*
+ * One Tailwind build for the whole app. The chat's stylesheet brings
+ * Tailwind, the shadcn theme tokens and the chat styles; the web app adds
+ * its own sources and page tokens on top.
+ */
+@import "../../chat/src/index.css";
+@source "./";
+
+:root {
+  /* Shared page tokens: dashboard home, detail pages, and leaderboard all
+     build on these so the app reads as one theme in both modes. */
+  --sgym-canvas: var(--page);
+  --sgym-surface: var(--card);
+  --sgym-ink: var(--foreground);
+  --sgym-ink-secondary: var(--muted-foreground);
+  --sgym-accent: #2a78d6;
+  --sgym-card-radius: 20px;
+
+  /* Fast Gym's Theme.swift: warm gray page, SF label levels, orange accent, glass. */
+  --page: #ededeb;
+  --app-accent: #db5214;
+  --app-blue: #007aff;
+  --app-label-2: rgb(60 60 67 / .6);
+  --app-label-3: rgb(60 60 67 / .3);
+  --app-fill: rgb(60 60 67 / .1);
+  --app-separator: rgb(60 60 67 / .14);
+  /* iOS Liquid Glass, measured from Fast Gym on iOS 26: a faint fill, a hairline that
+     darkens around the ends, a bright line just inside the top and bottom, soft light
+     along the edge, and almost no shadow. */
+  --app-glass: rgb(255 255 255 / .42);
+  --app-glass-shadow:
+    inset 0 .75px .25px #fff, inset 0 -.75px .25px #fff,
+    inset .5px 0 0 rgb(0 0 0 / .26), inset -.5px 0 0 rgb(0 0 0 / .26),
+    inset 0 0 9px rgb(255 255 255 / .6),
+    0 0 0 .5px rgb(0 0 0 / .13), 0 6px 18px rgb(0 0 0 / .05);
+  --app-glass-blur: blur(12px) saturate(180%);
+  --app-ease: cubic-bezier(.22, .8, .3, 1);
+}
+
+.dark {
+  --sgym-accent: #598cff;
+  --page: #0e0f10;
+  --card: #1e1f22;
+  --app-accent: #ff7a38;
+  --app-blue: #0a84ff;
+  --app-label-2: rgb(235 235 245 / .6);
+  --app-label-3: rgb(235 235 245 / .3);
+  --app-fill: rgb(235 235 245 / .14);
+  --app-separator: rgb(235 235 245 / .14);
+  --app-glass: rgb(255 255 255 / .125);
+  --app-glass-shadow:
+    inset 0 .6px .25px rgb(255 255 255 / .38), inset 0 -.6px .25px rgb(255 255 255 / .38),
+    inset .5px 0 0 rgb(255 255 255 / .12), inset -.5px 0 0 rgb(255 255 255 / .12),
+    inset 0 0 8px rgb(255 255 255 / .07),
+    0 0 0 .5px rgb(0 0 0 / .5), 0 6px 18px rgb(0 0 0 / .22);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}

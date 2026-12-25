@@ -1,0 +1,10 @@
+<resources>
+    <string name="plan_delete">Видалити план</string>
+    <string name="plan_delete_title">Видалити план?</string>
+    <string name="plan_delete_message">«%1$s» буде видалено з ваших планів.</string>
+    <string name="plan_delete_cancel">Скасувати</string>
+    <string name="plan_deleted">План видалено</string>
+    <string name="plan_delete_undo">Скасувати</string>
+    <string name="plan_delete_error">Не вдалося видалити план.</string>
+    <string name="plan_restore_error">Не вдалося відновити план.</string>
+</resources>

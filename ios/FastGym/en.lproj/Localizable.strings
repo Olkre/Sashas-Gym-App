@@ -1,0 +1,44 @@
+/* English uses the source strings as fallback. */
+"Following filter" = "Following";
+"Link with %@" = "Link with %@";
+"Link with %@?" = "Link with %@?";
+"Add %@" = "Add %@";
+"Add %@ to your workout?" = "Add %@ to your workout?";
+"Training · %@" = "Training · %@";
+"Online" = "Online";
+"min" = "min";
+"h" = "h";
+"Link workouts" = "Link workouts";
+"Your workouts will share exercises. Each of you keeps your own sets." = "Your workouts will share exercises. Each of you keeps your own sets.";
+"This starts a workout for them, linked to yours. Each of you keeps your own sets." = "This starts a workout for them, linked to yours. Each of you keeps your own sets.";
+"Planned workouts" = "Planned workouts";
+"Couldn’t load your plans." = "Couldn’t load your plans.";
+"Plans from Coach and your saved workouts show up here." = "Plans from Coach and your saved workouts show up here.";
+"New saved workout" = "New saved workout";
+"Plan actions" = "Plan actions";
+"Delete plan" = "Delete plan";
+"Delete plan: %@" = "Delete plan: %@";
+"Delete plan?" = "Delete plan?";
+"“%@” will be removed from your plans." = "“%@” will be removed from your plans.";
+"Plan deleted" = "Plan deleted";
+"Undo deleting plan: %@" = "Undo deleting plan: %@";
+"Plan deleted. Undo available." = "Plan deleted. Undo available.";
+"Plan restored." = "Plan restored.";
+
+"No sets yet" = "No sets yet";
+
+"Plan targets" = "Plan targets";
+
+"Show less" = "Show less";
+"Strength sets" = "Strength sets";
+"Timed or distance" = "Timed or distance";
+"Unmatched exercises: %d" = "Unmatched exercises: %d";
+"Strength targets count toward each muscle with at least %d%% activation. Warm-ups are excluded." = "Strength targets count toward each muscle with at least %d%% activation. Warm-ups are excluded.";
+
+"Log %@" = "Log %@";
+"Best" = "Best";
+"Based on" = "Based on";
+"Recorded single" = "Recorded single";
+"Heaviest set" = "Heaviest set";
+"Not logged yet" = "Not logged yet";
+"Last time" = "Last time";

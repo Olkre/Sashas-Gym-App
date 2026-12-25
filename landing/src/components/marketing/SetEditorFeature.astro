@@ -1,0 +1,56 @@
+---
+import recording from "../../assets/product/weight-reps-mockup.mp4";
+import poster from "../../assets/product/weight-reps-mockup.webp";
+---
+
+<section id="set-editor" class="product-feature content-bleed set-editor" aria-labelledby="set-editor-heading">
+  <div class="product-feature-copy">
+    <h2 id="set-editor-heading">Weight and reps</h2>
+    <p>Set reps and weight with the rulers. Recent and best lifts stay in view.</p>
+  </div>
+  <figure>
+    <video data-lazy-video loop playsinline muted preload="none" poster={poster.src} width="2160" height="2160" aria-label="SGym weight and reps rulers shown in a rotating iPhone mockup">
+      <source src={recording} type="video/mp4" />
+      Your browser does not support this video.
+    </video>
+  </figure>
+</section>
+
+<style>
+  .set-editor {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  .set-editor .product-feature-copy {
+    width: min(100%, 42rem);
+    margin-inline: auto;
+    justify-items: center;
+    text-align: center;
+  }
+  .set-editor .product-feature-copy p {
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+  .set-editor figure {
+    /* Page colour behind the video, so the multiply below has something to blend with. */
+    isolation: isolate;
+    background: var(--color-page-bg);
+    width: min(100%, 42rem);
+    margin-inline: auto;
+    min-width: 0;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 1.75rem;
+    /* Lift the recording's #fafafa backdrop to white, then multiply it into the page. */
+    filter: brightness(1.021);
+    mix-blend-mode: multiply;
+    /* The recording crops the phone at the bottom: let it fade out instead. */
+    -webkit-mask-image: linear-gradient(#000 72%, transparent 98%);
+    mask-image: linear-gradient(#000 72%, transparent 98%);
+  }
+</style>

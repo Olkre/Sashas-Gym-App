@@ -1,0 +1,271 @@
+[
+  {
+    "case": "W1",
+    "turn": 1,
+    "content": "Do 2 sets of Seated Cable Row for 10–12 reps, with about a minute between sets. You've already done three pressing sets, and this gives you some pulling before you leave.\n\n:::sgym-ui exercise-list\n{\"title\":\"Next exercise\",\"items\":[{\"id\":\"ex-cable-row\",\"name\":\"Seated Cable Row\",\"usageInfo\":\"2 sets × 10–12 reps\"}]}\n:::",
+    "charts": [],
+    "expected": [
+      {
+        "type": "exercise-list",
+        "title": "Next exercise",
+        "items": [
+          {
+            "id": "ex-cable-row",
+            "name": "Seated Cable Row",
+            "usageInfo": "2 sets × 10–12 reps"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "W2",
+    "turn": 1,
+    "content": "Try Goblet Squat for 3 sets of 8–12. Start with a dumbbell that leaves you about two reps in reserve. It keeps the squat pattern with the equipment you have.\n\n:::sgym-ui exercise-list\n{\"title\":\"Dumbbell swap\",\"items\":[{\"id\":\"ex-goblet\",\"name\":\"Goblet Squat\",\"usageInfo\":\"3 sets × 8–12 reps\"}]}\n:::",
+    "charts": [],
+    "expected": [
+      {
+        "type": "exercise-list",
+        "title": "Dumbbell swap",
+        "items": [
+          {
+            "id": "ex-goblet",
+            "name": "Goblet Squat",
+            "usageInfo": "3 sets × 8–12 reps"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "W4",
+    "turn": 1,
+    "content": "Tap the proposed set to record 135 lb × 8 for Bench Press.\n\n:::sgym-ui exercise-list\n{\"title\":\"Log set\",\"items\":[{\"id\":\"ex-bench\",\"name\":\"Bench Press\",\"usageInfo\":\"8 × 135 lb\",\"logSet\":{\"reps\":8,\"weightLb\":135}}]}\n:::",
+    "charts": [],
+    "expected": [
+      {
+        "type": "exercise-list",
+        "title": "Log set",
+        "items": [
+          {
+            "id": "ex-bench",
+            "name": "Bench Press",
+            "usageInfo": "8 × 135 lb",
+            "logSet": {
+              "reps": 8,
+              "weightLb": 135
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "R1",
+    "turn": 1,
+    "content": "Yes. Your best six-rep set went from 135 to 155 lb across three workouts. Next time, aim for 155 lb × 7 if your last set felt controlled. If six was already a grind, repeat it.",
+    "charts": [
+      {
+        "title": "Bench Press working weights",
+        "metric": "Working weight",
+        "unit": "lb",
+        "chartType": "working-weights",
+        "sessions": [
+          {
+            "label": "Nov 2, 26",
+            "sets": [
+              {
+                "weightLb": 135,
+                "reps": 6,
+                "kind": "working"
+              },
+              {
+                "weightLb": 135,
+                "reps": 6,
+                "kind": "working"
+              }
+            ]
+          },
+          {
+            "label": "Nov 9, 26",
+            "sets": [
+              {
+                "weightLb": 145,
+                "reps": 6,
+                "kind": "working"
+              },
+              {
+                "weightLb": 145,
+                "reps": 6,
+                "kind": "working"
+              }
+            ]
+          },
+          {
+            "label": "Nov 16, 26",
+            "sets": [
+              {
+                "weightLb": 155,
+                "reps": 6,
+                "kind": "working"
+              },
+              {
+                "weightLb": 155,
+                "reps": 5,
+                "kind": "working"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": [
+      {
+        "type": "progress-chart",
+        "title": "Bench Press working weights",
+        "unit": "lb",
+        "values": [
+          135,
+          145,
+          155
+        ]
+      }
+    ]
+  },
+  {
+    "case": "R2",
+    "turn": 2,
+    "content": "Your heaviest logged overhead press is about 50 kg (110 lb) for one rep. Separately, your 100 lb × 6 set puts your estimated 1RM near 54 kg.",
+    "charts": [
+      {
+        "title": "Overhead Press PRs",
+        "metric": "Record weight",
+        "unit": "lb",
+        "chartType": "prs",
+        "points": [
+          {
+            "label": "Oct 30, 26",
+            "value": 95,
+            "detail": "6 reps"
+          },
+          {
+            "label": "Nov 6, 26",
+            "value": 100,
+            "detail": "6 reps"
+          },
+          {
+            "label": "Nov 13, 26",
+            "value": 110,
+            "detail": "1 reps"
+          }
+        ]
+      }
+    ],
+    "expected": [
+      {
+        "type": "progress-chart",
+        "title": "Overhead Press PRs",
+        "unit": "lb",
+        "values": [
+          95,
+          100,
+          110
+        ]
+      }
+    ]
+  },
+  {
+    "case": "R3",
+    "turn": 1,
+    "content": "Prioritize back and quads in your last session. This week you've logged 4 of 10 back sets and 3 of 8 quad sets. Start with 3 sets of rows and 3 sets of leg press, 8–12 reps each.\n\n:::sgym-ui weekly-targets\n{\"title\":\"This week\",\"period\":\"Mon, Nov 16 – Wed, Nov 18\",\"items\":[{\"name\":\"Back\",\"currentSets\":4,\"targetSets\":10},{\"name\":\"Quads\",\"currentSets\":3,\"targetSets\":8},{\"name\":\"Chest\",\"currentSets\":8,\"targetSets\":8}]}\n:::",
+    "charts": [],
+    "expected": [
+      {
+        "type": "weekly-targets",
+        "title": "This week",
+        "period": "Mon, Nov 16 – Wed, Nov 18",
+        "items": [
+          {
+            "name": "Back",
+            "currentSets": 4,
+            "targetSets": 10
+          },
+          {
+            "name": "Quads",
+            "currentSets": 3,
+            "targetSets": 8
+          },
+          {
+            "name": "Chest",
+            "currentSets": 8,
+            "targetSets": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "R4",
+    "turn": 1,
+    "content": "Yes. Yesterday's Lower Body session was mostly legs, with 6 of your 8 sets for lower body.\n\n:::sgym-ui session-overview\n{\"sessionId\":\"s-lower\",\"title\":\"Lower Body\",\"date\":\"Tue, Nov 17, 8:00 PM\",\"duration\":\"1h\",\"totalSets\":8,\"exercises\":[{\"name\":\"Barbell Back Squat\",\"sets\":3,\"details\":\"3×5@205lb\"},{\"name\":\"Seated Leg Curl\",\"sets\":3,\"details\":\"3×12@70lb\"},{\"name\":\"Lat Pulldown\",\"sets\":2,\"details\":\"2×10@120lb\"}]}\n:::",
+    "charts": [],
+    "expected": [
+      {
+        "type": "session-overview",
+        "sessionId": "s-lower",
+        "title": "Lower Body",
+        "date": "Tue, Nov 17, 8:00 PM",
+        "exercises": [
+          "Barbell Back Squat",
+          "Seated Leg Curl",
+          "Lat Pulldown"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "R5",
+    "turn": 1,
+    "content": "Mainly along the sides of your upper back, under your armpits: your lats. Some work in your biceps is normal. Try driving your elbows down toward your sides.\n\n:::sgym-ui body-map\n{\"title\":\"Lat Pulldown\",\"muscles\":[{\"name\":\"Lats\",\"activation\":100},{\"name\":\"Biceps\",\"activation\":40}],\"note\":\"Activation is a catalog estimate.\"}\n:::",
+    "charts": [],
+    "expected": [
+      {
+        "type": "body-map",
+        "title": "Lat Pulldown",
+        "muscles": [
+          {
+            "name": "Lats",
+            "activation": 100
+          },
+          {
+            "name": "Biceps",
+            "activation": 40
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P2",
+    "turn": 1,
+    "content": "\n\n:::sgym-ui workout-plan\n{\"title\":\"25-minute leg workout\",\"plannedBy\":\"SGym Coach\",\"userQuestion\":\"Make and save a 25-minute leg workout. No barbell today.\",\"exercises\":[{\"exerciseName\":\"Leg Press\",\"sets\":[{\"reps\":10,\"weightLb\":170},{\"reps\":10,\"weightLb\":180},{\"reps\":10,\"weightLb\":180}]},{\"exerciseName\":\"Seated Leg Curl\",\"sets\":[{\"reps\":12,\"weightLb\":70},{\"reps\":12,\"weightLb\":70},{\"reps\":12,\"weightLb\":70}]}],\"createdAt\":1795042800000,\"id\":\"plan-1\"}\n:::\n\nSaved your 25-minute leg workout. Give yourself about 90 seconds between leg press sets. Start with the lighter end of your recent loads if the warm-up feels slow. [Open the plan](https://sgym.fyi/app/planned-workouts/plan-1)",
+    "charts": [],
+    "expected": [
+      {
+        "type": "workout-plan",
+        "id": "plan-1",
+        "title": "25-minute leg workout",
+        "exercises": [
+          {
+            "exerciseName": "Leg Press",
+            "sets": 3
+          },
+          {
+            "exerciseName": "Seated Leg Curl",
+            "sets": 3
+          }
+        ]
+      }
+    ]
+  }
+]

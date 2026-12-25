@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { createPresetAutosave } from '../preset-autosave.js';
+const writes = [];
+let release;
+const autosave = createPresetAutosave(async (id, settings) => {
+  writes.push({ id, settings });
+  if (writes.length === 1) await new Promise(resolve => { release = resolve; });
+}, () => {}, 10000);
+const snapshot = focus => ({ values: { focus, aspect: '9:16' }, recording: { id: 'clip' } });
+autosave.markSaved('first', snapshot(0));
+autosave.schedule('first', snapshot(1));
+autosave.schedule('first', snapshot(2));
+const flushing = autosave.flush();
+assert.equal(writes.length, 1);
+assert.equal(writes[0].settings.values.focus, 2, 'scrubbing coalesces to the latest value');
+autosave.schedule('first', snapshot(3));
+autosave.schedule('second', snapshot(4));
+release(); await flushing;
+assert.deepEqual(writes.map(w => [w.id, w.settings.values.focus]), [['first', 2], ['first', 3], ['second', 4]]);
+autosave.schedule('second', snapshot(4)); await autosave.flush();
+assert.equal(writes.length, 3, 'loading unchanged settings must not write them again');
+autosave.schedule('first', snapshot(5)); autosave.schedule('first', snapshot(3)); await autosave.flush();
+assert.equal(writes.length, 3, 'returning to the saved state cancels stale queued changes');
+console.log('PASS: preset autosave coalesces edits, orders requests, and keeps changes bound to their original preset');

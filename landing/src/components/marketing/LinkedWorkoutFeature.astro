@@ -1,0 +1,59 @@
+---
+import recording from "../../assets/product/invite-flow.mp4";
+import poster from "../../assets/product/linked-settings.webp";
+---
+
+<section id="train-together" class="product-feature content-bleed" aria-labelledby="linked-workout-heading">
+  <div class="linked-panel">
+    <div class="linked-intro">
+      <h2 id="linked-workout-heading">Train together<br />Log your own sets</h2>
+      <p>Link a session with a friend who follows you back. Share the exercise list and record each person’s weight and reps from one phone.</p>
+    </div>
+    <figure class="linked-figure">
+      <div class="linked-recording" data-ui>
+        <video controls playsinline muted preload="none" poster={poster.src} aria-label="Screen recording of opening Invite someone from SGym’s session settings">
+          <source src={recording} type="video/mp4" />
+          Your browser does not support this recording.
+        </video>
+      </div>
+      <figcaption>See how to invite a friend from session settings.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .linked-panel {
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border-radius: 2rem;
+    background: var(--feature-ground);
+  }
+  .linked-intro {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    align-items: end;
+    gap: 2rem;
+  }
+  .linked-intro p { max-width: 34ch; }
+  .linked-figure { margin: 2.5rem 0 0; }
+  .linked-recording {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1.7;
+    border-radius: 1.25rem;
+    background: #ecedeb;
+  }
+  video {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 9%;
+  }
+  @media (width < 40rem) {
+    .linked-intro { grid-template-columns: 1fr; gap: 1rem; }
+    .linked-figure { margin-top: 1.75rem; }
+    .linked-recording { aspect-ratio: 1.1; }
+  }
+</style>

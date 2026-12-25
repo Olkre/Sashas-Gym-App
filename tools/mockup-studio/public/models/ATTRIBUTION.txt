@@ -1,0 +1,16 @@
+Apple iPhone 15 Pro Max Black by Polyman
+Creator: https://sketchfab.com/Polyman_3D
+Original: https://sketchfab.com/3d-models/apple-iphone-15-pro-max-black-df17520841214c1792fb8a44c6783ee7
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+GLB distribution: https://github.com/adrianhajdin/iphone/blob/main/public/models/scene.glb
+The original author, title, source and CC BY 4.0 license are embedded in the GLB metadata.
+Modifications in Mockup Studio: matte black finish for the frame; replaced screen material
+with a video texture; scene scale and orientation; lighting and animation.
+
+When publishing exported images or videos, include the attribution above with the
+work (for example in the video description). No endorsement is implied.
+
+Draco decoder binaries are from the Three.js distribution. Draco is licensed under
+Apache 2.0; see public/draco/DRACO-LICENSE.txt. Three.js license is included alongside it.

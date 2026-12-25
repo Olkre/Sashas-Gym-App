@@ -1,0 +1,629 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BoltCard from "../components/BoltCard";
+import MediaLightbox from "../components/MediaLightbox";
+import { site } from "../data/site";
+import InteractiveBodyMap from "../components/InteractiveBodyMap";
+import MaleBodyBlock from "../components/MaleBodyBlock";
+import SetEditorFeature from "../components/marketing/SetEditorFeature.astro";
+import FlatPhoneEntrance from "../components/marketing/FlatPhoneEntrance.astro";
+import PhoneHero from "../components/marketing/PhoneHero.astro";
+import MuscleUsageFeature from "../components/marketing/MuscleUsageFeature.astro";
+import CoachToolsFeature from "../components/marketing/CoachToolsFeature.astro";
+import "../components/marketing/product-features.css";
+import progressCapture from "../assets/product/progress-native.webp";
+import coachCapture from "../assets/product/coach-native.webp";
+import AnimatedLogo from "../components/AnimatedLogo";
+import screensMockupPng from "../assets/screens-apple-mockups.png";
+import chinTransitionVideo from "../assets/uidemos/chin_transition.mp4";
+import prDemoVideo from "../assets/uidemos/PR_demo.mp4";
+import timerSettingsVideo from "../assets/uidemos/timer_settings.mp4";
+import exerciseEditorVideo from "../assets/uidemos/exercise_editor.mp4";
+import chinTransitionGif from "../assets/uidemos/chin_transition.gif";
+import prDemoGif from "../assets/uidemos/PR_demo.gif";
+import timerSettingsGif from "../assets/uidemos/timer_settings.gif";
+import exerciseEditorGif from "../assets/uidemos/exercise_editor.gif";
+import dynamicIslandCompact from "../assets/dynamic_island/List.png";
+import dynamicIslandRestBreak from "../assets/dynamic_island/List-1.png";
+import dynamicIslandSession from "../assets/dynamic_island/List-2.png";
+
+const dynamicIslandSlides = [
+	{
+		src: dynamicIslandCompact,
+		alt: "iPhone home screen with a compact Dynamic Island rest timer",
+	},
+	{
+		src: dynamicIslandRestBreak,
+		alt: "iPhone home screen with an expanded Dynamic Island rest break controls",
+	},
+	{
+		src: dynamicIslandSession,
+		alt: "iPhone home screen with an expanded Dynamic Island active workout session",
+	},
+] as const;
+
+const title = `${site.name} — App Store`;
+const currentYear = new Date().getFullYear();
+
+const headlineClass =
+	"font-heading mb-2 font-black leading-[1.08] tracking-[-0.04em] text-black normal-case";
+const headlineStyle = "font-size: clamp(1.75rem, 5vw, 2.25rem)";
+
+const mediaItems = [
+	{
+		type: "image" as const,
+		src: screensMockupPng.src,
+		width: screensMockupPng.width,
+		height: screensMockupPng.height,
+		alt: site.screenshotsAlt,
+	},
+	{
+		type: "video" as const,
+		src: prDemoVideo,
+		iosSrc: prDemoGif.src,
+		alt: "Personal record demo",
+	},
+	{
+		type: "video" as const,
+		src: timerSettingsVideo,
+		iosSrc: timerSettingsGif.src,
+		alt: "Timer settings demo",
+	},
+	{
+		type: "video" as const,
+		src: chinTransitionVideo,
+		iosSrc: chinTransitionGif.src,
+		alt: "Chin transition demo",
+	},
+	{
+		type: "video" as const,
+		src: exerciseEditorVideo,
+		iosSrc: exerciseEditorGif.src,
+		alt: "Exercise editor and muscle activation demo",
+	},
+	{
+		type: "image" as const,
+		src: progressCapture.src,
+		width: progressCapture.width,
+		height: progressCapture.height,
+		alt: "SGym native progress chart, captured with example sessions",
+	},
+	{
+		type: "image" as const,
+		src: coachCapture.src,
+		width: coachCapture.width,
+		height: coachCapture.height,
+		alt: "SGym Coach’s built-in demo on iOS, showing sample training data",
+	},
+];
+---
+
+<BaseLayout title={title} description={site.description}>
+	<header class="site-nav">
+		<a class="web-cta web-cta-compact" href={site.webAppUrl}>
+			Open web app
+			<svg class="web-cta-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+		</a>
+	</header>
+
+	<PhoneHero variant="web" flat>
+		<FlatPhoneEntrance slot="intro" />
+		<div class="hero-ctas">
+		<a
+			class="app-entry-cta tracking-tight active:scale-97 active:opacity-85"
+			href={site.appStoreUrl}
+			rel="noopener noreferrer"
+			target="_blank"
+		>
+			Get in
+			<svg
+				class="ms-1"
+				xmlns="http://www.w3.org/2000/svg"
+				width="20"
+				height="20"
+				fill="none"
+				viewBox="0 0 20 20"
+				aria-hidden="true"
+			>
+				<g clip-path="url(#appstore-icon-clip)">
+					<path
+						fill="url(#appstore-icon-gradient)"
+						d="M15.96 0H4.04A4.04 4.04 0 0 0 0 4.04v11.92C0 18.2 1.8 20 4.04 20h11.92C18.2 20 20 18.2 20 15.96V4.04A4.04 4.04 0 0 0 15.96 0"
+					></path>
+					<path
+						fill="#fff"
+						d="m9.92 4.6.4-.7a.91.91 0 1 1 1.58.9L8 11.56h2.82c.92 0 1.43 1.07 1.03 1.82H3.58a.9.9 0 0 1-.91-.91c0-.5.4-.91.9-.91H5.9L8.87 6.4l-.93-1.6a.91.91 0 0 1 1.58-.92zM6.4 14.31l-.88 1.51a.91.91 0 1 1-1.58-.9l.65-1.13q1.1-.34 1.8.52m7.53-2.76h2.37c.5 0 .9.4.9.91 0 .5-.4.91-.9.91h-1.32l.9 1.54a.91.91 0 0 1-1.59.91l-3.36-5.82c-.76-1.32-.22-2.64.32-3.08z"
+					></path>
+				</g>
+				<defs>
+					<linearGradient
+						id="appstore-icon-gradient"
+						x1="10"
+						x2="10"
+						y1="0"
+						y2="20"
+						gradientUnits="userSpaceOnUse"
+					>
+						<stop stop-color="#18bffb"></stop>
+						<stop offset="1" stop-color="#2072f3"></stop>
+					</linearGradient>
+					<clipPath id="appstore-icon-clip">
+						<path fill="#fff" d="M0 0h20v20H0z"></path>
+					</clipPath>
+				</defs>
+                  </svg>
+			<span class="text-[#10407A]">AppStore</span>
+
+		</a>
+		<a class="app-entry-cta tracking-tight active:scale-97 active:opacity-85" href={site.webDemoUrl}>
+			<span>Try it in your browser</span>
+			<svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+		</a>
+		</div>
+	</PhoneHero>
+
+	<main
+		class="mx-auto max-w-[calc(42rem+3rem)] px-[clamp(1.25rem,5vw,2rem)] pb-16 pt-[clamp(1.5rem,4vw,3rem)]"
+	>
+		<section class="py-[clamp(1rem,3vw,2rem)]" aria-labelledby="floor-heading">
+			<h2
+				id="floor-heading"
+				class={`${headlineClass} !mb-7 text-center sm:text-left`}
+				style={headlineStyle}
+			>
+				{site.featureSectionTitle}
+			</h2>
+			<div
+				data-stagger
+				class="grid grid-cols-1 gap-7 sm:grid-cols-[repeat(3,11.5625rem)] sm:justify-between sm:gap-x-0 sm:gap-y-8"
+			>
+				{site.benefitCards.map((card) => (
+					<article class="flex w-full min-w-0 flex-col gap-2 sm:max-w-[11.5625rem] sm:gap-0 sm:items-start">
+						<div class="relative flex w-max max-w-full shrink-0 select-none flex-col items-center justify-center self-center sm:self-start sm:items-start [&_*]:select-none">
+							<BoltCard client:load variant={card.variant} />
+						</div>
+						<div
+							class="mx-auto mt-3 w-full min-w-0 max-w-[min(100%,30ch)] px-0.5 text-center max-sm:px-0 sm:mx-0 sm:max-w-none sm:text-left"
+						>
+							<h3 class="font-heading mb-1 text-balance text-[clamp(0.95rem,2.2vw,1.0625rem)] font-extrabold leading-tight tracking-tight text-fg normal-case sm:mb-0.5">
+								{card.title}
+							</h3>
+							<p class="marketing-small-copy mt-2 text-balance break-words normal-case">
+								{card.description}
+							</p>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section
+			class="py-[clamp(3rem,8vw,5rem)]"
+			aria-labelledby="native-ui-heading"
+		>
+			<h2
+				id="native-ui-heading"
+				class={`${headlineClass} !mb-7 text-center sm:text-left`}
+				style={headlineStyle}
+			>
+				Responsive and Native<span class="text-[#4f7cff]" aria-hidden="true">*</span>
+				UI
+			</h2>
+			<div class="content-bleed">
+				<div
+					data-stagger
+					class="grid w-full min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-12 sm:grid-rows-2"
+				>
+				<div
+					class="ui-demo-island group relative flex ui-demo-card items-start justify-center overflow-hidden rounded-[1.35rem] bg-white px-[clamp(0.75rem,3vw,1.5rem)] sm:col-span-7"
+				>
+					<div
+						class="ui-demo-island-stack flex h-full items-start justify-center"
+						role="group"
+						aria-label="Dynamic Island workout states"
+					>
+						{dynamicIslandSlides.map((slide, slideIndex) => (
+							<img
+								class="ui-demo-island-phone"
+								src={slide.src.src}
+								width={slide.src.width}
+								height={slide.src.height}
+								alt={slide.alt}
+								loading="lazy"
+								decoding="async"
+							/>
+						))}
+					</div>
+				</div>
+				<button
+					type="button"
+					class="media-lightbox-trigger ui-demo-timer-trigger group m-0 flex ui-demo-card w-full cursor-zoom-in items-start justify-end overflow-hidden rounded-[1.35rem] border-0 bg-gradient-to-b from-[#003366] to-[#003266] p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-fg sm:col-span-5"
+					data-media-lightbox-trigger="2"
+					aria-haspopup="dialog"
+					aria-controls="media-lightbox"
+					aria-expanded="false"
+					aria-label="View timer settings demo full size"
+				>
+					<video
+						class="ui-demo-video ui-demo-video-timer block h-auto max-h-full w-auto max-w-full"
+						src={timerSettingsVideo}
+						data-lazy-video
+						loop
+						muted
+						playsinline
+						webkit-playsinline
+						preload="none"
+						aria-hidden="true"
+					></video>
+					<img
+						class="ui-demo-gif ui-demo-video-timer h-auto max-h-full w-auto max-w-full"
+						loading="lazy"
+						decoding="async"
+						src={timerSettingsGif.src}
+						width={timerSettingsGif.width}
+						height={timerSettingsGif.height}
+						alt=""
+						aria-hidden="true"
+					/>
+				</button>
+				<button
+					type="button"
+					class="media-lightbox-trigger ui-demo-chin-trigger group m-0 flex ui-demo-card w-full cursor-zoom-in items-start justify-center overflow-hidden rounded-[1.35rem] border-0 bg-black p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-fg sm:col-span-5"
+					data-media-lightbox-trigger="3"
+					aria-haspopup="dialog"
+					aria-controls="media-lightbox"
+					aria-expanded="false"
+					aria-label="View chin transition demo full size"
+				>
+					<video
+						class="ui-demo-video ui-demo-video-chin block h-auto max-h-full w-auto max-w-full"
+						src={chinTransitionVideo}
+						data-lazy-video
+						loop
+						muted
+						playsinline
+						webkit-playsinline
+						preload="none"
+						aria-hidden="true"
+					></video>
+					<img
+						class="ui-demo-gif ui-demo-video-chin h-auto max-h-full w-auto max-w-full"
+						loading="lazy"
+						decoding="async"
+						src={chinTransitionGif.src}
+						width={chinTransitionGif.width}
+						height={chinTransitionGif.height}
+						alt=""
+						aria-hidden="true"
+					/>
+				</button>
+				<button
+					type="button"
+					class="media-lightbox-trigger ui-demo-pr-trigger group m-0 flex ui-demo-card w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-[1.35rem] border-0 bg-white p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-fg sm:col-span-7"
+					data-media-lightbox-trigger="1"
+					aria-haspopup="dialog"
+					aria-controls="media-lightbox"
+					aria-expanded="false"
+					aria-label="View personal record demo full size"
+				>
+					<video
+						class="ui-demo-video ui-demo-video-pr block h-auto max-h-full w-auto max-w-full"
+						src={prDemoVideo}
+						data-lazy-video
+						loop
+						muted
+						playsinline
+						webkit-playsinline
+						preload="none"
+						aria-hidden="true"
+					></video>
+					<img
+						class="ui-demo-gif ui-demo-video-pr h-auto max-h-full w-auto max-w-full"
+						loading="lazy"
+						decoding="async"
+						src={prDemoGif.src}
+						width={prDemoGif.width}
+						height={prDemoGif.height}
+						alt=""
+						aria-hidden="true"
+					/>
+				</button>
+				</div>
+
+			</div>
+		</section>
+
+		<div class="content-bleed mb-12 max-sm:-mx-[clamp(1.25rem,5vw,2rem)] max-sm:px-3">
+			<InteractiveBodyMap client:load />
+		</div>
+
+				<div id="exercise-editor" class="ui-demo-exercise-feature mt-2.5 grid w-full min-w-0 grid-cols-1 sm:grid-cols-2 sm:justify-center sm:gap-x-[clamp(1rem,2vw,2rem)]">
+					<div class="exercise-editor-copy flex flex-col justify-center gap-4 px-[clamp(0.75rem,1.2vw,1.25rem)] py-[clamp(1.5rem,5vw,2.5rem)] sm:order-2 sm:col-span-1">
+						<h3 class="mb-0 max-w-[15ch] text-balance text-fg normal-case">
+							Create your own exercises
+						</h3>
+						<p class="m-0 max-w-[24ch] text-balance">
+							Name it, choose an icon and muscles, then add it to a workout.
+						</p>
+					</div>
+					<button
+						type="button"
+						class="media-lightbox-trigger ui-demo-exercise-trigger group m-0 flex w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-[1.35rem] border-0 bg-page-bg p-0 isolate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-fg sm:order-1 sm:col-span-1"
+						data-media-lightbox-trigger="4"
+						aria-haspopup="dialog"
+						aria-controls="media-lightbox"
+						aria-expanded="false"
+						aria-label="View exercise editor and muscle activation demo full size"
+					>
+						<video
+							class="ui-demo-video ui-demo-video-exercise block"
+							src={exerciseEditorVideo}
+							data-lazy-video
+							loop
+							muted
+							playsinline
+							webkit-playsinline
+							preload="none"
+							aria-hidden="true"
+						></video>
+						<img
+							class="ui-demo-gif ui-demo-video-exercise"
+						loading="lazy"
+						decoding="async"
+							src={exerciseEditorGif.src}
+							width={exerciseEditorGif.width}
+							height={exerciseEditorGif.height}
+							alt=""
+							aria-hidden="true"
+						/>
+					</button>
+				</div>
+
+		<SetEditorFeature />
+
+		<MuscleUsageFeature />
+
+		<CoachToolsFeature />
+
+
+		<section
+			id="interactive-muscle-demo"
+			hidden
+			class="content-bleed mb-12 overflow-visible max-sm:-mx-[clamp(1.25rem,5vw,2rem)] max-sm:px-3"
+			aria-labelledby="shockwave-demo-heading"
+		>
+			<MaleBodyBlock
+				client:load
+				enablePhysics={false}
+				title="Interactive muscle demo"
+				titleId="shockwave-demo-heading"
+			/>
+		</section>
+
+		<section id="web-app" class="web-app-section py-[clamp(3rem,8vw,5rem)]" aria-labelledby="web-app-heading">
+			<h2
+				id="web-app-heading"
+				class={`${headlineClass} !mb-3 text-center sm:text-left`}
+				style={headlineStyle}
+			>
+				Try it in your browser
+			</h2>
+			<p class="web-app-lede">
+				No download, no account. Open the demo, log a sample Push day, and see the body map light up. Sign in to pick up your own workouts on any computer.
+			</p>
+			<ul data-stagger class="web-app-points">
+				<li><strong>Live workout</strong><span>Log sets with the same editor as the iPhone app.</span></li>
+				<li><strong>History and progress</strong><span>Every session and PR, on a bigger screen.</span></li>
+				<li><strong>Synced</strong><span>Start on your phone, check in from your laptop.</span></li>
+			</ul>
+			<div class="web-app-actions">
+				<a class="web-cta web-cta-strong" href={site.webDemoUrl}>
+					Open the demo
+					<svg class="web-cta-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</a>
+				<a class="web-cta" href={site.webAppUrl}>
+					Sign in
+				</a>
+			</div>
+		</section>
+
+		<footer class="relative left-1/2 mt-8 mb-[-4rem] w-screen -translate-x-1/2 border-t border-black/[0.06] bg-white px-[clamp(1.25rem,5vw,2rem)] py-12 text-sm text-muted">
+			<div class="mx-auto flex max-w-[calc(42rem+3rem)] flex-col items-center justify-between gap-8 sm:flex-row sm:items-start">
+				<div>
+					<div class="relative mb-4 size-10 self-center">
+						<a href="https://olkre.com" rel="noopener noreferrer" target="_blank" class="absolute inset-0 inline-flex items-center justify-center font-medium text-fg no-underline hover:underline">
+							<AnimatedLogo client:visible />
+						</a>
+					</div>
+					<div>
+						<p class="m-0 font-semibold text-fg">Designed by Oleksandr Kreshchuk</p>
+						<p class="marketing-small-copy mt-1 mb-0">© {currentYear} Sasha's Gym</p>
+						<p class="marketing-small-copy mt-1 mb-0">
+							3D iPhone model by
+							<a class="text-inherit underline" href="https://sketchfab.com/3d-models/apple-iphone-15-pro-max-black-df17520841214c1792fb8a44c6783ee7" rel="noopener noreferrer" target="_blank">Polyman</a>,
+							<a class="text-inherit underline" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>
+						</p>
+					</div>
+				</div>
+				<div class="flex flex-col items-center gap-3 sm:items-end">
+					<a
+						class="app-entry-cta footer-appstore tracking-tight active:scale-97 active:opacity-85"
+						href={site.appStoreUrl}
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						Download on the
+						<span class="text-[#10407A]">App Store</span>
+					</a>
+					<a
+						href={site.webAppUrl}
+						class="font-semibold text-fg no-underline hover:underline"
+					>
+						Open web app
+					</a>
+				</div>
+			</div>
+			<button
+				type="button"
+				id="toggle-muscle-demo"
+				aria-controls="interactive-muscle-demo"
+				aria-expanded="false"
+				aria-label="Show interactive muscle demo"
+				title="Show interactive muscle demo"
+				class="absolute bottom-4 right-[clamp(1.25rem,5vw,2rem)] inline-flex size-6 items-center justify-center rounded-full border-0 bg-[#ecedeb] text-sm leading-none text-[#111]/65 transition-[background-color,color,transform] duration-150 hover:bg-[#e3e4e2] hover:text-[#111] active:scale-[0.97]"
+			>
+				<span data-toggle-icon aria-hidden="true">+</span>
+			</button>
+		</footer>
+	</main>
+
+	<MediaLightbox client:only="react" items={mediaItems} />
+
+	<script>
+		// Demo videos below the hero start loading only when they come near the screen.
+		const lazyVideos = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) {
+					const v = e.target as HTMLVideoElement;
+					if (e.isIntersecting) v.play().catch(() => {});
+					else if (!v.paused) v.pause();
+				}
+			},
+			{ rootMargin: "300px 0px" },
+		);
+		document.querySelectorAll<HTMLVideoElement>("video[data-lazy-video]").forEach((v) => lazyVideos.observe(v));
+	</script>
+
+	<script>
+		// Sections blur in as they scroll into view, their parts one after another.
+		if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+			const blocks = [...document.querySelectorAll<HTMLElement>("main > :is(section, div):not([hidden])")];
+			const seen = new IntersectionObserver(
+				(entries) => {
+					for (const e of entries) {
+						if (!e.isIntersecting) continue;
+						e.target.classList.add("is-in");
+						seen.unobserve(e.target);
+					}
+				},
+				{ rootMargin: "0px 0px -12% 0px" },
+			);
+			for (const block of blocks) {
+				const parts = block.matches(".screenshot-fan, :has(> astro-island)")
+					? [block]
+					: [...block.children].flatMap((c) => (c.matches("[data-stagger], .content-bleed:has(> [data-stagger])") ? [...(c.querySelector("[data-stagger]") ?? c).children] : [c]));
+				parts.forEach((el, i) => {
+					if (!(el instanceof HTMLElement) || el.getBoundingClientRect().top < innerHeight * 0.9) return;
+					el.classList.add("reveal");
+					el.style.setProperty("--reveal-delay", `${Math.min(i, 5) * 90}ms`);
+					seen.observe(el);
+				});
+			}
+		}
+	</script>
+
+	<script is:inline>
+		(function () {
+			var demo = document.getElementById("interactive-muscle-demo");
+			var toggle = document.getElementById("toggle-muscle-demo");
+			if (!demo || !toggle) return;
+
+			toggle.addEventListener("click", function () {
+				var isHidden = demo.hasAttribute("hidden");
+				demo.hidden = !isHidden;
+				toggle.setAttribute("aria-expanded", String(isHidden));
+				toggle.querySelector("[data-toggle-icon]").textContent = isHidden ? "−" : "+";
+				toggle.setAttribute(
+					"aria-label",
+					isHidden ? "Hide interactive muscle demo" : "Show interactive muscle demo",
+				);
+				toggle.setAttribute(
+					"title",
+					isHidden ? "Hide interactive muscle demo" : "Show interactive muscle demo",
+				);
+			});
+		})();
+	</script>
+
+	<script is:inline>
+		(function () {
+			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+			var HIGHLIGHT_DIST = 3;
+			var GLOW_DIST = 2;
+			var SHINE_FADE_MS = 400;
+			var buttons = document.querySelectorAll(".app-entry-cta");
+
+			function resetInsetShadow(btn) {
+				btn.style.setProperty("--highlight-x", "0px");
+				btn.style.setProperty("--highlight-y", "-3px");
+				btn.style.setProperty("--glow-x", "0px");
+				btn.style.setProperty("--glow-y", "0px");
+			}
+
+			function scheduleShinePositionReset(btn) {
+				clearTimeout(btn._shineResetTimer);
+				btn._shineResetTimer = setTimeout(function () {
+					btn.style.removeProperty("--shine-x");
+					btn.style.removeProperty("--shine-y");
+					btn.style.removeProperty("--border-angle");
+					btn._shineResetTimer = null;
+				}, SHINE_FADE_MS);
+			}
+
+			function setShadowFromPointer(btn, clientX, clientY) {
+				var rect = btn.getBoundingClientRect();
+				var x = clientX - rect.left - rect.width / 2;
+				var y = clientY - rect.top - rect.height / 2;
+				var angle = Math.atan2(y, x);
+				var cos = Math.cos(angle);
+				var sin = Math.sin(angle);
+				var borderAngleDeg = (angle * 180) / Math.PI + 90;
+
+				btn.style.setProperty("--highlight-x", (cos * HIGHLIGHT_DIST).toFixed(2) + "px");
+				btn.style.setProperty("--highlight-y", (sin * HIGHLIGHT_DIST).toFixed(2) + "px");
+				btn.style.setProperty("--glow-x", (cos * GLOW_DIST).toFixed(2) + "px");
+				btn.style.setProperty("--glow-y", (sin * GLOW_DIST).toFixed(2) + "px");
+				btn.style.setProperty("--shine-x", (clientX - rect.left).toFixed(2) + "px");
+				btn.style.setProperty("--shine-y", (clientY - rect.top).toFixed(2) + "px");
+				btn.style.setProperty("--border-angle", borderAngleDeg.toFixed(2) + "deg");
+			}
+
+			buttons.forEach(function (btn) {
+				resetInsetShadow(btn);
+
+				btn.addEventListener("click", function (e) {
+					if (
+						btn.target !== "_blank" ||
+						e.defaultPrevented ||
+						e.button !== 0 ||
+						e.metaKey ||
+						e.ctrlKey ||
+						e.shiftKey ||
+						e.altKey
+					) {
+						return;
+					}
+					var url = btn.href;
+					if (!url) return;
+					e.preventDefault();
+					window.open(url, "_blank", "noopener,noreferrer");
+				});
+
+				btn.addEventListener("pointerenter", function (e) {
+					clearTimeout(btn._shineResetTimer);
+					setShadowFromPointer(btn, e.clientX, e.clientY);
+				});
+				btn.addEventListener("pointermove", function (e) {
+					setShadowFromPointer(btn, e.clientX, e.clientY);
+				});
+				btn.addEventListener("pointerleave", function () {
+					resetInsetShadow(btn);
+					scheduleShinePositionReset(btn);
+				});
+			});
+		})();
+	</script>
+
+
+</BaseLayout>

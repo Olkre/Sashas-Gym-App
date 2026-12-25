@@ -1,0 +1,60 @@
+# Builds the native Android app in android/ and uploads it to Google Play (com.sgym.app).
+# Run from android/: bundle exec fastlane android internal
+default_platform(:android)
+
+PACKAGE_NAME = "com.sgym.app"
+PLAY_TRACKS = %w[internal alpha beta production].freeze
+
+platform :android do
+  desc "Build a signed release app bundle and upload it to the internal testing track"
+  lane :internal do
+    json_key = ENV.fetch("PLAY_JSON_KEY_PATH")
+    track = ENV["PLAY_TRACK"].to_s.empty? ? "internal" : ENV["PLAY_TRACK"]
+
+    version_code = ENV["VERSION_CODE"]
+    if version_code.nil? || version_code.empty?
+      # One past the highest version code Play has on any track.
+      codes = PLAY_TRACKS.flat_map do |name|
+        google_play_track_version_codes(
+          track: name,
+          json_key: json_key,
+          package_name: PACKAGE_NAME
+        )
+      rescue StandardError => e
+        UI.message("No version codes read from #{name}: #{e.message}")
+        []
+      end
+      version_code = ((codes.map(&:to_i).max || 0) + 1).to_s
+    end
+    UI.message("Building version code #{version_code}")
+
+    properties = { "sgym.versionCode" => version_code }
+    {
+      "sgym.googleWebClientId" => ENV["SGYM_GOOGLE_WEB_CLIENT_ID"],
+      "sgym.posthogProjectToken" => ENV["POSTHOG_PROJECT_TOKEN"],
+      "sgym.posthogHost" => ENV["POSTHOG_HOST"]
+    }.each do |key, value|
+      properties[key] = value unless value.nil? || value.empty?
+    end
+
+    gradle(
+      task: ":app:bundleRelease",
+      project_dir: ".",
+      properties: properties,
+      print_command: false
+    )
+
+    upload_to_play_store(
+      track: track,
+      aab: "app/build/outputs/bundle/release/app-release.aab",
+      json_key: json_key,
+      package_name: PACKAGE_NAME,
+      release_status: ENV["PLAY_RELEASE_STATUS"].to_s.empty? ? "completed" : ENV["PLAY_RELEASE_STATUS"],
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end

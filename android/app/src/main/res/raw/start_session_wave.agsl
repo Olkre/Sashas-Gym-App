@@ -1,0 +1,85 @@
+// Android port of Fast Gym's StartSessionWave.metal.
+uniform shader home;
+uniform float density;
+uniform float4 view;  // size in dp, elapsed seconds, workout ready
+uniform float4 dome;  // x, y, horizontal radius, vertical radius, all in dp
+uniform float4 look;  // tail length and opacity
+uniform float4 warp;  // bulge and shimmer
+
+/// Estimated distance ahead of the arched edge in screen points. Measuring in
+/// points keeps the flame band narrow even when the arc is wide.
+float rimDistance(float2 p, float4 dome) {
+    float x = clamp((p.x - dome.x) / dome.z, -1.0, 1.0);
+    float rimY = dome.y + dome.w * (1.0 - sqrt(1.0 - x * x));
+    return rimY - p.y;
+}
+
+// White-hot rim between the yellow tips and the trailing red embers.
+float4 waveColor(float phase) {
+    float4 tint = mix(float4(.35, .05, .02, 0), float4(.60, .08, .03, .22), smoothstep(.02, .25, phase));
+    tint = mix(tint, float4(.88, .18, .04, .58), smoothstep(.25, .45, phase));
+    tint = mix(tint, float4(1, .36, .06, .82), smoothstep(.45, .62, phase));
+    tint = mix(tint, float4(1, .58, .12, .92), smoothstep(.62, .74, phase));
+    tint = mix(tint, float4(1, .90, .52, .98), smoothstep(.74, .84, phase));
+    tint = mix(tint, float4(1, .70, .22, .72), smoothstep(.84, .93, phase));
+    return tint * (1.0 - smoothstep(.93, 1.02, phase));
+}
+
+float hash(float2 p) {
+    return fract(sin(dot(p, float2(127.1, 311.7))) * 43758.5453);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p), f = fract(p);
+    float2 w = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1, 0)), w.x),
+               mix(hash(i + float2(0, 1)), hash(i + float2(1, 1)), w.x), w.y);
+}
+
+/// Flame noise, 0…1: tall tongues that rise and lick sideways over time.
+float flames(float2 p, float time) {
+    float2 q = float2(p.x / 34.0, p.y / 78.0 + time * 1.9);
+    q.x += sin(q.y * 1.7 + time * 2.3) * 0.35;
+    float n = valueNoise(q) * 0.55;
+    n += valueNoise(q * 2.1 + float2(5.2, time * 1.3)) * 0.3;
+    n += valueNoise(q * 4.3 + float2(1.7, time * 2.6)) * 0.15;
+    return n;
+}
+
+half4 main(float2 pixel) {
+    float2 p = pixel / density;
+    float time = view.z;
+    float distance = rimDistance(p, dome);
+    bool ready = view.w > 0.5;
+    if (ready && distance < -look.x - 16.0) return float4(0);
+    if (distance > 40.0 || (!ready && look.y == 0.0)) {
+        return home.eval(pixel);
+    }
+
+    // The same ragged contour drives the reveal and the white-hot rim.
+    float n = flames(p, time);
+    float edgeDistance = distance - (n - 0.5) * 28.0;
+    float homeMask = ready ? smoothstep(-1.0, 1.0, edgeDistance) : 1.0;
+
+    // Heat only distorts Home close to the edge, so it stays crisp until it burns.
+    float heat = (1.0 - smoothstep(0.0, 24.0, abs(edgeDistance))) * look.y;
+    float bulge = heat * warp.x;
+    float2 shimmer = float2(valueNoise(p / 18.0 + float2(0, time * 5.0)),
+                            valueNoise(p / 18.0 + float2(7.3, time * 5.0))) - 0.5;
+    float2 offset = float2(0, -bulge) + shimmer * heat * warp.y;
+    float2 q = pixel - offset * density;
+    float blur = heat * 3.0 * density;
+    float3 homeColor = (home.eval(q).rgb * 2.0
+        + home.eval(q + float2(blur, blur)).rgb + home.eval(q + float2(-blur, blur)).rgb
+        + home.eval(q + float2(blur, -blur)).rgb + home.eval(q - float2(blur, blur)).rgb) / 6.0;
+    homeColor = mix(homeColor, float3(0.32, 0.10, 0.03), heat * 0.55);
+
+    float phase = 0.84 + edgeDistance / (edgeDistance > 0.0 ? 85.0 : look.x / 0.84);
+    float4 tintHere = waveColor(phase);
+    float tint = clamp(tintHere.a * look.y * (0.7 + 0.6 * n), 0.0, 1.0);
+    float3 fire = min(tintHere.rgb * (0.85 + 0.35 * n), 1.0);
+
+    // Premultiply both layers. Behind the embers, the live workout is clear.
+    return float4(fire, 1.0) * tint + float4(homeColor, 1.0) * homeMask * (1.0 - tint);
+}
+

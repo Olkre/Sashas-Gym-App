@@ -1,0 +1,108 @@
+name: Android to Play (internal)
+
+# Builds a signed release app bundle of the native Android app (android/) and uploads it to
+# the Google Play internal testing track with fastlane. Runs manually on the self-hosted
+# Linux runner (or a self-hosted Mac when picked). For a one-off upload from your own
+# machine without CI, see docs/DEPLOY.md.
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Self-hosted runner to build on"
+        required: false
+        default: Linux
+        type: choice
+        options:
+          - Linux
+          - macOS
+      version_code:
+        description: "Version code (leave empty for one past the highest on Play)"
+        required: false
+        type: string
+      release_status:
+        description: "Release status on the internal track"
+        required: false
+        default: completed
+        type: choice
+        options:
+          - completed
+          - draft
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-play-internal
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Build and upload
+    runs-on: ${{ fromJSON(format('["self-hosted","{0}"]', inputs.runner || 'Linux')) }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: android
+    env:
+      VERSION_CODE: ${{ inputs.version_code }}
+      PLAY_RELEASE_STATUS: ${{ inputs.release_status }}
+      SGYM_GOOGLE_WEB_CLIENT_ID: ${{ secrets.SGYM_GOOGLE_WEB_CLIENT_ID }}
+      POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
+      POSTHOG_HOST: ${{ secrets.POSTHOG_HOST }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # Uses the runner machine's own Ruby 3+ (it ships Bundler; on a Mac use Homebrew's), since ruby/setup-ruby
+      # only supports self-hosted runners with a GitHub-style tool cache. Gems go outside the
+      # workspace so checkout's clean step doesn't wipe them.
+      - name: Install Ruby dependencies
+        env:
+          BUNDLE_PATH: ${{ runner.tool_cache }}/sgym-android-bundle
+        run: |
+          ruby -e 'abort("Ruby 3.0+ is needed, found #{RUBY_VERSION}") if Gem::Version.new(RUBY_VERSION) < Gem::Version.new("3.0")'
+          bundle install
+          echo "BUNDLE_PATH=$BUNDLE_PATH" >> "$GITHUB_ENV"
+
+      # The runner is self-hosted, so these files live outside the workspace and are
+      # removed in the last step even when the build fails.
+      - name: Write signing key and Play credentials
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          ANDROID_UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          ANDROID_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+          ANDROID_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          ANDROID_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: |
+          umask 077
+          secrets_dir="$RUNNER_TEMP/sgym-play"
+          mkdir -p "$secrets_dir"
+          printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$secrets_dir/play-key.json"
+          # --decode works with both the macOS and GNU base64.
+          printf '%s' "$ANDROID_UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$secrets_dir/upload.jks"
+          {
+            echo "storeFile=$secrets_dir/upload.jks"
+            echo "storePassword=$ANDROID_UPLOAD_KEYSTORE_PASSWORD"
+            echo "keyAlias=$ANDROID_UPLOAD_KEY_ALIAS"
+            echo "keyPassword=$ANDROID_UPLOAD_KEY_PASSWORD"
+          } > keystore.properties
+          echo "PLAY_JSON_KEY_PATH=$secrets_dir/play-key.json" >> "$GITHUB_ENV"
+
+      - name: Build and upload to the internal track
+        run: bundle exec fastlane android internal
+
+      - name: Remove signing key and Play credentials
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/sgym-play" keystore.properties

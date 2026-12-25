@@ -1,0 +1,5 @@
+<resources>
+    <color name="training_widget_surface">#1E1F22</color>
+    <color name="training_widget_text">#F1F2F4</color>
+    <color name="training_widget_secondary">#B3B6BB</color>
+</resources>

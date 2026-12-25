@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PhoneHero from "../components/marketing/PhoneHero.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title="Hero options · Sasha’s Gym" description="Compare three live workout demos.">
+	<main class="options" data-view="frameless">
+		<nav aria-label="Preview style" class="views">
+			<a href="#frameless">Frameless</a>
+			<a href="#phone">Flat phone</a>
+			<a href="#browser">Browser</a>
+			<button type="button" aria-label="Pause walkthrough">
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+					<path d="M4 2h3v12H4zm5 0h3v12H9z" />
+					<path d="M4 2v12l10-6z" />
+				</svg>
+			</button>
+		</nav>
+		<PhoneHero variant="web" flat>
+			<div class="hero-ctas">
+				<a class="app-entry-cta" href={site.appStoreUrl}>Get on the App Store</a>
+				<a class="app-entry-cta" href={site.webDemoUrl}>Try it in your browser ↗</a>
+			</div>
+		</PhoneHero>
+	</main>
+</BaseLayout>
+
+<script>
+	const page = document.querySelector<HTMLElement>(".options")!;
+	const root = page.querySelector<HTMLElement>("[data-phone-hero]")!;
+	const links = [...page.querySelectorAll<HTMLAnchorElement>(".views a")];
+	const pause = page.querySelector<HTMLButtonElement>(".views button")!;
+	function layout() {
+		const active = links.find(link => link.hash === location.hash) ?? links[0];
+		for (const link of links) link.setAttribute("aria-current", link === active ? "true" : "false");
+		page.dataset.view = active.hash.slice(1);
+	}
+	layout();
+	addEventListener("hashchange", layout);
+
+	let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	function updatePause() {
+		pause.setAttribute("aria-label", paused ? "Play walkthrough" : "Pause walkthrough");
+		pause.toggleAttribute("data-paused", paused);
+		root.dispatchEvent(new CustomEvent("hero-pause", { detail: paused }));
+	}
+	pause.onclick = () => { paused = !paused; updatePause(); };
+	updatePause();
+</script>
+
+<style is:global>
+	.options .views {
+		position: fixed;
+		inset: 16px auto auto 50%;
+		translate: -50% 0;
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		padding: 5px;
+		z-index: 5;
+		border-radius: 30px;
+		background: #fff;
+		box-shadow: 0 2px 5px #1111, 0 8px 28px #1111;
+	}
+	.options .views :is(a, button) {
+		padding: 9px 14px;
+		font: 700 14px/18px var(--font-heading);
+		white-space: nowrap;
+		color: #555;
+		text-decoration: none;
+		border-radius: 22px;
+		cursor: pointer;
+	}
+	.options .views :is(a, button):hover { background: #f1f1f2; }
+	.options .views a[aria-current="true"] { background: #171717; color: white; }
+	.options .views button { padding: 10px; }
+	.options .views button[data-paused] path:first-child,
+	.options .views button:not([data-paused]) path:last-child { display: none; }
+
+	.options .phone-hero-inner { padding-top: 5rem; }
+	.options:not([data-view="phone"]) .flat-phone { padding: 0; background: #ededeb; }
+	.options:not([data-view="phone"]) .phone-rim { display: none; }
+	.options:not([data-view="phone"]) .phone-web-screen > :not(iframe) { display: none; }
+	.options:not([data-view="phone"]) .phone-web-screen iframe {
+		width: var(--app-width);
+		height: calc(var(--app-height) + 54px);
+		transform-origin: 0 0;
+		transform: scale(calc(1 / var(--screen-density, 1))) translateY(-54px);
+	}
+	.options:not([data-view="phone"]) .phone-web-screen {
+		width: 100%;
+		height: 100%;
+		border-radius: inherit;
+		clip-path: none;
+	}
+	.options[data-view="frameless"] .flat-phone {
+		--app-width: 402px;
+		--app-height: 660px;
+		width: var(--app-width);
+		height: var(--app-height);
+		border-radius: 34px;
+		box-shadow: 0 2px 4px #1111, 0 25px 70px -20px #18182238, 0 0 0 5px white;
+	}
+	.options[data-view="browser"] .flat-phone {
+		--app-width: 560px;
+		--app-height: 640px;
+		width: var(--app-width);
+		height: calc(var(--app-height) + 54px);
+		border-radius: 22px;
+		padding-top: 54px;
+		background: #fff;
+		box-shadow: 0 0 0 1px #17171b12, 0 24px 68px -24px #18182250;
+	}
+	.options[data-view="browser"] .phone-web-screen { border-radius: 0 0 22px 22px; }
+	.options[data-view="browser"] .flat-phone::before {
+		content: "sgym.fyi/app";
+		position: absolute;
+		inset: 11px 22% auto;
+		background: #f4f4f5;
+		font: 550 15px/32px var(--font-body, system-ui);
+		color: #515155;
+		text-align: center;
+		border-radius: 10px;
+	}
+	.options[data-view="browser"] .flat-phone::after {
+		content: "";
+		position: absolute;
+		width: 12px;
+		height: 12px;
+		left: 21px;
+		top: 21px;
+		border-radius: 50%;
+		background: #ff6059;
+		box-shadow: 20px 0 #ffbc33, 40px 0 #2bc840;
+	}
+	@media (width < 56rem) {
+		.options .phone-hero-inner { gap: 1rem; }
+		.options .phone-hero-copy { gap: 0.6rem; }
+		.options .phone-hero-titles { min-height: 2.6em; }
+		.options .phone-hero-visual { min-height: clamp(32rem, 126vw, 42rem); }
+		.options .views :is(a,button) { padding-inline: 9px; font-size: 13px; }
+	}
+</style>

@@ -1,0 +1,32 @@
+.home-metric-icon img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.week-day i img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.month-heading .ui-button img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  max-width: 18px;
+  max-height: 18px;
+  object-fit: contain;
+}
+
+.session-badge img,
+.exercise-icon img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: invert(72%) sepia(35%) saturate(1250%) hue-rotate(184deg) brightness(103%) contrast(101%);
+}
+
+.exercise-icon img {
+  filter: invert(72%) sepia(35%) saturate(1250%) hue-rotate(231deg) brightness(103%) contrast(101%);
+}

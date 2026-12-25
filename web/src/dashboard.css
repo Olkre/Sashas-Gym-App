@@ -1,0 +1,44 @@
+/* Dashboard (/app). Cards sit on the page canvas, like the chat. */
+.dash {
+  min-height: 100svh;
+  background: var(--page);
+  color: var(--foreground);
+}
+.dash-main {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 2.5rem;
+}
+.dash-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.dash-content {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .dash-main { padding-top: 2.5rem; }
+}
+@media (max-width: 767px) {
+  .dash-main { padding-top: max(1rem, env(safe-area-inset-top, 0px)); }
+  .dash-header { flex-wrap: nowrap; align-items: center; }
+  .dash-header h1 { font-size: 1.375rem; }
+  .dash-sidebar-trigger { align-self: flex-start; margin-left: -0.375rem; }
+}
+
+/* Borderless cards on the canvas, as in the chat. */
+.dash [data-slot="card"] {
+  --tw-ring-shadow: 0 0 #0000;
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+.dark .dash [data-slot="card"] {
+  box-shadow: none;
+}

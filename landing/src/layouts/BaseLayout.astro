@@ -1,0 +1,103 @@
+---
+import "@fontsource-variable/geist";
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title = "Sasha's Gym", description = "Gym training app for iOS." } = Astro.props;
+const cloudflareAnalyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-page-bg">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="icon" type="image/png" href="/favicon.png" sizes="128x128" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+		{
+			cloudflareAnalyticsToken ? (
+				<script
+					defer
+					src="https://static.cloudflareinsights.com/beacon.min.js"
+					data-cf-beacon={JSON.stringify({
+						token: cloudflareAnalyticsToken,
+					})}
+				/>
+			) : null
+		}
+		<script is:inline>
+			(function () {
+				var ua = navigator.userAgent;
+				var isIos =
+					/iPhone|iPad|iPod/i.test(ua) ||
+					(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+				var isSafari =
+					/Safari/i.test(ua) &&
+					!/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|EdgiOS/i.test(ua);
+				if (isSafari) {
+					document.documentElement.classList.add("safari");
+				}
+				if (isIos) {
+					document.documentElement.classList.add("ios");
+				}
+			})();
+			if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				var html = document.documentElement;
+				html.classList.add("page-enter-pending");
+
+				function finishPageEnter() {
+					html.classList.add("page-enter-done");
+					window.dispatchEvent(new Event("page-enter-done"));
+				}
+
+				function runPageEnter() {
+					if (!html.classList.contains("page-enter-pending")) return;
+					html.classList.remove("page-enter-pending");
+					html.classList.add("page-enter-run");
+					var rootStyle = getComputedStyle(html);
+					function durationMs(property) {
+						var value = rootStyle.getPropertyValue(property).trim();
+						var amount = parseFloat(value) || 0;
+						return value.endsWith("ms") ? amount : amount * 1000;
+					}
+					var duration = Math.max(
+						durationMs("--page-enter-duration"),
+						durationMs("--page-enter-blur-duration"),
+					);
+					window.setTimeout(finishPageEnter, duration + 50);
+				}
+
+				function schedulePageEnter() {
+					requestAnimationFrame(function () {
+						requestAnimationFrame(runPageEnter);
+					});
+				}
+
+				var fontsReady = document.fonts?.ready || Promise.resolve();
+				var readySoon = new Promise(function (resolve) {
+					window.setTimeout(resolve, 120);
+				});
+				Promise.race([fontsReady, readySoon]).then(schedulePageEnter, schedulePageEnter);
+			}
+		</script>
+		<!-- Tailwind in the browser, for trying classes in DevTools. Dev only: it blocks the first paint. -->
+		{import.meta.env.DEV && <script is:inline src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>}
+	</head>
+	<body class="m-0 min-h-dvh bg-transparent font-sans text-[1.0625rem] leading-[1.55] text-fg antialiased">
+		<div class="page-enter">
+			<slot />
+		</div>
+	</body>
+</html>

@@ -1,0 +1,31 @@
+<section id="muscle-usage" class="product-feature content-bleed muscle-usage-feature" aria-labelledby="muscle-usage-heading">
+  <h2 id="muscle-usage-heading">See every muscle at work</h2>
+  <div class="muscle-usage-panel">
+    <iframe src="/usage-demo?embed=1" title="Interactive muscle usage demo with exercise controls and muscle map" loading="lazy"></iframe>
+  </div>
+</section>
+
+<script>
+  const frame = document.querySelector<HTMLIFrameElement>('#muscle-usage iframe');
+  const resize = (event: MessageEvent) => {
+    if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow || event.data?.type !== 'sgym-muscle-height') return;
+    const height = event.data.height;
+    if (typeof height === 'number' && Number.isFinite(height) && height > 0) frame.style.height = `${Math.ceil(height)}px`;
+  };
+  window.addEventListener('message', resize);
+  document.addEventListener('astro:before-swap', () => window.removeEventListener('message', resize), { once: true });
+</script>
+
+<style>
+  .product-feature.muscle-usage-feature { margin-bottom: 2rem; }
+  .muscle-usage-feature h2 { margin-bottom: clamp(1.5rem, 3vw, 2rem); text-align: center; }
+  .muscle-usage-panel {
+    width: calc(100% - clamp(2rem, 6vw, 5rem));
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 2rem;
+    background: #fff;
+  }
+  iframe { display: block; width: 100%; height: 800px; border: 0; }
+
+</style>

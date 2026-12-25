@@ -1,0 +1,15 @@
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/exercise-icons/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+
+/icons/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+
+/fonts/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000

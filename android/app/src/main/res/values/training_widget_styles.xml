@@ -1,0 +1,20 @@
+<resources>
+    <style name="TrainingWidgetTitle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/training_widget_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TrainingWidgetCaption" parent="TrainingWidgetTitle">
+        <item name="android:textColor">@color/training_widget_secondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="TrainingWidgetMetric" parent="TrainingWidgetTitle">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+</resources>

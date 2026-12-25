@@ -1,0 +1,3 @@
+OPENROUTER_API_KEY=sk-or-your-key
+# Optional: SGym MCP personal access token (sgym_pat_...) to enable SGym tools.
+SGYM_MCP_TOKEN=

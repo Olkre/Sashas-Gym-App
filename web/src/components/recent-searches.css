@@ -1,0 +1,9 @@
+.recent-searches { display: grid; gap: 6px; animation: app-blur-in .3s var(--app-ease) both; }
+.recent-searches header { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+.recent-searches h2 { color: var(--app-label-2); font-size: 15px; font-weight: 600; }
+.recent-searches header button { min-height: 32px; color: var(--app-accent); font-size: 15px; }
+.recent-searches li button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; text-align: start; font-size: 17px; }
+.recent-searches li + li button { border-top: .5px solid var(--app-separator); }
+.recent-searches li svg, .recent-searches li [aria-hidden] { color: var(--app-label-2); }
+.recent-searches li span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .recent-searches { animation: none; } }

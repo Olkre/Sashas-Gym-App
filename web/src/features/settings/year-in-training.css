@@ -1,0 +1,32 @@
+/* iOS YearInTrainingViewController: numbers on the page itself, hairlines between sections. */
+.year { padding-bottom: 32px; }
+.year-range { color: var(--app-label-2); font-size: 15px; }
+.year-section { min-width: 0; padding: 20px 4px; }
+.year .year-section + .year-section, .year-charts, .year-charts + .year-section, .year .contents + .year-section, .year .contents > .year-section { border-top: 0; box-shadow: 0 -.5px 0 var(--app-separator); }
+.detail-page .year-section h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.year-section hr { height: 1px; margin: 16px 0; border: 0; background: var(--app-separator); transform: scaleY(.5); }
+.year-section h2 + .year-stats { margin-top: 14px; }
+.year-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+.year-stats.is-three { grid-template-columns: repeat(3, 1fr); }
+.year-stats.is-grid { grid-template-columns: repeat(auto-fit, minmax(max(140px, 28%), 1fr)); }
+.year-stat { display: grid; gap: 4px; min-width: 0; }
+.year-stat > span { display: flex; align-items: center; gap: 6px; color: var(--app-label-2); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.year-stat i { display: grid; }
+.year-stat strong { font-family: var(--sgym-rounded-font); font-size: 26px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.year-stat small { margin-left: 4px; color: var(--app-label-2); font-size: 13px; font-weight: 500; }
+.year-stat.is-large strong { font-size: 60px; line-height: 1.05; letter-spacing: -.02em; }
+.year-number { font-family: var(--sgym-rounded-font); }
+.year-note { color: var(--app-label-2); font-size: 15px; }
+.year-trend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; }
+.year-trend strong { font-weight: 600; } .year-trend span { color: var(--app-label-2); }
+.year-trend.is-up :is(svg, strong) { color: #28a745; } .year-trend.is-down :is(svg, strong) { color: #ff3b30; }
+@media (min-width: 1024px) { .year-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; } .year-charts .year-section + .year-section { box-shadow: none; } }
+
+/* Sections blur in 60 ms apart; chart lines draw themselves as their section lands. */
+.year { --step: 60ms; }
+.year-line { stroke-dasharray: 1; animation: year-line .9s cubic-bezier(.3, .4, .2, 1) 240ms backwards; }
+.year-line.is-mini { animation-duration: .6s; }
+.year-line-fill { animation: app-reveal-fade .9s ease-out 240ms backwards; }
+.year.is-instant :is(.year-line, .year-line-fill) { animation: none; }
+@keyframes year-line { from { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: reduce) { .year-line, .year-line-fill { animation: none; } }

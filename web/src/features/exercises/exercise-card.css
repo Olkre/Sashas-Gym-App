@@ -1,0 +1,21 @@
+.exercise-catalog-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  height: 100%;
+  min-height: 90px;
+  padding: 8px 10px 10px;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--foreground);
+  text-decoration: none;
+  text-align: start;
+  cursor: pointer;
+}
+.exercise-catalog-card:active { background: var(--muted); }
+.exercise-catalog-card-top { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 2px; font-size: .75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.exercise-catalog-card-top .dashboard-exercise-icon { width: 24px; height: 25px; }
+.exercise-catalog-card strong { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.2; }
+.exercise-catalog-card-top small { color: var(--muted-foreground); }
+.exercise-catalog-card-added { color: var(--detail-accent); }

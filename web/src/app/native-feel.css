@@ -1,0 +1,117 @@
+@import './ios-springs.css';
+
+/*
+ * The web app behaves like Fast Gym on iOS: chrome isn't selectable, taps don't
+ * flash, screens push and pop like a UINavigationController, sheets rise from
+ * the bottom, and scroll indicators only show while something scrolls.
+ */
+
+/* --- No text selection, no tap flash ------------------------------------ */
+html {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+img, svg, a { -webkit-user-drag: none; }
+/* Fields and the coach's written replies stay selectable, as they are on iOS. */
+input, textarea, select, [contenteditable]:not([contenteditable='false']),
+.assistant-rich-content, .assistant-user-text, [data-selectable] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+/* Buttons and links don't take a text caret on press. */
+button, a, [role='button'], [role='tab'] { cursor: pointer; }
+
+/* --- Scroll indicators -------------------------------------------------- */
+/* Native scrollbars are replaced by overlay indicators (scroll-indicators.ts). */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+.ios-scroll-indicator {
+  position: fixed;
+  z-index: 2147483000;
+  border-radius: 999px;
+  background: rgb(0 0 0 / .38);
+  box-shadow: 0 0 0 .5px rgb(255 255 255 / .3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease .5s;
+  will-change: transform, opacity;
+  contain: strict;
+}
+.ios-scroll-indicator.is-visible { opacity: 1; transition: opacity .1s ease; }
+html[data-theme='dark'] .ios-scroll-indicator { background: rgb(255 255 255 / .42); box-shadow: 0 0 0 .5px rgb(0 0 0 / .3); }
+
+/* --- Mouse drag-scrolling (drag-scroll.ts) ------------------------------ */
+html.is-drag-scrolling, html.is-drag-scrolling * { cursor: grabbing !important; }
+html.is-drag-scrolling { scroll-behavior: auto !important; }
+html.is-drag-scrolling * { scroll-snap-type: none !important; scroll-behavior: auto !important; }
+
+/* --- Screen transitions (navigation.ts) --------------------------------- */
+/* The tab bar stays put while the page under it moves. */
+.mobile-app-tabs { view-transition-name: app-tab-bar; }
+::view-transition-group(app-tab-bar) { z-index: 10; }
+
+/* Desktop: a quick dissolve, so the sidebar never seems to move. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; animation-timing-function: ease-out; }
+
+@media (max-width: 767px) {
+  /* iOS push: the new screen slides over from the right, rounded like the
+     display, while the old one drifts a third of the way left under a shade.
+     Pop is the reverse. Tabs switch at once, without a transition. */
+  html[data-nav-transition]::view-transition-old(root),
+  html[data-nav-transition]::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation-duration: .5s;
+    animation-timing-function: var(--ios-settle);
+    animation-fill-mode: both;
+  }
+  html[data-nav-transition='push']::view-transition-old(root) { animation-name: nav-push-out; }
+  html[data-nav-transition='push']::view-transition-new(root) { animation-name: nav-push-in; }
+  html[data-nav-transition='pop']::view-transition-old(root) { animation-name: nav-pop-out; z-index: 2; }
+  html[data-nav-transition='pop']::view-transition-new(root) { animation-name: nav-pop-in; z-index: 1; }
+
+  /* Glass bar buttons don't travel with the page: they lose and gain focus in place. */
+  .tab-page-back, .detail-page > .detail-nav > a:first-child { view-transition-name: nav-back; }
+  .settings-search-button { view-transition-name: nav-search; }
+  html[data-nav-transition]::view-transition-group(nav-back), html[data-nav-transition]::view-transition-group(nav-search) { z-index: 5; animation: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-nav-transition]::view-transition-old(nav-back), html[data-nav-transition]::view-transition-old(nav-search) { animation: nav-glass-out .2s ease-in both; }
+  html[data-nav-transition]::view-transition-new(nav-back), html[data-nav-transition]::view-transition-new(nav-search) { animation: nav-glass-in .3s ease-out .1s both; }
+}
+@keyframes nav-push-out { to { transform: translateX(-30%); filter: brightness(.9); } }
+@keyframes nav-push-in { from { transform: translateX(100%); } from, 85% { clip-path: inset(0 round 44px); } to { clip-path: inset(0 round 0); } }
+@keyframes nav-pop-out { from { clip-path: inset(0 round 0); } 15%, to { clip-path: inset(0 round 44px); } to { transform: translateX(100%); } }
+@keyframes nav-pop-in { from { transform: translateX(-30%); filter: brightness(.9); } }
+@keyframes nav-glass-out { to { opacity: 0; filter: blur(8px); } }
+@keyframes nav-glass-in { from { opacity: 0; filter: blur(8px); } }
+
+/* --- Sheets rise from the bottom ---------------------------------------- */
+.session-sheet[open] { transition: translate .5s cubic-bezier(.32, .72, 0, 1), scale .4s cubic-bezier(.32, .72, 0, 1), opacity .25s ease-out; }
+.session-sheet[open]::backdrop { transition: background-color .35s ease-out; }
+@starting-style {
+  .session-sheet[open] { translate: 0 100%; }
+  .session-sheet[open]::backdrop { background-color: transparent; }
+}
+@media (min-width: 768px) {
+  @starting-style { .session-sheet[open] { translate: 0 24px; scale: .96; opacity: 0; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .session-sheet[open], .session-sheet[open]::backdrop { transition: none; }
+}
+
+/* --- Typing a set value ------------------------------------------------- */
+/* Like the iOS field: the same tinted pill, an accent caret and selection, no ring. */
+.app-shell input.ruler-chip.is-editing:is(:focus, :focus-visible), input.ruler-chip.is-editing:is(:focus, :focus-visible) {
+  outline: none !important;
+  box-shadow: none;
+  caret-color: var(--ruler-accent);
+}
+input.ruler-chip.is-editing::selection { color: var(--ruler-accent); background: color-mix(in srgb, var(--ruler-accent) 22%, transparent); }
+
+/* Hold-to-scrub pills: no system long-press preview or callout. */
+.session-scrub-host, .session-scrub-host * { -webkit-touch-callout: none; -webkit-user-drag: none; }

@@ -1,0 +1,23 @@
+<svg width="400" height="402" viewBox="0 0 400 402" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pull-up Bar -->
+  <path d="M 60 60 L 340 60" stroke="black" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 100 20 L 100 60" stroke="black" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 300 20 L 300 60" stroke="black" stroke-width="16" stroke-linecap="round"/>
+  <!-- Hanging Person -->
+  <!-- Head -->
+  <circle cx="200" cy="115" r="22" fill="black"/>
+  <!-- Torso -->
+  <path d="M 200 137 L 200 215" stroke="black" stroke-width="24" stroke-linecap="round"/>
+  <!-- Arms straight up to the bar -->
+  <path d="M 160 60 L 180 145" stroke="black" stroke-width="20" stroke-linecap="round"/>
+  <path d="M 240 60 L 220 145" stroke="black" stroke-width="20" stroke-linecap="round"/>
+  <!-- Legs slightly bent/hanging -->
+  <path d="M 190 215 L 185 285 L 195 340" fill="none" stroke="black" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 210 215 L 215 285 L 205 340" fill="none" stroke="black" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dip Belt & Chain -->
+  <path d="M 180 215 Q 200 235 220 215" stroke="black" stroke-width="8" fill="none"/>
+  <path d="M 188 222 L 200 270 M 212 222 L 200 270" stroke="black" stroke-width="6"/>
+  <!-- Kettlebell weight hanging -->
+  <circle cx="200" cy="285" r="24" fill="black"/>
+  <path d="M 188 270 A 14 14 0 0 1 212 270" stroke="black" stroke-width="8" fill="none"/>
+</svg>

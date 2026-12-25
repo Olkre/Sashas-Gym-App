@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MaleBodyBlock from "../components/MaleBodyBlock";
+import { site } from "../data/site";
+
+const title = `${site.name} — Physics demo`;
+---
+
+<BaseLayout title={title} description="Interactive muscle physics demo.">
+	<main
+		class="mx-auto flex min-h-[100dvh] max-w-[calc(42rem+3rem)] flex-col px-[clamp(1.25rem,5vw,2rem)] pb-16 pt-[clamp(2rem,6vw,3.5rem)]"
+	>
+		<header class="mb-8">
+			<a
+				href="/"
+				class="mb-4 inline-flex text-[0.8125rem] font-medium text-[#111]/55 no-underline transition-colors duration-150 hover:text-[#111]"
+			>
+				← Back
+			</a>
+			<h1 class="font-heading text-[clamp(1.35rem,4vw,1.75rem)] font-black tracking-[-0.04em] text-black">
+				Physics demo
+			</h1>
+			<p class="mt-2 max-w-md text-[0.875rem] leading-relaxed text-[#111]/60">
+				Drag muscles to stretch the body. Release to feel the weighted spring snap-back.
+			</p>
+		</header>
+
+		<div class="content-bleed flex flex-1 items-start justify-center overflow-visible max-sm:-mx-[clamp(1.25rem,5vw,2rem)] max-sm:px-3">
+			<MaleBodyBlock client:load className="scale-[0.92] sm:scale-100" />
+		</div>
+	</main>
+</BaseLayout>

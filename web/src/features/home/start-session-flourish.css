@@ -1,0 +1,34 @@
+/* The streak badge's Dismiss button (start-session-flourish.ts): glass, top right, with a warm fill that drains over the badge's stay. */
+.sgym-streak-dismiss {
+  position: fixed; z-index: 2147483002;
+  top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(16px, env(safe-area-inset-right, 0px));
+  min-width: 88px; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; overflow: hidden;
+  font: 600 16px/1 var(--sgym-text-font); color: var(--foreground, #111);
+  background: color-mix(in srgb, var(--background, #fff) 62%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 6px 20px rgb(0 0 0 / .14);
+  opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .2s ease;
+}
+.sgym-streak-dismiss.is-settled { opacity: 1; pointer-events: auto; }
+.sgym-streak-dismiss:active { transform: scale(.94); }
+.sgym-streak-dismiss-fill {
+  position: absolute; inset: 0; opacity: .5;
+  background: linear-gradient(90deg, rgb(255 209 64), rgb(255 97 20));
+  clip-path: inset(0 0 0 0);
+}
+.sgym-streak-dismiss.is-settled .sgym-streak-dismiss-fill { animation: sgym-streak-drain var(--stay, 3.75s) linear forwards; }
+.sgym-streak-dismiss-label { position: relative; }
+@keyframes sgym-streak-drain { to { clip-path: inset(0 100% 0 0); } }
+
+/* The browser holds Home above the live workout until the fire clears the top. */
+html[data-start-sweep] .mobile-app-tabs { view-transition-name: none; }
+html[data-start-sweep] .sgym-start-fire { view-transition-name: start-fire; }
+html[data-start-sweep]::view-transition { pointer-events: none; }
+html[data-start-sweep]::view-transition-group(*) { animation: start-hold 2s linear; }
+html[data-start-sweep]::view-transition-old(*),
+html[data-start-sweep]::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+html[data-start-sweep]::view-transition-old(root) { z-index: 2; clip-path: var(--start-clip, none); }
+html[data-start-sweep]::view-transition-new(root) { z-index: 1; }
+html[data-start-sweep]::view-transition-group(start-fire) { z-index: 3; }
+html[data-start-sweep]::view-transition-old(start-fire) { display: none; }
+@keyframes start-hold { from, to { opacity: 1; } }
