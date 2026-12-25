@@ -99,11 +99,11 @@ npm run build
 npm run lint
 # From the repository root:
 npx tsc -p convex/tsconfig.json --noEmit
-node ios-legacy/scripts/WebSwiftParityRegression.mjs
-node ios-legacy/scripts/WebCoachPlanActionsRegression.mjs
-node ios-legacy/scripts/WebNavigationSaveRegression.mjs
-node ios-legacy/scripts/WebAppRoutingRegression.mjs
-node ios-legacy/scripts/SessionInviteRegression.mjs
+node scripts/regression/WebSwiftParityRegression.mjs
+node scripts/regression/WebCoachPlanActionsRegression.mjs
+node scripts/regression/WebNavigationSaveRegression.mjs
+node scripts/regression/WebAppRoutingRegression.mjs
+node scripts/regression/SessionInviteRegression.mjs
 ```
 
 Deploy the updated Convex functions to the environment used by

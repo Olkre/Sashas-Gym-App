@@ -31,14 +31,7 @@ Refresh tokens are single use. A refused or expired token ends the session once 
 Run from the repository root:
 
 ```sh
-python3 ios-legacy/scripts/SetSyncIdentityRegression.py
-python3 ios-legacy/scripts/RemoteSetCreationRegression.py
-python3 ios-legacy/scripts/SetSaveDebounceRegression.py
-python3 ios-legacy/scripts/SessionRulerEditingRegression.py
-python3 ios-legacy/scripts/WorkoutRulerDraftRegression.py
-node ios-legacy/scripts/SetInsertIdempotencyRegression.mjs
+node scripts/regression/SetInsertIdempotencyRegression.mjs
 ```
-
-`RulerSheetDismissalRegression.swift` is a simulator app fixture compiled with the production ruler and native sheet implementations. It checks idle callbacks, ruler gesture dismissal protection, and repeated reopening after programmatic UIKit dismissal.
 
 The updated iOS client requires the new backend response and optional argument; deploy the backend before running the client against that environment. Existing clients remain compatible with the backend change.

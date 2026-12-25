@@ -10,8 +10,8 @@
     "test:app-versions": "vitest run convex/appVersions.test.ts tests/app-version-report.test.ts",
     "test:auth-session": "vitest run convex/authLifetimes.test.ts tests/auth-session.test.ts",
     "test:settings-search": "vitest run tests/profile-settings-search.test.ts tests/web-settings-registry.test.ts tests/coach-settings-places.test.ts",
-    "test:dashboard": "node ios-legacy/scripts/DashboardRegression.mjs",
-    "test:agent-lab": "node ios-legacy/scripts/AgentLabRegression.mjs"
+    "test:dashboard": "node scripts/regression/DashboardRegression.mjs",
+    "test:agent-lab": "node scripts/regression/AgentLabRegression.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.68",

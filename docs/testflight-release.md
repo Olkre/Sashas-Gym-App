@@ -1,6 +1,6 @@
 # TestFlight delivery
 
-Pushes are built by **Xcode Cloud** (product SGym). Two workflows open `SGym.xcodeproj` at the repo root and archive the `SGym` scheme: **Default** runs on `main` and sends builds to TestFlight Internal Testing; **public build** runs on `prod` and archives for App Store Connect distribution. That root project is a symlink to `ios/FastGym.xcodeproj` (the UIKit app that ships as SGym 3.0), and `ios` has a shared `SGym` scheme that matches `FastGym`. To build SGym 2.x (`ios-legacy/`) for an emergency fix, open `ios-legacy/SGym.xcodeproj` and archive locally; its version must stay above the last shipped build.
+Pushes are built by **Xcode Cloud** (product SGym). Two workflows open `SGym.xcodeproj` at the repo root and archive the `SGym` scheme: **Default** runs on `main` and sends builds to TestFlight Internal Testing; **public build** runs on `prod` and archives for App Store Connect distribution. That root project is a symlink to `ios/FastGym.xcodeproj` (the UIKit app that ships as SGym 3.0), and `ios` has a shared `SGym` scheme that matches `FastGym`.
 
 The `TestFlight` GitHub Actions workflow is a manual alternative (Actions → TestFlight → Run workflow). It archives the `FastGym` scheme with fastlane (`ios/fastlane/Fastfile`) and needs the secrets below, which are not set up yet.
 

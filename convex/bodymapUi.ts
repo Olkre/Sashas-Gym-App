@@ -17,7 +17,7 @@ import {
  * external assets — inline SVG paths, inline CSS, and a tiny inline script —
  * so it renders inside a sandboxed iframe with no network access.
  *
- * Regression check: node ios-legacy/scripts/McpBodymapRegression.mjs.
+ * Regression check: node scripts/regression/McpBodymapRegression.mjs.
  */
 
 export const BODYMAP_APP_MIME = "text/html;profile=mcp-app";

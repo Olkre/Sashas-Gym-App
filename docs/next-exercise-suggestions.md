@@ -89,7 +89,7 @@ A person with no history has no habit or gap picks. Before starting a workout, t
 | Client model, when to show, reason text, dismiss memory | `ios/FastGym/NextExercises.swift` |
 | Home "Start with" row | `HomeViewController.renderStartWith` |
 | Workout "Next" row (footer under the exercise list) | `SessionViewController.updateNextStrip` |
-| Rule and privacy checks | `ios-legacy/scripts/NextExerciseRankingRegression.mjs` |
+| Rule and privacy checks | `scripts/regression/NextExerciseRankingRegression.mjs` |
 | Client unit tests | `ios/FastGymTests/NextExercisesTests.swift` |
 
 Differences from the proposal above:
@@ -106,7 +106,7 @@ Differences from the proposal above:
 Run the rule checks with:
 
 ```sh
-node ios-legacy/scripts/NextExerciseRankingRegression.mjs
+node scripts/regression/NextExerciseRankingRegression.mjs
 npx vitest run --config vitest.next-exercise.config.ts
 ```
 

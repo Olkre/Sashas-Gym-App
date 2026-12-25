@@ -12,7 +12,7 @@ See the [SGym iOS feature and behavior catalog](../docs/fastgym-feature-catalog.
 
 **Form check** records a silent clip alongside live pose tracking or imports a video from Photos or Files. The report starts with the detected set, shows what was trimmed, and offers a scrubber and a tappable collage of lift phases. When joints are obscured, repeated movement of a visible grip during a squat or a plate during a bench press can provide counts and set timing. Bench tracking counts press cycles, including assisted attempts, and can show a pause in the middle of a press. These timing estimates omit joint-based form feedback. Deadlift trims keep the final lowering when it can be tracked. Clips without a reliable set keep the full recording. Photos and Files imports keep the original video and measurements in on-device history, even when no reps or poses were found. The report opens at the detected set and can show the full recording again. Camera checks save their shortened clip. **Detect lift from video** sends up to six stills after consent to identify the lift. When local tracking finds a set, the stills show the bottom and top of its reps. If the model is unsure, the app uses the selected exercise. Deploy `formReview:detectLift` to enable this option. **Analyze with Coach** sends the stills and measurements to the selected vision model after consent. Deploy `formReview:listModels` and the updated `formReview:review` to enable model selection.
 
-Open `FastGym.xcodeproj` and set the FastGym target build settings `SGYM_CONVEX_URL` and `SGYM_CONVEX_TEST_URL` to two distinct HTTPS Convex deployment origins before running the `FastGym` scheme. You can also pass these values as `xcodebuild` build settings or scheme launch environment variables. Missing or invalid values stop the app with a configuration error. Profile → Advanced settings switches deployments, signs out, and keeps pending writes in their original environment. It does not use the project in `ios-legacy/`.
+Open `FastGym.xcodeproj` and set the FastGym target build settings `SGYM_CONVEX_URL` and `SGYM_CONVEX_TEST_URL` to two distinct HTTPS Convex deployment origins before running the `FastGym` scheme. You can also pass these values as `xcodebuild` build settings or scheme launch environment variables. Missing or invalid values stop the app with a configuration error. Profile → Advanced settings switches deployments, signs out, and keeps pending writes in their original environment.
 
 Keep code signing enabled for simulator installs as well: session storage requires the app's keychain entitlements. The build rejects simulator builds with signing disabled. Use the normal Xcode Run action or `xcodebuild -project ios/FastGym.xcodeproj -scheme FastGym -destination 'platform=iOS Simulator,name=iPhone 18 Pro' build` from the repository root. If Keychain still returns missing-entitlement error `-34018`, debug simulator builds temporarily store the session in simulator preferences, scoped to the selected environment; that storage is not secure. Signing out removes it, and a later successful Keychain save removes it. Device and release builds never use this fallback. The `AccountSessionTests` include Keychain and fallback checks.
 
@@ -81,12 +81,12 @@ Validation:
 ```sh
 xcodebuild -project ios/FastGym.xcodeproj -scheme FastGym \
   -destination 'platform=iOS Simulator,name=iPhone 18 Pro' test
-node ios-legacy/scripts/SessionInviteRegression.mjs
-node ios-legacy/scripts/FastGymConnectionsRegression.mjs
-node ios-legacy/scripts/ThousandClubRegression.mjs
-swiftc ios/FastGym/Account.swift ios/FastGym/ConvexClient.swift ios-legacy/scripts/FastGymAuthResponseRegression.swift -o /tmp/FastGymAuthResponseRegression
+node scripts/regression/SessionInviteRegression.mjs
+node scripts/regression/FastGymConnectionsRegression.mjs
+node scripts/regression/ThousandClubRegression.mjs
+swiftc ios/FastGym/Account.swift ios/FastGym/ConvexClient.swift scripts/regression/FastGymAuthResponseRegression.swift -o /tmp/FastGymAuthResponseRegression
 /tmp/FastGymAuthResponseRegression
-node ios-legacy/scripts/FastGymLiveActivityRelaunchRegression.mjs
+node scripts/regression/FastGymLiveActivityRelaunchRegression.mjs
 npx tsc -p convex/tsconfig.json --noEmit
 ```
 
@@ -112,11 +112,10 @@ simslim off <udid>
 
 After enabling SimSlim, build and run FastGym normally with signing enabled, then run the relevant tests, including `AccountSessionTests` when checking sign-in or session persistence. The `doctor` command checks service overrides; it does not verify that app authentication or keychain operations succeed. Standalone regression scripts that do not use a simulator gain no benefit.
 
-For SGym under `ios-legacy/`, also preserve `widgets` when checking widgets or Live Activities, and `health`, `store`, or `connectivity` when the test needs those integrations. The default slimming profile disables these categories. Keep stock-simulator and physical-device checks for release validation, and reproduce unexpected failures on a stock simulator before treating them as app regressions.
 
 ## Xcode Cloud
 
-The `FastGym` scheme is associated with the existing **SashasGymSwift2** App Store Connect app (Apple ID `6786950049`, bundle ID `com.oleksandrkreshchuk.sashasgymswift2`). Its Xcode Cloud workflow is separate from the SGym workflow under `ios-legacy/`. Commit the project and `xcshareddata/xcodecloud/manifest.json` before running a cloud build, and select a branch containing those changes. Manage build triggers and TestFlight distribution in Xcode Cloud. A successful unsigned local archive does not verify cloud signing or upload.
+The `FastGym` scheme is associated with the existing **SashasGymSwift2** App Store Connect app (Apple ID `6786950049`, bundle ID `com.oleksandrkreshchuk.sashasgymswift2`). Commit the project and `xcshareddata/xcodecloud/manifest.json` before running a cloud build, and select a branch containing those changes. Manage build triggers and TestFlight distribution in Xcode Cloud. A successful unsigned local archive does not verify cloud signing or upload.
 
 FastGym uses the production Convex deployment. Existing shared default-account sessions are discarded on upgrade; choose a personal account or explicitly tap **Sign in as guest**. Apple and Google use SGym’s configured OAuth redirect.
 

@@ -64,6 +64,6 @@ The web chat's insight cards (training load, weekly focus, compare, anomaly, all
 
 ## Checks
 
-- Contract and attachments (web side): `node ios-legacy/scripts/CoachCardContractRegression.mjs`
+- Contract and attachments (web side): `node scripts/regression/CoachCardContractRegression.mjs`
 - Web: `cd web && npx tsc -b && npm run build`; chat package: `cd chat && npm run build`
 - iOS: build the `FastGym` scheme for the simulator; run `FastGymTests/SharedCoachHistoryTests`, `CoachPlanTests`, `CoachPresentationTests`, `WorkoutCoachSearchTests`.

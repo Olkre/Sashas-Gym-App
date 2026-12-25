@@ -84,7 +84,7 @@ Optional query `now` is a millisecond timestamp that pins the rolling 7-day wind
 ## Tests
 
 ```sh
-node ios-legacy/scripts/DashboardRegression.mjs
+node scripts/regression/DashboardRegression.mjs
 ```
 
-`npm run test:dashboard` runs the same script. `ios-legacy/scripts/MuscleOverviewRegression.mjs` covers the shared loader used by MCP.
+`npm run test:dashboard` runs the same script. `scripts/regression/MuscleOverviewRegression.mjs` covers the shared loader used by MCP.

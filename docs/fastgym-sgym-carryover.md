@@ -1,6 +1,6 @@
 # SGym features in FastGym
 
-The UIKit app under `ios/` now ships as SGym 3.0, an update to the existing App Store record (bundle `com.oleksandrkre.sashasgymconvex`). See [SGym installation transition](#sgym-installation-transition). The SwiftUI app in `ios-legacy/` stays buildable for emergency 2.x fixes until 3.0 is stable.
+The UIKit app under `ios/` now ships as SGym 3.0, an update to the existing App Store record (bundle `com.oleksandrkre.sashasgymconvex`). See [SGym installation transition](#sgym-installation-transition).
 
 ## Feature locations
 
@@ -42,8 +42,8 @@ Not carried over: SGym 2.x coach chat history (stored on device), and any unsync
 Run from the repository root:
 
 ```sh
-node ios-legacy/scripts/FastGymConnectionsRegression.mjs
-node ios-legacy/scripts/SessionInviteRegression.mjs
+node scripts/regression/FastGymConnectionsRegression.mjs
+node scripts/regression/SessionInviteRegression.mjs
 npx tsc -p convex/tsconfig.json --noEmit
 xcodebuild -project ios/FastGym.xcodeproj -scheme FastGym \
   -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \

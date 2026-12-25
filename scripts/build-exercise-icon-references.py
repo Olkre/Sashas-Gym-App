@@ -4,7 +4,7 @@ import base64, io, json
 root=Path(__file__).resolve().parents[1]
 refs=[]
 for name in ['hammer-curl','cable-row','leg-extension']:
-    im=Image.open(root/f'ios-legacy/SGym/DesignAssets/GeneratedExerciseIcons/{name}.png').convert('RGB')
+    im=Image.open(root/f'shared/exercise-icon-references/{name}.png').convert('RGB')
     im.thumbnail((384,384))
     out=io.BytesIO(); im.save(out,format='PNG',optimize=True)
     refs.append({'name':name,'base64':base64.b64encode(out.getvalue()).decode()})

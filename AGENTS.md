@@ -14,7 +14,7 @@ This repository is a multi-app fitness product. Before editing, identify which r
 
 ### iOS
 
-Current iOS features live in `ios/FastGym/`. Its widget and Live Activity extension lives in `ios/FastGymWidgets/`. The previous SwiftUI app and its extension live in `ios-legacy/`. Use the affected Xcode scheme and the focused checks in `ios/FastGymTests/` or `ios-legacy/scripts/` that cover the behavior.
+Current iOS features live in `ios/FastGym/`. Its widget and Live Activity extension lives in `ios/FastGymWidgets/`. Use the affected Xcode scheme and the focused checks in `ios/FastGymTests/` or `scripts/regression/` that cover the behavior.
 
 ### Convex
 
@@ -66,12 +66,12 @@ cd jev-chat && pnpm format && pnpm lint:fix && pnpm test && pnpm typecheck
 For behavior covered by a focused script, run it directly from the repository root. The scripts use multiple runtimes, so do not invoke every file as Swift:
 
 ```sh
-swift ios-legacy/scripts/WorkoutStreakRegression.swift
-node ios-legacy/scripts/ExerciseProgressQueryRegression.mjs
-python3 ios-legacy/scripts/CoachStreamRegression.py
+node --test scripts/regression/WorkoutStreakRegression.mjs
+node scripts/regression/ExerciseProgressQueryRegression.mjs
+node scripts/regression/McpBodymapRegression.mjs
 ```
 
-For native changes, build the affected Xcode scheme on a Mac with the required SDK. The full release and smoke-test procedures are in [`docs/testflight-release.md`](docs/testflight-release.md) and [`docs/install-smoke-test.md`](docs/install-smoke-test.md).
+For native changes, build the affected Xcode scheme on a Mac with the required SDK. The release procedure is in [`docs/testflight-release.md`](docs/testflight-release.md).
 
 ## Simulator testing with test users
 

@@ -41,7 +41,7 @@ The tables map related responsibilities, not a guarantee of identical behavior. 
 | Shared UI and assets | `ios/FastGym/`, [`Assets.xcassets/`](../ios/FastGym/Assets.xcassets/) | [`android/core/designsystem/`](../android/core/designsystem/) | [`web/src/components/`](../web/src/components/), [`web/public/`](../web/public/) |
 | Data, models and sync | `GymStore.swift`, `Models.swift`, `ConvexClient.swift`, `WorkoutJournal.swift` in `ios/FastGym/` | [`android/core/data/`](../android/core/data/), [`core/model/`](../android/core/model/), [`core/database/`](../android/core/database/), [`core/convex/`](../android/core/convex/) | Feature hooks and models under `web/src/features/`; Convex React client in `web/src/` |
 | Widgets | [`ios/FastGymWidgets/`](../ios/FastGymWidgets/) | [`android/app/src/main/kotlin/space/sgym/android/widgets/`](../android/app/src/main/kotlin/space/sgym/android/widgets/) | No corresponding browser widget |
-| Tests | [`ios/FastGymTests/`](../ios/FastGymTests/) | `src/test/` within Android modules | [`web/`](../web/) build and lint; focused shared regressions in [`ios-legacy/scripts/`](../ios-legacy/scripts/) |
+| Tests | [`ios/FastGymTests/`](../ios/FastGymTests/) | `src/test/` within Android modules | [`web/`](../web/) build and lint; focused shared regressions in [`scripts/regression/`](../scripts/regression/) |
 
 ### App Shell & Navigation
 

@@ -15,7 +15,6 @@ Status notes are as of 2026-11-28. Anything marked **Unconfirmed** could not be 
 | `ios/` | App Store, bundle `com.oleksandrkre.sashasgymconvex` | Xcode Cloud, or fastlane `beta` / `app_store` | Xcode Cloud on `main` and `prod`; GitHub [TestFlight](../.github/workflows/testflight.yml) and [App Store Release Build](../.github/workflows/app-store-release.yml) workflows not set up |
 | `android/` | Google Play app Sashas Gym (`com.sgym.app`), internal testing | `bundle exec fastlane android internal` in `android/` | [Android to Play (internal)](../.github/workflows/android-play-internal.yml), manual, on the self-hosted Linux runner |
 
-`ios-legacy/` is a legacy client and is not covered here. For an emergency SGym 2.x build, see [TestFlight delivery](testflight-release.md).
 
 ## Deploy order
 
@@ -112,7 +111,7 @@ npm run deploy   # tsc, Vite build, then wrangler deploy
 
 **CI:** [Deploy web](../.github/workflows/deploy-web.yml) runs on pushes to `main` that touch `web/**` or the workflow file, and on demand. It needs `VITE_CONVEX_URL`, `VITE_CONVEX_SITE_URL`, `VITE_POSTHOG_PROJECT_TOKEN`, `VITE_POSTHOG_HOST`, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. It has never succeeded; see [the known issue](#known-issue-the-cloudflare-token-is-rejected). Note that a change only under `chat/` doesn't trigger it, even though the web build includes `chat/` source.
 
-**Check after deploying:** `node ios-legacy/scripts/WebAppRoutingRegression.mjs` and `node ios-legacy/scripts/WebAuthRedirectRegression.mjs` cover routing, legacy redirects, landing delegation and sign-in returns.
+**Check after deploying:** `node scripts/regression/WebAppRoutingRegression.mjs` and `node scripts/regression/WebAuthRedirectRegression.mjs` cover routing, legacy redirects, landing delegation and sign-in returns.
 
 ## Landing site (`landing/`)
 

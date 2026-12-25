@@ -1,6 +1,6 @@
 /**
  * Ranking rules for `sessionCoach:nextExercise`. Pure functions with no
- * database access, so `ios-legacy/scripts/NextExerciseRankingRegression.mjs`
+ * database access, so `scripts/regression/NextExerciseRankingRegression.mjs`
  * can run them directly. The rules are described in
  * `docs/next-exercise-suggestions.md`.
  */

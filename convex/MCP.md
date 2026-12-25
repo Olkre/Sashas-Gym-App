@@ -72,10 +72,10 @@ app's existing sign-in and ownership checks.
 These active-workout tools, other than `sgym_start_session`, only change the signed-in user's latest active session. They error with `No active workout. Call sgym_start_session first.` when there is no active workout, and they do not create a session or edit completed history.
 - `sgym_log_session` — append a completed historical workout (never touches the active session)
 - `sgym_session_details` — fetch one owned workout by exact `sessionId`, with ISO start/end timestamps, notes, and the complete exercises/sets payload. Read this before replacing exercises so unchanged entries and notes are preserved.
-- `sgym_delete_session` — delete one owned workout by exact `sessionId` (completed, active, or cancelled), only after the user requests deletion. Returns `{ ok: true, sessionId, backupId }`. The authenticated internal handler saves the session's original document, exercise entries, and sets to `recentlyDeletedSessions` before removing live records, unlinking any partner workout, and clearing its recommendation-cache entry. Partner workouts remain intact. App deletions use the same backup path. Original IDs, timestamps, notes, metrics, and photo storage references are retained with `userId`, `originalSessionId`, and `deletedAt`. Backups have no automatic expiry and are available for manual recovery through the Convex dashboard; no restore UI or MCP restore tool is included. Account deletion erases these backups and their photos. If backup or deletion fails (including snapshot size limits), the transaction leaves the workout intact. Run `node ios-legacy/scripts/McpDeleteSessionRegression.mjs` for regression checks.
+- `sgym_delete_session` — delete one owned workout by exact `sessionId` (completed, active, or cancelled), only after the user requests deletion. Returns `{ ok: true, sessionId, backupId }`. The authenticated internal handler saves the session's original document, exercise entries, and sets to `recentlyDeletedSessions` before removing live records, unlinking any partner workout, and clearing its recommendation-cache entry. Partner workouts remain intact. App deletions use the same backup path. Original IDs, timestamps, notes, metrics, and photo storage references are retained with `userId`, `originalSessionId`, and `deletedAt`. Backups have no automatic expiry and are available for manual recovery through the Convex dashboard; no restore UI or MCP restore tool is included. Account deletion erases these backups and their photos. If backup or deletion fails (including snapshot size limits), the transaction leaves the workout intact. Run `node scripts/regression/McpDeleteSessionRegression.mjs` for regression checks.
 - `sgym_edit_session` — edit a completed historical workout in place by `sessionId` from `sgym_recent_sessions`. Use `startedAt` and `endedAt` (ISO-8601 timestamps) to change the start and end date/time independently; for a date-only change, preserve that endpoint's existing time-of-day. Metadata-only edits do not require resending exercises. `exercises` lists only the exercises to change; omitted exercises stay as they are. Per exercise, `addSets` appends sets, `updateSets` edits or removes (`remove: true`, `set: null`) single sets by 1-based `setNumber` from `sgym_session_details`, `sets` replaces all sets or adds a new exercise, and `remove: true` with `sets: null` deletes the exercise. Any unknown name or invalid change aborts the whole edit. Never touches the active session or another user's workouts.
 - `sgym_plan_workout` — save a planned workout and agent comments for display in the signed-in user's coach chat; pass `userQuestion` with the user's request (for example, `Plan a workout for today`) to show before the workout card, and pass `plannedBy` (for example, `Claude Agent`) when known. The result includes a `link` to the plan. After a successful save, give the user that link so they can open the saved plan in SGym. This does not create a workout session.
-- `sgym_revise_plan` — change part of an owned saved plan in place by `planId`, without resending it. `changes` lists only the exercises to change, matched by current `exerciseName`: `replaceWith` swaps the exercise in the same position, `sets` replaces its sets, `notes` its notes, and `remove: true` deletes it. A swap without `sets` keeps the rep scheme and drops the old weights. `addExercises` appends exercises or inserts each after `afterExerciseName`. `title` and `comments` are optional. Unknown names, an empty result, invalid set metrics, or another user's plan abort with no change. Covered by `node ios-legacy/scripts/CoachAgentRegression.mjs`.
+- `sgym_revise_plan` — change part of an owned saved plan in place by `planId`, without resending it. `changes` lists only the exercises to change, matched by current `exerciseName`: `replaceWith` swaps the exercise in the same position, `sets` replaces its sets, `notes` its notes, and `remove: true` deletes it. A swap without `sets` keeps the rep scheme and drops the old weights. `addExercises` appends exercises or inserts each after `afterExerciseName`. `title` and `comments` are optional. Unknown names, an empty result, invalid set metrics, or another user's plan abort with no change. Covered by `node scripts/regression/CoachAgentRegression.mjs`.
 
 ## Per-muscle overview
 
@@ -184,7 +184,7 @@ limits are 256 categories, 256 active goals, 512 muscles, 4,000 activations, and
 session; no cross-user exercise-history scans are used. The handler is internal
 so the authenticated MCP gateway or signed-in coach supplies the caller identity.
 
-Run `node ios-legacy/scripts/McpRecommendationRegression.mjs` for recommendation,
+Run `node scripts/regression/McpRecommendationRegression.mjs` for recommendation,
 coverage, and caller-isolation checks.
 
 ## Visual bodymap UI (MCP Apps)
@@ -287,7 +287,7 @@ browser source; the root Convex dev/deploy scripts run it automatically. The HTM
 embeds this complete browser bundle as data. Do not serialize server-bundled
 functions with `Function.toString()`: Convex's name-preserving minifier injects
 helpers outside those functions, causing a runtime `ReferenceError` in the iframe.
-`node ios-legacy/scripts/McpBodymapRegression.mjs` checks bundle freshness and executes
+`node scripts/regression/McpBodymapRegression.mjs` checks bundle freshness and executes
 the resource script after a minified, name-preserving server build.
 
 Chest expands to `pectoralis_major_lower` and `pectoralis_major_upper`.
@@ -318,7 +318,7 @@ The main resource now waits for a tool result instead of reading weekly user dat
 The existing web `<sgym-bodymap>` and native components are unchanged; this work
 refactors the MCP renderer rather than replacing those runtimes with an iframe.
 
-Run `node ios-legacy/scripts/McpBodymapRegression.mjs` for resource/auth, output schema,
+Run `node scripts/regression/McpBodymapRegression.mjs` for resource/auth, output schema,
 standalone data, normalization/difference, query bounds, and escaping checks.
 
 ## Personal access tokens

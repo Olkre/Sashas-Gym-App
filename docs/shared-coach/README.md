@@ -30,8 +30,6 @@ History: account-scoped server threads and messages, not a shared browser-local 
 - `web/src/main.tsx`, `web/src/app/AppShell.tsx`: embedded React setup.
 - `web/src/HomeDashboard.tsx`: existing Convex SSE consumer and legacy rich-card protocol.
 - `convex/coach.ts`, `coachTools.ts`, `coachModels.ts`, `http.ts`: canonical engine, models and SSE endpoint.
-- `ios-legacy/SGym/Other/App/Views/CoachChatView.swift`: native UI, UserDefaults history, current stream client.
-- `ios-legacy/SGym/Other/App/Views/AuthenticatedHomeView.swift`: native Coach entry and workout callbacks.
 
 ## Progress log
 
@@ -56,7 +54,7 @@ History: account-scoped server threads and messages, not a shared browser-local 
 - **2026-10-27 — Convex stream foundation:** `shared/coach/stream.ts` provides a UI-independent authenticated client and named-SSE reader for the existing `/coach/stream` endpoint. The host supplies a fresh token for every request. Requests reject unsupported fields/images, require an HTTPS origin, omit cookies, reject redirects, and never automatically retry writes. The reader preserves complete activity/chart and completion payloads, handles UTF-8/CRLF/multiline frames, cancels readers, bounds frame size, and fails on EOF without `done`.
   - The legacy `web/src/HomeDashboard.tsx` Convex consumer now uses this parser, preserving its existing auth/guest request flow. The primary `/app/chat` and embedded preview still use the Worker; `createCoachClient` is ready for their future transport adapter but is not wired to them.
   - Moved reusable message types into `chat/src/lib/message.ts` so the web host can import transport types without importing the chat runtime's private aliases. Existing imports from `lib/chat` remain compatible.
-  - Passed `node ios-legacy/scripts/SharedCoachStreamRegression.mjs` and `node chat/scripts/transport-regression.mjs`, chat/web builds, chat focused ESLint, and shared client lint via web's config/stdin. Web HomeDashboard has seven existing lint errors; baseline comparison distinguishes existing errors from this change. No native source or Convex functions changed in this migration.
+  - Passed `node scripts/regression/SharedCoachStreamRegression.mjs` and `node chat/scripts/transport-regression.mjs`, chat/web builds, chat focused ESLint, and shared client lint via web's config/stdin. Web HomeDashboard has seven existing lint errors; baseline comparison distinguishes existing errors from this change. No native source or Convex functions changed in this migration.
 - **2026-10-27 — Embedded preview:** added `ChatApp presentation="embedded"` and `/app/coach-embed[/thread-id]`. Preview hides all sidebar navigation, retains chat title/new-chat/composer, uses the existing auth/owner gate and Worker transport. It does not yet accept native credentials or sync history. Normal `/app/chat` is unchanged.
   - Passed chat/web production builds and focused lint. In-app browser confirmed `data-chat-presentation=embedded`, zero sidebar nodes, visible composer, and no horizontal overflow. Native keyboard/safe-area behavior still requires device testing.
   - Route: open `http://127.0.0.1:5173/app/coach-embed` signed in as the existing chat owner. This is a UI preview, not an enabled iOS replacement.

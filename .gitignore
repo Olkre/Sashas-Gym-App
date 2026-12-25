@@ -58,3 +58,7 @@ ios/FastGymTests/ZZTemp*.swift
 
 # One-off private account maintenance
 /scripts/reset-annmarie-password.mjs
+
+# Python bytecode
+__pycache__/
+*.py[cod]

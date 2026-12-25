@@ -154,7 +154,7 @@ use a separate Worker deployment/secret for a separate environment.
 Run `npm run build` in `web/` before the local runtime integration test:
 
 ```sh
-node ios-legacy/scripts/PiAgentRegression.mjs
+node scripts/regression/PiAgentRegression.mjs
 ```
 
 This starts an isolated local Cloudflare runtime and exercises all five real
@@ -165,19 +165,18 @@ provider calls and changes no real workouts.
 
 ```sh
 npx tsc -p convex/tsconfig.json --noEmit
-node ios-legacy/scripts/CoachAgentRegression.mjs
-node ios-legacy/scripts/McpEditSessionHandlerRegression.mjs
-node ios-legacy/scripts/McpActiveSessionRegression.mjs
-node ios-legacy/scripts/ExerciseProgressQueryRegression.mjs
-node ios-legacy/scripts/AgentLabRegression.mjs
-python3 ios-legacy/scripts/CoachStreamRegression.py
+node scripts/regression/CoachAgentRegression.mjs
+node scripts/regression/McpEditSessionHandlerRegression.mjs
+node scripts/regression/McpActiveSessionRegression.mjs
+node scripts/regression/ExerciseProgressQueryRegression.mjs
+node scripts/regression/AgentLabRegression.mjs
 ```
 
 The Coach regression executes the real loop, schemas, SSE parser, ownership
 checks, and plan rendering with deterministic provider/domain fixtures. The
 comparison lab checks the actual SDK loops against the same fixtures. For an
 optional real-provider check, supply `OPENROUTER_API_KEY` in the environment and
-run `node ios-legacy/scripts/CoachLiveSmoke.mjs`. It uses synthetic training history and
+run `node scripts/regression/CoachLiveSmoke.mjs`. It uses synthetic training history and
 mocked writes; it incurs model API cost but cannot change user workouts.
 
 Deployment must include the new schema, internal context functions, session-detail

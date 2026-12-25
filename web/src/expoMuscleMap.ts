@@ -1,4 +1,4 @@
-// Ported from ios-legacy/SashasGymShared/MuscleMapSVGRegistry.swift.
+// Ported from ios/FastGym/MuscleMapSVGRegistry.swift.
 export const expoMuscleMap = {
   "viewBox": "0 0 533 578",
   "heads": [
