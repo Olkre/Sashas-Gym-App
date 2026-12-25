@@ -94,7 +94,6 @@ Set `VITE_CONVEX_URL` in `landing/.env`, then run `npm run dev --prefix landing`
 | [`convex/`](convex/) | Shared backend, schema, authentication, and MCP tools. |
 | [`landing/`](landing/) | Astro marketing site and body-map demo. |
 | [`chat/`](chat/) | Standalone chat app and embedded Coach UI. |
-| [`ios-legacy/`](ios-legacy/) | Previous SwiftUI app and focused regression scripts. |
 | [`shared/`](shared/) | Shared assets and Coach code. |
 
 For feature entry points, data flows, and focused checks, see the [codebase map](docs/codebase-map.md).
